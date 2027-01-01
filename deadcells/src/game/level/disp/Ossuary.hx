@@ -42,10 +42,7 @@ class Ossuary extends BiomeDisp {
         this.sbBodySmoke.hasRotationScale = true;
         this.level.scroller.addChildAt(this.sbBodySmoke, Const.DP_ROOM_BACK_FX);
         var sbBodySmokeColor: h3d.Vector = this.sbBodySmoke.color;
-        sbBodySmokeColor.x = 1.0;
-        sbBodySmokeColor.y = 0.0;
-        sbBodySmokeColor.z = 0.0;
-        sbBodySmokeColor.w = 1.0;
+        sbBodySmokeColor.set(1.0, 0.0);
         var s: Foggy = new Foggy(tex);
         s.speed = 0.04;
         (cast this.sbBodySmoke.addShader(s) : Foggy);

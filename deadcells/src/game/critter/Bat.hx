@@ -99,16 +99,7 @@ class Bat extends Critter {
         }
         spr4._animManager.stopWithStateAnims();
         var spr5: HSpriteBE = this.spr;
-        var rtRgbMix: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var mixedRed: Float = red + (((0 >>> 16) : UInt) - red) * rtRgbMix;
-        spr5.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var mixedGreen: Float = green + (((0 >>> 8 & 255) : UInt) - green) * rtRgbMix;
-        spr5.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        var mixedBlue: Float = blue + (((0 & 255) : UInt) - blue) * rtRgbMix;
-        spr5.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+        spr5.colorize(0);
         if (Bat.flySounds == null) {
             Bat.flySounds = [hxd.Res.sfx.env.bat_fly1, hxd.Res.sfx.env.bat_fly2, hxd.Res.sfx.env.bat_fly3];
         }

@@ -1804,10 +1804,7 @@ class MiniMap extends Process {
                     @:bypassAccessor eTextWrapper2.x = ecx - e.text.maxWidthWanted * 0.5 * s;
                     setY(e.textWrapper, ecy - 5 - e.text.get_textHeight() * e.text.scaleY * s);
                     var shaderUv__: h3d.Vector = e.text.shader.uv;
-                    @:bypassAccessor shaderUv__.x = ecx / this.level.map.wid;
-                    @:bypassAccessor shaderUv__.y = ecy / this.level.map.hei;
-                    shaderUv__.z = 0.0;
-                    shaderUv__.w = 1.0;
+                    shaderUv__.set(ecx / this.level.map.wid, ecy / this.level.map.hei);
                 }
                 if (e == this.heroTracker && !this.heroTracker.e.cd.has("fatalFalling")) {
                     var cd2: Cooldown = this.cd;
@@ -2068,10 +2065,7 @@ class MiniMap extends Process {
         var shaderUvDelta__: h3d.Vector = this.container.shader.uvDelta;
         var x3: Float = -this.map.x / (this.baseScale * this.get_pixelScale()) / this.level.map.wid;
         var y3: Float = -this.map.y / (this.baseScale * this.get_pixelScale()) / this.level.map.hei;
-        @:bypassAccessor shaderUvDelta__.x = x3;
-        @:bypassAccessor shaderUvDelta__.y = y3;
-        shaderUvDelta__.z = 0.0;
-        shaderUvDelta__.w = 1.0;
+        shaderUvDelta__.set(x3, y3);
         var layers3: h2d.Layers = this.map;
         var scaleX: Float = this.baseScale * this.get_pixelScale();
         layers3.posChanged = true;
@@ -2093,10 +2087,7 @@ class MiniMap extends Process {
         var shaderUvScale__: h3d.Vector = this.container.shader.uvScale;
         var x4: Float = this.innerWid / (this.level.map.wid * (this.baseScale * this.get_pixelScale()));
         var y4: Float = this.mask.height / (this.level.map.hei * (this.baseScale * this.get_pixelScale()));
-        @:bypassAccessor shaderUvScale__.x = x4;
-        @:bypassAccessor shaderUvScale__.y = y4;
-        shaderUvScale__.z = 0.0;
-        shaderUvScale__.w = 1.0;
+        shaderUvScale__.set(x4, y4);
         if (this.isFullscreen) {
             var bgSb2: HSpriteBatch = this.bgSb;
             bgSb2.posChanged = true;

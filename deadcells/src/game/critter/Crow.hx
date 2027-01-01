@@ -109,13 +109,7 @@ class Crow extends Critter {
         }
         spr6._animManager.stopWithStateAnims();
         var spr7: HSpriteBE = this.spr;
-        var rtChannelWeight: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        spr7.r = libs.MLib.round(red + ((((0 : UInt) >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        spr7.g = libs.MLib.round(green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        spr7.b = libs.MLib.round(blue + ((((0 : UInt) & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
+        spr7.colorize(0);
         if (Crow.flySounds == null) {
             Crow.flySounds = [hxd.Res.sfx.env.bird_fly1, hxd.Res.sfx.env.bird_fly2];
         }

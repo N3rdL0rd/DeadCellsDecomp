@@ -690,22 +690,7 @@ class ScarfSegment {
                     endY13 = this.parent.endY;
                 }
                 var color2: Int = (endY5 < endY13 && rotRatio < 0.33 ? cast(this.infos.color, Int) : cast(this.infBackColor, Int));
-                var red: Float;
-                var rtChannelWeight369: Float = 1.0;
-                red = (((16777215 : UInt) >>> 16) : UInt);
-                var mixedRed: Float;
-                mixedRed = red + (((color2 >>> 16) : UInt) - red) * rtChannelWeight369;
-                spr6.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                var green: Float;
-                green = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                var mixedGreen: Float;
-                mixedGreen = green + (((color2 >>> 8 & 255) : UInt) - green) * rtChannelWeight369;
-                spr6.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                var blue: Float;
-                blue = (((16777215 : UInt) & 255) : UInt);
-                var mixedBlue: Float;
-                mixedBlue = blue + (((color2 & 255) : UInt) - blue) * rtChannelWeight369;
-                spr6.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                spr6.colorize(color2);
             } else {
                 var spr7: HSpriteBE;
                 spr7 = this.spr;
@@ -722,22 +707,7 @@ class ScarfSegment {
                     endY14 = this.parent.endY;
                 }
                 var infBackColor: Int = (endY6 < endY14 && rotRatio < 0.33 ? cast(this.infBackColor, Int) : cast(this.infos.color, Int));
-                var red: Float;
-                var rtChannelWeight400: Float = 1.0;
-                red = (((16777215 : UInt) >>> 16) : UInt);
-                var mixedRed: Float;
-                mixedRed = red + (((infBackColor >>> 16) : UInt) - red) * rtChannelWeight400;
-                spr7.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                var green: Float;
-                green = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                var mixedGreen: Float;
-                mixedGreen = green + (((infBackColor >>> 8 & 255) : UInt) - green) * rtChannelWeight400;
-                spr7.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                var blue: Float;
-                blue = (((16777215 : UInt) & 255) : UInt);
-                var mixedBlue: Float;
-                mixedBlue = blue + (((infBackColor & 255) : UInt) - blue) * rtChannelWeight400;
-                spr7.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                spr7.colorize(infBackColor);
             }
         }
     }

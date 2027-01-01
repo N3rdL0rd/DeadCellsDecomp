@@ -653,13 +653,7 @@ class Lighthouse extends DynamicBiomeDisp {
         {
         var smogGradientFrontColor: Int;
         smogGradientFrontColor = (isFront ? this.smogGradientFrontColor : this.smogGradientColor);
-        var rtChannelWeight39: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        newSmogGradient.r = libs.MLib.round(red + (((smogGradientFrontColor >>> 16) : UInt) - red) * rtChannelWeight39) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        newSmogGradient.g = libs.MLib.round(green + (((smogGradientFrontColor >>> 8 & 255) : UInt) - green) * rtChannelWeight39) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        newSmogGradient.b = libs.MLib.round(blue + (((smogGradientFrontColor & 255) : UInt) - blue) * rtChannelWeight39) / 255.0;
+        newSmogGradient.colorize(smogGradientFrontColor);
         }
         newSmogGradient.rotation = 1.5707963267948966;
         newSmogGradient.scaleX = ((isFront ? this.smogGradientFrontHeight : this.smogGradientHeight)) / this.smogGradientImageWidth;
@@ -683,13 +677,7 @@ class Lighthouse extends DynamicBiomeDisp {
         newSmogGradientSquare.updateTile();
         {
         var smogGradientFrontColor2: Int = (isFront ? this.smogGradientFrontColor : this.smogGradientColor);
-        var rtChannelWeight77: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        newSmogGradientSquare.r = libs.MLib.round(red + (((smogGradientFrontColor2 >>> 16) : UInt) - red) * rtChannelWeight77) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        newSmogGradientSquare.g = libs.MLib.round(green + (((smogGradientFrontColor2 >>> 8 & 255) : UInt) - green) * rtChannelWeight77) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        newSmogGradientSquare.b = libs.MLib.round(blue + (((smogGradientFrontColor2 & 255) : UInt) - blue) * rtChannelWeight77) / 255.0;
+        newSmogGradientSquare.colorize(smogGradientFrontColor2);
         }
         newSmogGradientSquare.scaleX = this.level.viewport.wid * 2;
         newSmogGradientSquare.scaleY = ((isFront ? this.smogGradientFrontSquareHeight : this.smogGradientSquareHeight)) / this.smogGradientSquareImageHeight;

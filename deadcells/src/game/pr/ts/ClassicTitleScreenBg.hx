@@ -653,16 +653,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var rand: Float = 233.0 + Math.random() * 546.0;
         var rand2: Float = 417.0 + Math.random() * 33.0 * (Std.random(2) * 2 - 1);
         var p: HParticle = this.pool.alloc(this.fxSbAdd, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), rand, rand2, false, null, null);
-        var rtRgbMix: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var mixedRed: Float = red + (((11557905 >>> 16) : UInt) - red) * rtRgbMix;
-        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var mixedGreen: Float = green + (((11557905 >>> 8 & 255) : UInt) - green) * rtRgbMix;
-        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        var mixedBlue: Float = blue + (((11557905 & 255) : UInt) - blue) * rtRgbMix;
-        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+        p.colorize(11557905);
         p.setFadeS(0.05 + Math.random() * 0.09999999999999999, 0.6, 2.0);
         var value9: Float = Math.random() * 1.5;
         p.scaleX = p.scaleY = 2.5 + value9;

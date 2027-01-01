@@ -191,10 +191,7 @@ class HandBase extends en.Mob {
         }
         spr.rawTile.dx = iPoint.x;
         spr.rawTile.dy = iPoint.y;
-        maskShaderUvScale__.x = spr.rawTile.width / t.width * 2.0;
-        maskShaderUvScale__.y = 1.0;
-        maskShaderUvScale__.z = 0.0;
-        maskShaderUvScale__.w = 1.0;
+        maskShaderUvScale__.set(spr.rawTile.width / t.width * 2.0, 1.0);
         (cast this.glowFx.addShader(this.maskShader) : h3d.shader.AlphaMap);
         var group: String = (this.right ? "rightHandOpened" : "leftHandOpened");
         this.spr.get_anim().registerStateAnim(group, 0, null, null);
@@ -810,15 +807,9 @@ class HandBase extends en.Mob {
     spr2.y -= this.hei * 0.5;
     this.time += super.get_tmod();
     var maskShaderUvDelta__: h3d.Vector = this.maskShader.uvDelta;
-    maskShaderUvDelta__.x = this.time * 0.015 * (this.right ? -1 : 1);
-    maskShaderUvDelta__.y = 0.0;
-    maskShaderUvDelta__.z = 0.0;
-    maskShaderUvDelta__.w = 1.0;
+    maskShaderUvDelta__.set(this.time * 0.015 * (this.right ? -1 : 1), 0.0);
     var maskShaderUvScale__: h3d.Vector = this.maskShader.uvScale;
-    maskShaderUvScale__.x = this.impulseDir;
-    maskShaderUvScale__.y = 1.0;
-    maskShaderUvScale__.z = 0.0;
-    maskShaderUvScale__.w = 1.0;
+    maskShaderUvScale__.set(this.impulseDir, 1.0);
     if (this.curAction == en.mob.boss.giant.GHAction.GH_Idle && !this.forceClosed) {
         var spr3: HSprite = this.spr;
         var x: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.06 + this.__uid) * 2.0;

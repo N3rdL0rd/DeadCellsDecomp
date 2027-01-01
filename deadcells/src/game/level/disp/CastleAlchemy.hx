@@ -182,16 +182,7 @@ class CastleAlchemy extends Castle {
         be.y = ymin * 24;
         be.scaleX = (xmax - xmin) * 24 / be.t.width;
         be.scaleY = (ymax - ymin) * 24 / be.t.height * 1.5;
-        var rtChannelWeight170: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var mixedRed: Float = red + (((addColor >>> 16) : UInt) - red) * rtChannelWeight170;
-        be.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var mixedGreen: Float = green + (((addColor >>> 8 & 255) : UInt) - green) * rtChannelWeight170;
-        be.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        var mixedBlue: Float = blue + (((addColor & 255) : UInt) - blue) * rtChannelWeight170;
-        be.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+        be.colorize(addColor);
         var nrays = (xmax - xmin) * 4;
         var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
             for (i in 0...nrays) {
@@ -222,18 +213,7 @@ class CastleAlchemy extends Castle {
             var diffPx: Float = (ymax - cy) * 24.0;
             var be1T: h2d.Tile = be.t;
             be.scaleY = diffPx / be1T.height * (0.5 + ((Std.int(seed10) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
-            var rtChannelWeight233: Float = 1.0;
-            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value10: Float = (((addColor >>> 16) : UInt) - red) * rtChannelWeight233;
-            var value11: Float = red + value10;
-            be.r = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
-            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen: Float = green + (((addColor >>> 8 & 255) : UInt) - green) * rtChannelWeight233;
-            be.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            var value15: Float = (((addColor & 255) : UInt) - blue) * rtChannelWeight233;
-            var value16: Float = blue + value15;
-            be.b = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) / 255.0;
+            be.colorize(addColor);
             var rng6: Rand = this.rng;
             var seed6: Float = rng6.seed;
             var seed11: Float = (seed6 * 16807.0) % 2147483647.0;

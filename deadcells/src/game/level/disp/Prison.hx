@@ -649,13 +649,7 @@ class Prison extends BiomeDisp {
         be.y = ymin * 24;
         be.scaleX = (xmax - xmin) * 24 / be.t.width;
         be.scaleY = (ymax - ymin) * 24 / be.t.height * 1.5;
-        var rtChannelWeight52: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        be.r = libs.MLib.round(red + (((addColor >>> 16) : UInt) - red) * rtChannelWeight52) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        be.g = libs.MLib.round(green + (((addColor >>> 8 & 255) : UInt) - green) * rtChannelWeight52) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        be.b = libs.MLib.round(blue + (((addColor & 255) : UInt) - blue) * rtChannelWeight52) / 255.0;
+        be.colorize(addColor);
         var nrays: Int = (xmax - xmin) * 4;
         var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
         for (i in 0...nrays) {
@@ -675,15 +669,7 @@ class Prison extends BiomeDisp {
             rng5.seed = seed;
             var diffPx: Float = (ymax - cy) * 24.0;
             be.scaleY = diffPx / be.t.height * (0.5 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.75);
-            var rtChannelWeight110: Float = 1.0;
-            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value6: Float = (((addColor >>> 16) : UInt) - red) * rtChannelWeight110;
-            be.r = libs.MLib.round(red + value6) / 255.0;
-            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            be.g = libs.MLib.round(green + (((addColor >>> 8 & 255) : UInt) - green) * rtChannelWeight110) / 255.0;
-            var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            var value9: Float = (((addColor & 255) : UInt) - blue) * rtChannelWeight110;
-            be.b = libs.MLib.round(blue + value9) / 255.0;
+            be.colorize(addColor);
             var rng6: Rand = this.rng;
             var rand: Float = rng6.rand();
             var rng7: Rand = this.rng;

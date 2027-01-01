@@ -3557,10 +3557,7 @@ class Game extends Process implements hxbit.Serializable {
             listenerDirection.z = -1.0;
             listenerDirection.w = 1.0;
             var listenerUp: h3d.Vector = listener.up;
-            listenerUp.x = 0.0;
-            listenerUp.y = -1.0;
-            listenerUp.z = 0.0;
-            listenerUp.w = 1.0;
+            listenerUp.set(0.0, -1.0);
             var listenerPosition: h3d.Vector = listener.position;
             var hero4: en.Hero = this.hero;
             var hero3: en.Hero = this.hero;

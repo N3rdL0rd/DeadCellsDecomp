@@ -231,15 +231,9 @@ class Portal extends en.Interactive {
         }
         this.varDY /= assetsFx2.pages[0].height;
         var alphaMapUvDelta__: h3d.Vector = this.alphaMap.uvDelta;
-        alphaMapUvDelta__.x = this.alphaMapDU - this.varDX;
-        alphaMapUvDelta__.y = this.alphaMapDV - this.varDY;
-        alphaMapUvDelta__.z = 0.0;
-        alphaMapUvDelta__.w = 1.0;
+        alphaMapUvDelta__.set(this.alphaMapDU - this.varDX, this.alphaMapDV - this.varDY);
         var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale;
-        alphaMapUvScale__.x = this.alphaMapSU;
-        alphaMapUvScale__.y = this.alphaMapSV;
-        alphaMapUvScale__.z = 0.0;
-        alphaMapUvScale__.w = 1.0;
+        alphaMapUvScale__.set(this.alphaMapSU, this.alphaMapSV);
         var root: h2d.Mask = this.root;
         root.x = (this.cx + this.xr) * 24.0 - (this.root.width >> 1);
         root.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY - (this.root.height >> 1);

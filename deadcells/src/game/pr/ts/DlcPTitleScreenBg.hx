@@ -1582,12 +1582,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var rawTileHeight3: Int = bg3.rawTile.height;
         var value2: Float = Math.random() * 33.0;
         var p: HParticle = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), rand, rawTileHeight3 - value2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        p.r = libs.MLib.round(red + ((((202020 : UInt) >>> 16) : UInt) - red) * 0.99) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        p.g = libs.MLib.round(green + ((((202020 : UInt) >>> 8 & 255) : UInt) - green) * 0.99) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        p.b = libs.MLib.round(blue + ((((202020 : UInt) & 255) : UInt) - blue) * 0.99) / 255.0;
+        p.colorize(202020, 0.99);
         p.setFadeS(0.05 + Math.random() * 0.09999999999999999, 0.6, 2.0);
         p.scaleX = p.scaleY = 2.5 + Math.random() * 1.5;
         p.dx = 0.1 + Math.random() * 0.19999999999999998;
@@ -1681,12 +1676,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var rawTileHeight6: Int = bg5.rawTile.height;
         var value7: Float = Math.random() * 33.0;
         p = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), rand2, rawTileHeight6 - value7, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
-        var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
-        p.r = libs.MLib.round(red2 + ((((202020 : UInt) >>> 16) : UInt) - red2) * 0.99) / 255.0;
-        var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        p.g = libs.MLib.round(green2 + ((((202020 : UInt) >>> 8 & 255) : UInt) - green2) * 0.99) / 255.0;
-        var blue2: Float = (((16777215 : UInt) & 255) : UInt);
-        p.b = libs.MLib.round(blue2 + ((((202020 : UInt) & 255) : UInt) - blue2) * 0.99) / 255.0;
+        p.colorize(202020, 0.99);
         p.setFadeS(0.05 + Math.random() * 0.09999999999999999, 0.6, 2.0);
         p.scaleX = p.scaleY = 2.5 + Math.random() * 1.5;
         p.dx = 0.1 + Math.random() * 0.19999999999999998;

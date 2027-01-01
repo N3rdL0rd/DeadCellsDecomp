@@ -137,13 +137,7 @@ class Rat extends Critter {
         pivot.isUndefined = false;
         spr9.updateTile();
         var spr11: HSpriteBE = this.spr;
-        var rtChannelWeight: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        spr11.r = libs.MLib.round(red + ((((0 : UInt) >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        spr11.g = libs.MLib.round(green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        spr11.b = libs.MLib.round(blue + ((((0 : UInt) & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
+        spr11.colorize(0);
     }
 
     public override function postUpdate(): Void {

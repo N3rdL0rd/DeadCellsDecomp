@@ -100,10 +100,7 @@ class Arm {
         }
         upper.rawTile.dx = iPoint.x;
         upper.rawTile.dy = iPoint.y;
-        upperMaskShaderUvScale__.x = 1.0;
-        upperMaskShaderUvScale__.y = upper.rawTile.height / t.height * 2.0;
-        upperMaskShaderUvScale__.z = 0.0;
-        upperMaskShaderUvScale__.w = 1.0;
+        upperMaskShaderUvScale__.set(1.0, upper.rawTile.height / t.height * 2.0);
         this.lowerMaskShader = new h3d.shader.AlphaMap(t);
         var lowerMaskShaderUvScale__: h3d.Vector = this.lowerMaskShader.uvScale;
         var lower: HSprite = this.lower;
@@ -146,10 +143,7 @@ class Arm {
         }
         lower.rawTile.dx = iPoint2.x;
         lower.rawTile.dy = iPoint2.y;
-        lowerMaskShaderUvScale__.x = 1.0;
-        lowerMaskShaderUvScale__.y = lower.rawTile.height / t.height * 2.0;
-        lowerMaskShaderUvScale__.z = 0.0;
-        lowerMaskShaderUvScale__.w = 1.0;
+        lowerMaskShaderUvScale__.set(1.0, lower.rawTile.height / t.height * 2.0);
         this.braceletMaskShader = new h3d.shader.AlphaMap(t);
         var braceletMaskShaderUvScale__: h3d.Vector = this.braceletMaskShader.uvScale;
         var bracelet: HSprite = this.bracelet;
@@ -192,10 +186,7 @@ class Arm {
         }
         bracelet.rawTile.dx = iPoint3.x;
         bracelet.rawTile.dy = iPoint3.y;
-        braceletMaskShaderUvScale__.x = 1.0;
-        braceletMaskShaderUvScale__.y = bracelet.rawTile.height / t.height * 2.0;
-        braceletMaskShaderUvScale__.z = 0.0;
-        braceletMaskShaderUvScale__.w = 1.0;
+        braceletMaskShaderUvScale__.set(1.0, bracelet.rawTile.height / t.height * 2.0);
         (cast this.upperGlow.addShader(this.upperMaskShader) : h3d.shader.AlphaMap);
         (cast this.lowerGlow.addShader(this.lowerMaskShader) : h3d.shader.AlphaMap);
         (cast this.braceletGlow.addShader(this.braceletMaskShader) : h3d.shader.AlphaMap);
@@ -233,35 +224,17 @@ class Arm {
     public function postUpdate(dt: Float): Void {
         this.time += dt;
         var upperMaskShaderUvDelta__: h3d.Vector = this.upperMaskShader.uvDelta;
-        upperMaskShaderUvDelta__.x = 0.0;
-        upperMaskShaderUvDelta__.y = this.time * 0.015;
-        upperMaskShaderUvDelta__.z = 0.0;
-        upperMaskShaderUvDelta__.w = 1.0;
+        upperMaskShaderUvDelta__.set(0.0, this.time * 0.015);
         var lowerMaskShaderUvDelta__: h3d.Vector = this.lowerMaskShader.uvDelta;
-        lowerMaskShaderUvDelta__.x = 0.0;
-        lowerMaskShaderUvDelta__.y = this.time * 0.015;
-        lowerMaskShaderUvDelta__.z = 0.0;
-        lowerMaskShaderUvDelta__.w = 1.0;
+        lowerMaskShaderUvDelta__.set(0.0, this.time * 0.015);
         var braceletMaskShaderUvDelta__: h3d.Vector = this.braceletMaskShader.uvDelta;
-        braceletMaskShaderUvDelta__.x = 0.0;
-        braceletMaskShaderUvDelta__.y = this.time * 0.015;
-        braceletMaskShaderUvDelta__.z = 0.0;
-        braceletMaskShaderUvDelta__.w = 1.0;
+        braceletMaskShaderUvDelta__.set(0.0, this.time * 0.015);
         var upperMaskShaderUvScale__: h3d.Vector = this.upperMaskShader.uvScale;
-        upperMaskShaderUvScale__.x = 0.0;
-        upperMaskShaderUvScale__.y = this.impulseDir;
-        upperMaskShaderUvScale__.z = 0.0;
-        upperMaskShaderUvScale__.w = 1.0;
+        upperMaskShaderUvScale__.set(0.0, this.impulseDir);
         var lowerMaskShaderUvScale__: h3d.Vector = this.lowerMaskShader.uvScale;
-        lowerMaskShaderUvScale__.x = 0.0;
-        lowerMaskShaderUvScale__.y = this.impulseDir;
-        lowerMaskShaderUvScale__.z = 0.0;
-        lowerMaskShaderUvScale__.w = 1.0;
+        lowerMaskShaderUvScale__.set(0.0, this.impulseDir);
         var braceletMaskShaderUvScale__: h3d.Vector = this.braceletMaskShader.uvScale;
-        braceletMaskShaderUvScale__.x = 0.0;
-        braceletMaskShaderUvScale__.y = this.impulseDir;
-        braceletMaskShaderUvScale__.z = 0.0;
-        braceletMaskShaderUvScale__.w = 1.0;
+        braceletMaskShaderUvScale__.set(0.0, this.impulseDir);
         var hand2: en.mob.boss.giant.HandBase = this.hand;
         var handX: Float = hand2.spr.x + (hand2.right ? -11 : 11);
         if (hand2.spr.get_anim() != null) {

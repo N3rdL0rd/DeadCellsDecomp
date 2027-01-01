@@ -321,16 +321,7 @@ class QueenRapier extends tool.Weapon {
         pT.dy = -Std.int(0.5 * pT.height);
         p.animXr = 0.5;
         p.animYr = 0.5;
-        var rtChannelWeight101: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var mixedRed: Float = red + (((color >>> 16) : UInt) - red) * rtChannelWeight101;
-        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var mixedGreen: Float = green + (((color >>> 8 & 255) : UInt) - green) * rtChannelWeight101;
-        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        var mixedBlue: Float = blue + (((color & 255) : UInt) - blue) * rtChannelWeight101;
-        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+        p.colorize(color);
         p.rotation = ang;
         if (noFade) {
             p.a = alpha;
@@ -346,16 +337,7 @@ class QueenRapier extends tool.Weapon {
         pT2.dy = -Std.int(0.5 * pT2.height);
         p.animXr = 1.0;
         p.animYr = 0.5;
-        var rtChannelWeight125: Float = 1.0;
-        var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var mixedRed2: Float = red2 + (((color >>> 16) : UInt) - red2) * rtChannelWeight125;
-        p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
-        var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var mixedGreen2: Float = green2 + (((color >>> 8 & 255) : UInt) - green2) * rtChannelWeight125;
-        p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
-        var blue2: Float = (((16777215 : UInt) & 255) : UInt);
-        var mixedBlue2: Float = blue2 + (((color & 255) : UInt) - blue2) * rtChannelWeight125;
-        p.b = Std.int((mixedBlue2 > 0.0 ? mixedBlue2 + 0.5 : (mixedBlue2 < 0.0 ? mixedBlue2 - 0.5 : 0.0))) / 255.0;
+        p.colorize(color);
         p.rotation = ang;
         if (noFade) {
             p.a = alpha;
@@ -371,16 +353,7 @@ class QueenRapier extends tool.Weapon {
         pT3.dy = -Std.int(0.5 * pT3.height);
         p.animXr = 0.0;
         p.animYr = 0.5;
-        var rtChannelWeight149: Float = 1.0;
-        var red3: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var mixedRed3: Float = red3 + (((color >>> 16) : UInt) - red3) * rtChannelWeight149;
-        p.r = Std.int((mixedRed3 > 0.0 ? mixedRed3 + 0.5 : (mixedRed3 < 0.0 ? mixedRed3 - 0.5 : 0.0))) / 255.0;
-        var green3: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var mixedGreen3: Float = green3 + (((color >>> 8 & 255) : UInt) - green3) * rtChannelWeight149;
-        p.g = Std.int((mixedGreen3 > 0.0 ? mixedGreen3 + 0.5 : (mixedGreen3 < 0.0 ? mixedGreen3 - 0.5 : 0.0))) / 255.0;
-        var blue3: Float = (((16777215 : UInt) & 255) : UInt);
-        var mixedBlue3: Float = blue3 + (((color & 255) : UInt) - blue3) * rtChannelWeight149;
-        p.b = Std.int((mixedBlue3 > 0.0 ? mixedBlue3 + 0.5 : (mixedBlue3 < 0.0 ? mixedBlue3 - 0.5 : 0.0))) / 255.0;
+        p.colorize(color);
         p.rotation = ang;
         if (noFade) {
             p.a = alpha;

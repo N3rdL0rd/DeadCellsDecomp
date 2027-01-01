@@ -197,16 +197,7 @@ class Enforcer extends en.Mob {
         atk.dynOnChargeComplete = () -> {
         var p: HParticle = this._level.fx.playEnmAnimTop(fxs.get(skillName), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.2, atk.getCastSpeed(), null);
         if (!this.shielded) {
-            var rtRgbMix: Float = 1.0;
-            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var mixedRed: Float = red + ((((14756869 : UInt) >>> 16) : UInt) - red) * rtRgbMix;
-            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen: Float = green + ((((14756869 : UInt) >>> 8 & 255) : UInt) - green) * rtRgbMix;
-            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            var mixedBlue: Float = blue + ((((14756869 : UInt) & 255) : UInt) - blue) * rtRgbMix;
-            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+            p.colorize(14756869);
         }
         if (followUp != null) {
             var oldSkill: OldSkill = this.getOldSkill(followUp);

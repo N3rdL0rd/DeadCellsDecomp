@@ -44,13 +44,7 @@ class LifeBar {
         {
         var outline2: HSpriteBE = this.outline;
         var lineCol: Int = this.lineCol;
-        var rtChannelWeight26: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        outline2.r = libs.MLib.round(red + (((lineCol >>> 16) : UInt) - red) * rtChannelWeight26) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        outline2.g = libs.MLib.round(green + (((lineCol >>> 8 & 255) : UInt) - green) * rtChannelWeight26) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        outline2.b = libs.MLib.round(blue + (((lineCol & 255) : UInt) - blue) * rtChannelWeight26) / 255.0;
+        outline2.colorize(lineCol);
         }
         this.outline.a = this.lineAlpha;
         this.outline.scaleX = wid / this.outline.t.width;
@@ -158,13 +152,7 @@ class LifeBar {
             n3 = Math.round(bright7 * 255.0);
         }
         var color: Int = n << 16 | n2 << 8 | n3;
-        var rtChannelWeight150: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        bg2.r = libs.MLib.round(red + (((color >>> 16) : UInt) - red) * rtChannelWeight150) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        bg2.g = libs.MLib.round(green + (((color >>> 8 & 255) : UInt) - green) * rtChannelWeight150) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        bg2.b = libs.MLib.round(blue + (((color & 255) : UInt) - blue) * rtChannelWeight150) / 255.0;
+        bg2.colorize(color);
         }
         this.bg.scaleX = (wid - this.padding * 2) / this.bg.t.width;
         this.bg.scaleY = (hei - this.padding * 2) / this.bg.t.height;
@@ -188,13 +176,7 @@ class LifeBar {
         this.bar = hSpriteBE4;
         {
         var bar2: HSpriteBE = this.bar;
-        var rtChannelWeight198: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        bar2.r = libs.MLib.round(red + (((col >>> 16) : UInt) - red) * rtChannelWeight198) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        bar2.g = libs.MLib.round(green + (((col >>> 8 & 255) : UInt) - green) * rtChannelWeight198) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        bar2.b = libs.MLib.round(blue + (((col & 255) : UInt) - blue) * rtChannelWeight198) / 255.0;
+        bar2.colorize(col);
         }
         var outline3: HSpriteBE = this.outline;
         outline3.x = this.x;

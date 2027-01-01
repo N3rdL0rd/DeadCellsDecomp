@@ -136,13 +136,7 @@ class LifeBar extends h2d.Object {
         var hSpriteBE8: HSpriteBE = assetsUi9.hbe_get(sbAdd3, "alphaRamp");
         this.beHealGrad = hSpriteBE8;
         var beHealGrad: HSpriteBE = this.beHealGrad;
-        var rtChannelWeight: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        beHealGrad.r = libs.MLib.round(red + ((((16776960 : UInt) >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        beHealGrad.g = libs.MLib.round(green + ((((16776960 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        beHealGrad.b = libs.MLib.round(blue + ((((16776960 : UInt) & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
+        beHealGrad.colorize(16776960);
         this.fInfection = new h2d.Flow(this);
         this.buffFlow = new h2d.Flow(this);
         this.buffFlow.set_visible(false);
@@ -620,30 +614,14 @@ class LifeBar extends h2d.Object {
                     beBackground = hSpriteBE;
                     var rtChannelWeight53: Float = 1.0;
                     {
-                    var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-                    var mixedRed: Float = red + ((((3487029 : UInt) >>> 16) : UInt) - red) * rtChannelWeight53;
-                    beBackground.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                    var outerWid: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                    var mixedGreen: Float = outerWid + ((((3487029 : UInt) >>> 8 & 255) : UInt) - outerWid) * rtChannelWeight53;
-                    beBackground.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                    var blue: Float = (((16777215 : UInt) & 255) : UInt);
-                    var mixedBlue: Float = blue + ((((3487029 : UInt) & 255) : UInt) - blue) * rtChannelWeight53;
-                    beBackground.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                    beBackground.colorize(3487029, rtChannelWeight53);
                     }
                     var assetsUi3: SpriteLib = Assets.ui;
                     var hSpriteBE2: HSpriteBE = assetsUi3.hbe_get(activeBatchStep, "walterWhite");
                     beActiveStep = hSpriteBE2;
                     var rtChannelWeight74: Float = 1.0;
                     {
-                    var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-                    var mixedRed: Float = red + ((((16744448 : UInt) >>> 16) : UInt) - red) * rtChannelWeight74;
-                    beActiveStep.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                    var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                    var mixedGreen: Float = green + ((((16744448 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight74;
-                    beActiveStep.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                    var blue: Float = (((16777215 : UInt) & 255) : UInt);
-                    var mixedBlue: Float = blue + ((((16744448 : UInt) & 255) : UInt) - blue) * rtChannelWeight74;
-                    beActiveStep.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                    beActiveStep.colorize(16744448, rtChannelWeight74);
                     }
                     this.fInfection.addChild(activeBatchStep);
                 } else {

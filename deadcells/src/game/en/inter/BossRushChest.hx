@@ -121,13 +121,7 @@ class BossRushChest extends en.Interactive {
         var hSpriteBE: HSpriteBE = assetsFx.hbe_get(fxMidAddSb, "treasureGodRay", 0, 0.5, 0);
         this.godRays = hSpriteBE;
         var godRays: HSpriteBE = this.godRays;
-        var rtChannelWeight: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        godRays.r = libs.MLib.round(red + ((((2575891 : UInt) >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        godRays.g = libs.MLib.round(green + ((((2575891 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        godRays.b = libs.MLib.round(blue + ((((2575891 : UInt) & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
+        godRays.colorize(2575891);
         this.godRays.x = super.get_headX();
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var value4: Float = levelMap.getCeilY(this.cx, this.cy, null, null) - 1.5;

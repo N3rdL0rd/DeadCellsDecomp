@@ -317,13 +317,7 @@ class Splatter {
         spr2.updateTile();
         var spr3: HSpriteBE = this.spr;
         var col2: Int = cast(col, Int);
-        var rtChannelWeight: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        spr3.r = libs.MLib.round(red + (((col2 >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        spr3.g = libs.MLib.round(green + (((col2 >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        spr3.b = libs.MLib.round(blue + (((col2 & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
+        spr3.colorize(col2);
         this.spr.scaleX = 0.8 + Math.random() * 0.3999999999999999;
         this.spr.scaleY = 0.8 + Math.random() * 0.3999999999999999;
         var spr4: HSpriteBE = this.spr;

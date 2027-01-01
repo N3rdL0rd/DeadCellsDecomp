@@ -424,19 +424,7 @@ class QueenArena extends BiomeDisp {
                     var p = fx.allocExternal(sbFireFront, fx.getTile("fxDotLarge"), x + rnd(0.0, 15.0, true), y - rnd(30.0, 35.0), (null : { var __alloc: Int; }));
                     var frontInfColor: Int = cast(frontInf.color, Int);
                     {
-                        var rtChannelWeight: Float = 1.0;
-                        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-                        var red2: Float = ((frontInfColor >>> 16) : UInt);
-                        var mixedRed: Float = red + (red2 - red) * rtChannelWeight;
-                        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                        var green2: Float = ((frontInfColor >>> 8 & 255) : UInt);
-                        var mixedGreen: Float = green + (green2 - green) * rtChannelWeight;
-                        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-                        var blue2: Float = ((frontInfColor & 255) : UInt);
-                        var mixedBlue: Float = blue + (blue2 - blue) * rtChannelWeight;
-                        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                        p.colorize(frontInfColor);
                     }
                     p.setFadeS(rnd(0.7, 1.0), 0.0, 1.0);
                     p.dx = rnd(0.0, 0.5, true);

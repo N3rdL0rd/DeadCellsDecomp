@@ -112,13 +112,7 @@ class BossRushDoor extends en.Interactive {
         {
             var gadd3: HSpriteBE = this.gadd;
             var glowColor: Int = this.glowColor;
-            var rtChannelWeight: Float = 1.0;
-            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            gadd3.r = libs.MLib.round(red + (((glowColor >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
-            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            gadd3.g = libs.MLib.round(green + (((glowColor >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
-            var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            gadd3.b = libs.MLib.round(blue + (((glowColor & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
+            gadd3.colorize(glowColor);
         }
         this.gadd.a = 1.0;
         var hSprite2: HSprite = Assets.common.h_get("exitGrid", 0.5, 1);

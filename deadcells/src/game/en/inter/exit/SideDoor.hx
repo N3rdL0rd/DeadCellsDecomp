@@ -135,13 +135,7 @@ class SideDoor extends en.inter.Exit {
             gadd2.y = (this.cy + this.yr) * 24.0;
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
-            var rtChannelWeight: Float = 1.0;
-            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            gadd3.r = libs.MLib.round(red + (((destColor4 >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
-            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            gadd3.g = libs.MLib.round(green + (((destColor4 >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
-            var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            gadd3.b = libs.MLib.round(blue + (((destColor4 & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
+            gadd3.colorize(destColor4);
             this.gadd.a = 1.0;
         }
     }

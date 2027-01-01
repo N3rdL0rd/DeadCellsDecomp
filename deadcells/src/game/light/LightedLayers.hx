@@ -433,10 +433,7 @@ class LightedLayers extends h2d.Layers {
             RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).effectIntensity = this.lightningAmount;
             RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).shadowIntensity = this.lightningShadowIntensity;
             var lightPos__2: h3d.Vector = RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).lightPos;
-            lightPos__2.x = this.lightningPos.x;
-            lightPos__2.y = this.lightningPos.y;
-            lightPos__2.z = 0.0;
-            lightPos__2.w = 1.0;
+            lightPos__2.set(this.lightningPos.x, this.lightningPos.y);
             var newOutput: h3d.mat.Texture;
             newOutput =         if (this.rtFreeIdx > 0) {
                 this.rtFree[--this.rtFreeIdx];
@@ -885,10 +882,7 @@ class LightedLayers extends h2d.Layers {
         displace.set_filter(h3d.mat.Data.Filter.Nearest);
         RecoveredField.read(this.displaceFx.shader,(null:Displacement)).normalMap = displace;
         var displacement__2: h3d.Vector = RecoveredField.read(this.displaceFx.shader,(null:Displacement)).displacement;
-        displacement__2.x = 6.0 / width;
-        displacement__2.y = 6.0 / height;
-        displacement__2.z = 0.0;
-        displacement__2.w = 1.0;
+        displacement__2.set(6.0 / width, 6.0 / height);
         var newOutput =     if (this.rtFreeIdx > 0) {
             this.rtFree[--this.rtFreeIdx];
         } else {
@@ -939,10 +933,7 @@ class LightedLayers extends h2d.Layers {
             s2DesatKeepColor__.z = desatKeepColor.z;
             s2DesatKeepColor__.w = desatKeepColor.w;
             var s2InputScale__: h3d.Vector = s2.inputScale;
-            s2InputScale__.x = 1.0 / width;
-            s2InputScale__.y = 1.0 / height;
-            s2InputScale__.z = 0.0;
-            s2InputScale__.w = 1.0;
+            s2InputScale__.set(1.0 / width, 1.0 / height);
             s2.decalAlpha = this.decalAlpha;
             var s2DecalA__: h3d.Vector = s2.decalA;
             var decalA2: h3d.Vector = this.decalA;
@@ -977,10 +968,7 @@ class LightedLayers extends h2d.Layers {
                 s2.glitchTexture = this.glitchNoise;
                 s2.glitchAmount = this.glitchAmount;
                 var s2GlitchScale__: h3d.Vector = s2.glitchScale;
-                s2GlitchScale__.x = 1.0 / this.glitchNoise.width;
-                s2GlitchScale__.y = 1.0 / this.glitchNoise.height;
-                s2GlitchScale__.z = 0.0;
-                s2GlitchScale__.w = 1.0;
+                s2GlitchScale__.set(1.0 / this.glitchNoise.width, 1.0 / this.glitchNoise.height);
             }
             if (s2.enableVhs) {
                 s2.vShiftScale = (this.level.game.cd.has("vhs") ? 5.0 : 0.0);
@@ -1398,10 +1386,7 @@ class RenderContextExtender {
             height = (t == null ? ctx.scene.height : t.height);
         }
         var v: h3d.Vector = ctx.baseShader.halfPixelInverse__;
-        v.x = 0.5 / (t == null ? ctx.engine.width : t.width);
-        v.y = 0.5 / (t == null ? ctx.engine.height : t.height);
-        v.z = 0.0;
-        v.w = 1.0;
+        v.set(0.5 / (t == null ? ctx.engine.width : t.width), 0.5 / (t == null ? ctx.engine.height : t.height));
         var vp: h3d.Vector = ctx.baseShader.viewport;
         vp.x = -width * 0.5 - startX;
         vp.y = -height * 0.5 - startY;

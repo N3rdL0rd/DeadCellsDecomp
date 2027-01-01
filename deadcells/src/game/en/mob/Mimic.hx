@@ -781,16 +781,7 @@ class Mimic extends en.Mob {
         p.animXr = 0.0;
         p.animYr = 0.5;
         {
-            var rtChannelWeight: Float = 1.0;
-            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var mixedRed: Float = red + (((color >>> 16) : UInt) - red) * rtChannelWeight;
-            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen: Float = green + (((color >>> 8 & 255) : UInt) - green) * rtChannelWeight;
-            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            var mixedBlue: Float = blue + (((color & 255) : UInt) - blue) * rtChannelWeight;
-            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+            p.colorize(color);
         }
         p.rotation = angle;
         p.a = alpha;

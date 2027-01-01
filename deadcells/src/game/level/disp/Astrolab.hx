@@ -657,18 +657,7 @@ class Astrolab extends BiomeDisp {
                         default:
                             throw "error";
                     };
-                    var rtChannelWeight: Float = 1.0;
-                    var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-                    var value11: Float = (((n3 >>> 16) : UInt) - red) * rtChannelWeight;
-                    var value12: Float = red + value11;
-                    e.r = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
-                    var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                    var mixedGreen: Float = green + (((n3 >>> 8 & 255) : UInt) - green) * rtChannelWeight;
-                    e.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                    var blue: Float = (((16777215 : UInt) & 255) : UInt);
-                    var value16: Float = (((n3 & 255) : UInt) - blue) * rtChannelWeight;
-                    var value17: Float = blue + value16;
-                    e.b = Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) / 255.0;
+                    e.colorize(n3);
                     var rng4: Rand = this.rng;
                     var seed3: Float = rng4.seed;
                     var seed7: Float = (seed3 * 16807.0) % 2147483647.0;
@@ -805,26 +794,8 @@ class Astrolab extends BiomeDisp {
                 default:
                     throw "error";
             }
-            var rtChannelWeight58: Float = 1.0;
-            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var mixedRed: Float = red + (((c >>> 16) : UInt) - red) * rtChannelWeight58;
-            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen: Float = green + (((c >>> 8 & 255) : UInt) - green) * rtChannelWeight58;
-            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            var mixedBlue: Float = blue + (((c & 255) : UInt) - blue) * rtChannelWeight58;
-            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
-            var rtChannelWeight67: Float = 1.0;
-            var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var mixedRed2: Float = red2 + (((c >>> 16) : UInt) - red2) * rtChannelWeight67;
-            p2.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
-            var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen2: Float = green2 + (((c >>> 8 & 255) : UInt) - green2) * rtChannelWeight67;
-            p2.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
-            var blue2: Float = (((16777215 : UInt) & 255) : UInt);
-            var mixedBlue2: Float = blue2 + (((c & 255) : UInt) - blue2) * rtChannelWeight67;
-            p2.b = Std.int((mixedBlue2 > 0.0 ? mixedBlue2 + 0.5 : (mixedBlue2 < 0.0 ? mixedBlue2 - 0.5 : 0.0))) / 255.0;
+            p.colorize(c);
+            p2.colorize(c);
             this.starAccu -= 16.0;
         }
         this.bgPool.update(this.tmod * 0.5, null);

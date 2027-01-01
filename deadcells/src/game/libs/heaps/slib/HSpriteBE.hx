@@ -190,7 +190,7 @@ class HSpriteBE extends BatchElement implements SpriteInterface {
 	public inline function uncolorize() {
 		libs.misc.Color.uncolorizeBatchElement(this);
 	}
-	public inline function colorize(c:UInt, ?ratio=1.0) {
+	public inline function colorize(c:UInt, ratio=1.0) {
 		libs.misc.Color.colorizeBatchElement(this, c, ratio);
 	}
 	public inline function isColorized() return r!=1 || g!=1 || b!=1;

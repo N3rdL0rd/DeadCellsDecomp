@@ -81,17 +81,11 @@ class SlicePart extends Entity {
             throw "Cannot access tile when there is multiple pages";
         }
         var y: Float = sprLib2.pages[0].height / sprFrameData.hei;
-        alphaMapUvScale__.x = sprLib.pages[0].width / sprFrameData.wid;
-        alphaMapUvScale__.y = y;
-        alphaMapUvScale__.z = 0.0;
-        alphaMapUvScale__.w = 1.0;
+        alphaMapUvScale__.set(sprLib.pages[0].width / sprFrameData.wid, y);
         var modulX: Float = Math.max(sprFrameData.wid, sprFrameData.x) % Math.min(sprFrameData.wid, sprFrameData.x);
         var modulY: Float = Math.max(sprFrameData.hei, sprFrameData.y) % Math.min(sprFrameData.hei, sprFrameData.y);
         alphaMapUvScale__ = this.alphaMap.uvDelta;
-        alphaMapUvScale__.x = -modulX / sprFrameData.wid;
-        alphaMapUvScale__.y = -modulY / sprFrameData.hei;
-        alphaMapUvScale__.z = 0.0;
-        alphaMapUvScale__.w = 1.0;
+        alphaMapUvScale__.set(-modulX / sprFrameData.wid, -modulY / sprFrameData.hei);
         (cast this.spr.addShader(this.alphaMap) : h3d.shader.AlphaMap);
         if (this.baseSpr.shaders != null) {
             var shaders: hxsl.ShaderList = this.baseSpr.shaders;

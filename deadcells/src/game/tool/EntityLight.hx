@@ -39,16 +39,7 @@ class EntityLight {
         this.coreAlpha = coreAlpha;
         if (this.core != null) {
             var core: HSpriteBE = this.core;
-            var k: Float = 1.0;
-            var red: Float = (16777215 : UInt) >>> 16;
-            var mixedRed: Float = red + (((0 : UInt) >>> 16) - red) * k;
-            core.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-            var green: Float = (16777215 : UInt) >>> 8 & 255;
-            var mixedGreen: Float = green + (((0 : UInt) >>> 8 & 255) - green) * k;
-            core.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = (16777215 : UInt) & 255;
-            var mixedBlue: Float = blue + (((0 : UInt) & 255) - blue) * k;
-            core.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+            core.colorize(0);
         }
         this.invalidateDebug = true;
         this.coreColor = 0;

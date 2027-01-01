@@ -1321,10 +1321,7 @@ class LevelDisp extends Process {
         }
         if (this.camFogShader != null) {
             var camFogShaderCameraPos__: h3d.Vector = this.camFogShader.cameraPos;
-            camFogShaderCameraPos__.x = this.level.viewport.x;
-            camFogShaderCameraPos__.y = this.level.viewport.y;
-            camFogShaderCameraPos__.z = 0.0;
-            camFogShaderCameraPos__.w = 1.0;
+            camFogShaderCameraPos__.set(this.level.viewport.x, this.level.viewport.y);
         }
         this.updateLoreDecos();
     }

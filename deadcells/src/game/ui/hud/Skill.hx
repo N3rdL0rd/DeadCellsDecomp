@@ -1636,10 +1636,7 @@ class Skill extends h2d.Layers {
         if (this.cdOvl == null) {
             this.cdOvl = new h2d.Bitmap(Assets.ui.getTile("walterWhite"), null);
             var cdOvlColor: h3d.Vector = this.cdOvl.color;
-            cdOvlColor.x = 0.0;
-            cdOvlColor.y = 0.0;
-            cdOvlColor.z = 0.0;
-            cdOvlColor.w = 1.0;
+            cdOvlColor.set(0.0, 0.0);
             this.cdOvl.alpha = 0.66;
             this.cdTxt = Assets.makeText(null, null, true, null);
             this.cdTxt.set_textAlign(h2d.Text.Align.Center);

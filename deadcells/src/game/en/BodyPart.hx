@@ -165,13 +165,7 @@ class BodyPart extends Entity {
         this.be = hSpriteBE;
         var be2: HSpriteBE = this.be;
         var col: Int = this.col;
-        var rtChannelWeight27: Float = 1.0;
-        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-        be2.r = libs.MLib.round(red + (((col >>> 16) : UInt) - red) * rtChannelWeight27) / 255.0;
-        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        be2.g = libs.MLib.round(green + (((col >>> 8 & 255) : UInt) - green) * rtChannelWeight27) / 255.0;
-        var blue: Float = (((16777215 : UInt) & 255) : UInt);
-        be2.b = libs.MLib.round(blue + (((col & 255) : UInt) - blue) * rtChannelWeight27) / 255.0;
+        be2.colorize(col);
         var rotation: Float = Math.random() * 6.28;
         this.be.rotation = rotation;
         if (this.haveBlood) {
@@ -196,13 +190,7 @@ class BodyPart extends Entity {
             var blue: Float = ((bloodCol & 255) : UInt);
             var mixedBlue: Float = blue + ((((0 : UInt) & 255) : UInt) - blue) * value4;
             var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
-            var rtChannelWeight71: Float = 1.0;
-            var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
-            blood2.r = libs.MLib.round(red2 + (((color >>> 16) : UInt) - red2) * rtChannelWeight71) / 255.0;
-            var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            blood2.g = libs.MLib.round(green2 + (((color >>> 8 & 255) : UInt) - green2) * rtChannelWeight71) / 255.0;
-            var blue2: Float = (((16777215 : UInt) & 255) : UInt);
-            blood2.b = libs.MLib.round(blue2 + (((color & 255) : UInt) - blue2) * rtChannelWeight71) / 255.0;
+            blood2.colorize(color);
             var blood4: HSpriteBE = this.blood;
             blood4.a = 0.5 + Math.random() * 0.30000000000000004;
         }

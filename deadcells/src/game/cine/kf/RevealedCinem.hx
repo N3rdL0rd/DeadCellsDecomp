@@ -164,18 +164,7 @@ class RevealedCinem extends KeyframesCinematic {
             }
             var rand: Float = 0.5 + Math.random() * 0.6000000000000001;
             var p: HParticle = this.fxPool.alloc(this.fxSbNormal, rockPart, x, n8 * rand, (null : { var __alloc: Int; }), null);
-            var rtRgbMix: Float = 1.0;
-            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value7: Float = ((((3159397 : UInt) >>> 16) : UInt) - red) * rtRgbMix;
-            var value8: Float = red + value7;
-            p.r = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
-            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen: Float = green + ((((3159397 : UInt) >>> 8 & 255) : UInt) - green) * rtRgbMix;
-            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            var value12: Float = ((((3159397 : UInt) & 255) : UInt) - blue) * rtRgbMix;
-            var value13: Float = blue + value12;
-            p.b = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / 255.0;
+            p.colorize(3159397);
             p.setFadeS(0.6 + Math.random() * 0.4, 0.0, 1.0 + Math.random());
             var rand2: Float = z * (0.15 + Math.random() * 0.35);
             p.scaleX = p.scaleY = 0.1 + rand2;

@@ -795,16 +795,7 @@ class WeakHomunculusHead extends Entity {
                 body2._infos = Data.mob.byId.get(body2.type);
             }
             var propsColor: Int = cast(body2._infos.props.color, Int);
-            var rtChannelWeight1279: Float = 1.0;
-            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var mixedRed: Float = red + (((propsColor >>> 16) : UInt) - red) * rtChannelWeight1279;
-            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen: Float = green + (((propsColor >>> 8 & 255) : UInt) - green) * rtChannelWeight1279;
-            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = (((16777215 : UInt) & 255) : UInt);
-            var mixedBlue: Float = blue + (((propsColor & 255) : UInt) - blue) * rtChannelWeight1279;
-            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+            p.colorize(propsColor);
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
@@ -820,16 +811,7 @@ class WeakHomunculusHead extends Entity {
                 body4._infos = Data.mob.byId.get(body4.type);
             }
             var propsColor2: Int = cast(body4._infos.props.color, Int);
-            var rtChannelWeight1304: Float = 1.0;
-            var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var mixedRed2: Float = red2 + (((propsColor2 >>> 16) : UInt) - red2) * rtChannelWeight1304;
-            p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
-            var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var mixedGreen2: Float = green2 + (((propsColor2 >>> 8 & 255) : UInt) - green2) * rtChannelWeight1304;
-            p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
-            var blue2: Float = (((16777215 : UInt) & 255) : UInt);
-            var mixedBlue2: Float = blue2 + (((propsColor2 & 255) : UInt) - blue2) * rtChannelWeight1304;
-            p.b = Std.int((mixedBlue2 > 0.0 ? mixedBlue2 + 0.5 : (mixedBlue2 < 0.0 ? mixedBlue2 - 0.5 : 0.0))) / 255.0;
+            p.colorize(propsColor2);
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
