@@ -4,10 +4,10 @@ This project reconstructs the Haxe source of Dead Cells v35 for PC. Modders and 
 
 ## Status
 
-The project is a work in progress. The source builds HashLink bytecode images for Linux and Windows (OpenGL), and nearly all of their code is functionally equivalent to the original:
+The project is a work in progress. The source builds HashLink bytecode images for Linux and Windows (OpenGL) whose game code is functionally equivalent to the original:
 
-- **Game code (Linux):** every compared function but one is equivalent to the original, either opcode for opcode or by behavioural equivalence.
-- **Game code (Windows):** all but a handful of compared functions are equivalent.
+- **Game code:** every compared function is equivalent to the original on both platforms, either opcode for opcode or by behavioural equivalence.
+- **Static data:** static fields and shader sources match the original.
 - **Libraries:** the game links the upstream libraries at the versions it was built with. A few of their functions do not match the original.
 
 Many equivalent functions are not yet byte-matching, and making them so is ongoing work. The [Linux](https://n3rdl0rd.github.io/DeadCellsDecomp/) and [Windows](https://n3rdl0rd.github.io/DeadCellsDecomp/windows/) progress pages show current counts and per-class scores for game code.
