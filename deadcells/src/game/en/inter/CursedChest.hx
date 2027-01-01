@@ -442,15 +442,6 @@ class CursedChest extends en.Interactive {
         var headBot8: HSprite;
         var scaleY3: Float;
         var ey: Int;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var cx2: Int;
-        var n: Int;
-        var yr2: Float;
-        var levelMap3: LevelMap;
-        var levelMap4: LevelMap;
-        var n2: Int;
-        var n3: Int;
         var ox: Float;
         var oy: Float;
         var spr2: HSprite;
@@ -834,13 +825,9 @@ class CursedChest extends en.Interactive {
                         var n23: Int = (n6 < n8 ? 1 : -1);
                         var flag9: Bool = true;
                         if (flag8) {
-                            var n24: Int;
                             for (i in n5...(n7 + 1)) {
                                 var levelMap8: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap9: LevelMap;
-                                var list: Array<Int>;
-                                var n25: Int;
-                                var n26: Int;
                                 var collision: Int;
                                 var flag10: Bool;
                                 if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
@@ -871,12 +858,10 @@ class CursedChest extends en.Interactive {
                                 if (!flag10) {
                                     var levelMap10: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit0, Int);
-                                    var wid4: Int;
                                     var cellIdx: Int = n22 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag11 = false;
                                     } else {
-                                        var fastSpots2: Array<SpotFlags>;
                                         var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
                                         flag11 = fastSpot3 != null
                                             && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0;
@@ -896,13 +881,9 @@ class CursedChest extends en.Interactive {
                                 }
                             }
                         } else {
-                            var n29: Int;
                             for (i2 in n5...(n7 + 1)) {
                                 var levelMap11: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap12: LevelMap;
-                                var list2: Array<Int>;
-                                var n30: Int;
-                                var n31: Int;
                                 var collision2: Int;
                                 var flag12: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
@@ -933,12 +914,10 @@ class CursedChest extends en.Interactive {
                                 if (!flag12) {
                                     var levelMap13: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit5: Int = cast(rtLimit0, Int);
-                                    var wid7: Int;
                                     var cellIdx: Int = i2 + n22 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag13 = false;
                                     } else {
-                                        var fastSpots3: Array<SpotFlags>;
                                         var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                                         flag13 = fastSpot4 != null
                                             && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0;
@@ -998,7 +977,6 @@ class CursedChest extends en.Interactive {
                         var n50: Int = (n35 < n37 ? 1 : -1);
                         var flag15: Bool = true;
                         if (flag14) {
-                            var n51: Int;
                             for (i3 in n34...(n36 + 1)) {
                                 var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n49, i3);
                                 if (!isPositionEmptyWithoutOneWay2) {
@@ -1013,7 +991,6 @@ class CursedChest extends en.Interactive {
                                 }
                             }
                         } else {
-                            var n53: Int;
                             for (i4 in n34...(n36 + 1)) {
                                 var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n49);
                                 if (!isPositionEmptyWithoutOneWay2) {
@@ -1193,13 +1170,9 @@ class CursedChest extends en.Interactive {
                         var n77: Int = (n60 < n62 ? 1 : -1);
                         var flag26: Bool = true;
                         if (flag25) {
-                            var n78: Int;
                             for (i5 in n59...(n61 + 1)) {
                                 var levelMap21: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap22: LevelMap;
-                                var list3: Array<Int>;
-                                var n79: Int;
-                                var n80: Int;
                                 var collision3: Int;
                                 var flag27: Bool;
                                 if (!(n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) || (n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei ? levelMap21.collisions[n76 + i5 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[n76 + i5 * levelMap21.wid] & 4 == 0) {
@@ -1230,12 +1203,10 @@ class CursedChest extends en.Interactive {
                                 if (!flag27) {
                                     var levelMap23: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit8: Int = cast(rtLimit1, Int);
-                                    var wid10: Int;
                                     var cellIdx: Int = n76 + i5 * levelMap23.wid;
                                     if (cellIdx >= levelMap23.fastSpots.length) {
                                         flag28 = false;
                                     } else {
-                                        var fastSpots4: Array<SpotFlags>;
                                         var fastSpot7: SpotFlags = levelMap23.fastSpots[cellIdx];
                                         flag28 = fastSpot7 != null
                                             && (rtLimit8 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit8 != 0;
@@ -1255,13 +1226,9 @@ class CursedChest extends en.Interactive {
                                 }
                             }
                         } else {
-                            var n83: Int;
                             for (i6 in n59...(n61 + 1)) {
                                 var levelMap24: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap25: LevelMap;
-                                var list4: Array<Int>;
-                                var n84: Int;
-                                var n85: Int;
                                 var collision4: Int;
                                 var flag29: Bool;
                                 if (!(i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei) || (i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei ? levelMap24.collisions[i6 + n76 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i6 + n76 * levelMap24.wid] & 4 == 0) {
@@ -1292,12 +1259,10 @@ class CursedChest extends en.Interactive {
                                 if (!flag29) {
                                     var levelMap26: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit9: Int = cast(rtLimit1, Int);
-                                    var wid13: Int;
                                     var cellIdx: Int = i6 + n76 * levelMap26.wid;
                                     if (cellIdx >= levelMap26.fastSpots.length) {
                                         flag30 = false;
                                     } else {
-                                        var fastSpots5: Array<SpotFlags>;
                                         var fastSpot8: SpotFlags = levelMap26.fastSpots[cellIdx];
                                         flag30 = fastSpot8 != null
                                             && (rtLimit9 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit9 != 0;
@@ -1357,7 +1322,6 @@ class CursedChest extends en.Interactive {
                         var n104: Int = (n89 < n91 ? 1 : -1);
                         var flag32: Bool = true;
                         if (flag31) {
-                            var n105: Int;
                             for (i7 in n88...(n90 + 1)) {
                                 if (!isPositionEmptyWithoutOneWay2(n103, i7)) {
                                     flag32 = false;
@@ -1371,7 +1335,6 @@ class CursedChest extends en.Interactive {
                                 }
                             }
                         } else {
-                            var n107: Int;
                             for (i8 in n88...(n90 + 1)) {
                                 if (!isPositionEmptyWithoutOneWay2(i8, n103)) {
                                     flag32 = false;
@@ -1548,13 +1511,9 @@ class CursedChest extends en.Interactive {
                             var n131: Int = (n114 < n116 ? 1 : -1);
                             var flag43: Bool = true;
                             if (flag42) {
-                                var n132: Int;
                                 for (i9 in n113...(n115 + 1)) {
                                     var levelMap34: LevelMap = rtOwner2.getLevelMap();
                                     var levelMap35: LevelMap;
-                                    var list5: Array<Int>;
-                                    var n133: Int;
-                                    var n134: Int;
                                     var collision5: Int;
                                     var flag44: Bool;
                                     if (!(n130 >= 0 && n130 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei) || (n130 >= 0 && n130 < levelMap34.wid && i9 >= 0 && i9 < levelMap34.hei ? levelMap34.collisions[n130 + i9 * levelMap34.wid] & 1 != 0 : true) && levelMap34.collisions[n130 + i9 * levelMap34.wid] & 4 == 0) {
@@ -1585,12 +1544,10 @@ class CursedChest extends en.Interactive {
                                     if (!flag44) {
                                         var levelMap36: LevelMap = rtOwner2.getLevelMap();
                                         var rtLimit12: Int = cast(rtLimit2, Int);
-                                        var wid16: Int;
                                         var cellIdx: Int = n130 + i9 * levelMap36.wid;
                                         if (cellIdx >= levelMap36.fastSpots.length) {
                                             flag23 = false;
                                         } else {
-                                            var fastSpots6: Array<SpotFlags>;
                                             var fastSpot11: SpotFlags = levelMap36.fastSpots[cellIdx];
                                             flag23 = fastSpot11 != null
                                                 && (rtLimit12 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << rtLimit12 != 0;
@@ -1610,13 +1567,9 @@ class CursedChest extends en.Interactive {
                                     }
                                 }
                             } else {
-                                var n137: Int;
                                 for (i10 in n113...(n115 + 1)) {
                                     var levelMap37: LevelMap = rtOwner2.getLevelMap();
                                     var levelMap38: LevelMap;
-                                    var list6: Array<Int>;
-                                    var n138: Int;
-                                    var n139: Int;
                                     var collision6: Int;
                                     var flag45: Bool;
                                     if (!(i10 >= 0 && i10 < levelMap37.wid && n130 >= 0 && n130 < levelMap37.hei) || (i10 >= 0 && i10 < levelMap37.wid && n130 >= 0 && n130 < levelMap37.hei ? levelMap37.collisions[i10 + n130 * levelMap37.wid] & 1 != 0 : true) && levelMap37.collisions[i10 + n130 * levelMap37.wid] & 4 == 0) {
@@ -1647,12 +1600,10 @@ class CursedChest extends en.Interactive {
                                     if (!flag45) {
                                         var levelMap39: LevelMap = rtOwner2.getLevelMap();
                                         var rtLimit13: Int = cast(rtLimit2, Int);
-                                        var wid19: Int;
                                         var cellIdx: Int = i10 + n130 * levelMap39.wid;
                                         if (cellIdx >= levelMap39.fastSpots.length) {
                                             flag46 = false;
                                         } else {
-                                            var fastSpots7: Array<SpotFlags>;
                                             var fastSpot12: SpotFlags = levelMap39.fastSpots[cellIdx];
                                             flag46 = fastSpot12 != null
                                                 && (rtLimit13 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << rtLimit13 != 0;
@@ -1712,7 +1663,6 @@ class CursedChest extends en.Interactive {
                             var n158: Int = (n143 < n145 ? 1 : -1);
                             var flag48: Bool = true;
                             if (flag47) {
-                                var n159: Int;
                                 for (i11 in n142...(n144 + 1)) {
                                     if (!isPositionEmptyWithoutOneWay3(n157, i11)) {
                                         flag48 = false;
@@ -1726,7 +1676,6 @@ class CursedChest extends en.Interactive {
                                     }
                                 }
                             } else {
-                                var n161: Int;
                                 for (i12 in n142...(n144 + 1)) {
                                     if (!isPositionEmptyWithoutOneWay3(i12, n157)) {
                                         flag48 = false;
@@ -1756,17 +1705,7 @@ class CursedChest extends en.Interactive {
         if (this.talkId < this.talks.length && this.isFocused && !this.cd.has("talk")) {
             this.cd.setS("talk", (4.3 + Math.random() * 0.2999999999999998), false);
             var talk: String = this.talks[this.talkId++];
-            if (this.life > 0 && !this.destroyed) {
-                super.say(talk, null, null, null);
-                if (this.lastSay != null) {
-                    var cd4: tool.Cooldown = this.cd;
-                    var cd5: tool.Cooldown = this.cd;
-                    var frames: Float = this.cd.getF("keepSaying");
-                    cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(talk);
         }
     }
 
@@ -1774,18 +1713,7 @@ class CursedChest extends en.Interactive {
         var atkSource: Entity = atk.source;
         if (Std.downcast(atkSource, en.mob.S_Cat) != null && !this.cd.hasSetS("lastCatReact", 8.0, false)) {
             this.cd.setS("talk", (4.3 + Math.random() * 0.2999999999999998), false);
-            var catReact: String = this.catReacts[Std.random(this.catReacts.length)];
-            if (this.life > 0 && !this.destroyed) {
-                super.say(catReact, null, null, null);
-                if (this.lastSay != null) {
-                    var cd4: tool.Cooldown = this.cd;
-                    var cd5: tool.Cooldown = this.cd;
-                    var frames: Float = this.cd.getF("keepSaying");
-                    cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(this.catReacts[Std.random(this.catReacts.length)]);
         }
     }
 

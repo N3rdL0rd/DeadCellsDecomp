@@ -164,18 +164,7 @@ class Tailor extends en.inter.Npc {
             Lang.t._("Si seulement Karl pouvait vous voir..."),
             Lang.t._("J'ADORE, J'ADHÈRE")
         ];
-        var txt: String = txts[Std.random(txts.length)];
-        if (this.life > 0 && !this.destroyed) {
-            super.say(txt, null, null, null);
-            if (this.lastSay != null) {
-                var cd4: tool.Cooldown = this.cd;
-                var cd5: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(txts[Std.random(txts.length)]);
         this.spr.get_anim().play("taylorDance", 10, null).setSpeed(0.5);
         this._level.lAudio.playEventAt(hxd.Res.sfx.npc.skinner_cissor, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         this.spr.get_anim().onEachLoop(function(): Void { var target = this._level.lAudio; target.playEventAt(hxd.Res.sfx.npc.skinner_cissor, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); });

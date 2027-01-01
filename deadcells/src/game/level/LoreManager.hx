@@ -1026,18 +1026,7 @@ class LoreManager implements hxbit.Serializable {
                         this.gc.cm.__add(function(): Void { this.get_fx().speech(e); }, 0, null);
                         this.gc.cm.__add(() -> {
         var label: String = Lang.t.get(s, null);
-        var life: Int = e.life;
-        if (life > 0 && !e.destroyed) {
-            e.say(label, null, null, null);
-            if (e.lastSay != null) {
-                var cd2: tool.Cooldown = e.cd;
-                var cd3: tool.Cooldown = e.cd;
-                var frames: Float = e.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / e.cd.baseFps * 0.7 * cd3.baseFps, false);
-                e.lastSay.hideBg();
-                e.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        e.sayAside(label);
         return;
     }, 0, null);
                     } else {

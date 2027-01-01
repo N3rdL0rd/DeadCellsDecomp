@@ -63,26 +63,12 @@ class AspectMaster extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var user: User;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var frames: Float;
         super.onActivate(by, lp);
         user = this.getUser();
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 3, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this.locked) {
-            var text: String = Lang.t._("U35_ASPECTMASTER_NOTAVAILABLE");
-            if (this.life > 0 && !this.destroyed) {
-                super.say(text, null, null, null);
-                if (this.lastSay != null) {
-                    cd3 = this.cd;
-                    cd4 = this.cd;
-                    frames = this.cd.getF("keepSaying");
-                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(Lang.t._("U35_ASPECTMASTER_NOTAVAILABLE"));
             if (hasJustUnlockedGuillainHead) {
                 this._level.game.log.head("Guillain");
             }
@@ -147,44 +133,11 @@ class AspectMaster extends en.inter.Npc {
         var random: Int = Std.random(3);
         switch (random) {
             case 0:
-                var text: String = Lang.t._("Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes"));
             case 1:
-                var text2: String = Lang.t._("Over here! Come give your body to science!");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Over here! Come give your body to science!"));
             case 2:
-                var text3: String = Lang.t._("My other collaborators? Let's just say that they... HAD to quit.");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("My other collaborators? Let's just say that they... HAD to quit."));
         }
     }
 

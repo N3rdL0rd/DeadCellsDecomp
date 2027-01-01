@@ -62,9 +62,6 @@ class Merchant extends en.Interactive {
 
     public override function initGfx(): Void {
         var desk: HSprite;
-        var deskPivot: SpritePivot;
-        var deskPivot2: SpritePivot;
-        var deskPivot3: SpritePivot;
         super.initGfx();
         if (this._level.map.infos.dlcId == Data.DlcKind.Purple) {
             {
@@ -171,16 +168,7 @@ class Merchant extends en.Interactive {
                     t = Lang.t._("...");
             }
             this.sid++;
-            if (this.life > 0 && !this.destroyed) {
-                super.say(t, null, null, null);
-                if (this.lastSay != null) {
-                    var cd2: tool.Cooldown = this.cd;
-                    var cd3: tool.Cooldown = this.cd;
-                    cd2.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(t);
         } else {
             if (this._level != null && ((cast this._level.getEntities(en.inter.ShopBooth) : Array<Entity>).length > 0 || (cast this._level.getEntities(en.inter.ShopCategory) : Array<Entity>).length > 0 || (cast this._level.getEntities(en.inter.OldShopCategory) : Array<Entity>).length > 0)) {
                 var t: String;
@@ -210,28 +198,9 @@ class Merchant extends en.Interactive {
                     }
                 }
                 this.sid++;
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(t, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        cd4.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(t);
             } else {
-                var text: String = Lang.t._("Je n'ai rien à vous vendre, dégagez !");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        cd6.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Je n'ai rien à vous vendre, dégagez !"));
             }
         }
     }
@@ -389,13 +358,9 @@ class Merchant extends en.Interactive {
                         var n23: Int = (n6 < n8 ? 1 : -1);
                         var flag8: Bool = true;
                         if (flag7) {
-                            var n24: Int;
                             for (i in n5...(n7 + 1)) {
                                 var levelMap8: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap9: LevelMap;
-                                var list: Array<Int>;
-                                var n25: Int;
-                                var n26: Int;
                                 var collision: Int;
                                 var flag9: Bool;
                                 if (!(n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n22 >= 0 && n22 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n22 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n22 + i * levelMap8.wid] & 4 == 0) {
@@ -426,12 +391,10 @@ class Merchant extends en.Interactive {
                                 if (!flag9) {
                                     var levelMap10: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit3: Int = cast(rtLimit0, Int);
-                                    var wid4: Int;
                                     var cellIdx: Int = n22 + i * levelMap10.wid;
                                     if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag10 = false;
                                     } else {
-                                        var fastSpots2: Array<SpotFlags>;
                                         var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
                                         flag10 = fastSpot3 != null
                                             && (rtLimit3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit3 != 0;
@@ -451,13 +414,9 @@ class Merchant extends en.Interactive {
                                 }
                             }
                         } else {
-                            var n29: Int;
                             for (i2 in n5...(n7 + 1)) {
                                 var levelMap11: LevelMap = rtOwner0.getLevelMap();
                                 var levelMap12: LevelMap;
-                                var list2: Array<Int>;
-                                var n30: Int;
-                                var n31: Int;
                                 var collision2: Int;
                                 var flag11: Bool;
                                 if (!(i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n22 >= 0 && n22 < levelMap11.hei ? levelMap11.collisions[i2 + n22 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n22 * levelMap11.wid] & 4 == 0) {
@@ -488,12 +447,10 @@ class Merchant extends en.Interactive {
                                 if (!flag11) {
                                     var levelMap13: LevelMap = rtOwner0.getLevelMap();
                                     var rtLimit4: Int = cast(rtLimit0, Int);
-                                    var wid7: Int;
                                     var cellIdx: Int = i2 + n22 * levelMap13.wid;
                                     if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag12 = false;
                                     } else {
-                                        var fastSpots3: Array<SpotFlags>;
                                         var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                                         flag12 = fastSpot4 != null
                                             && (rtLimit4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit4 != 0;
@@ -553,7 +510,6 @@ class Merchant extends en.Interactive {
                         var n50: Int = (n35 < n37 ? 1 : -1);
                         var flag15: Bool = true;
                         if (flag13) {
-                            var n51: Int;
                             for (i3 in n34...(n36 + 1)) {
                                 var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(n49, i3);
                                 if (!isPositionEmptyWithoutOneWay2) {
@@ -568,7 +524,6 @@ class Merchant extends en.Interactive {
                                 }
                             }
                         } else {
-                            var n53: Int;
                             for (i4 in n34...(n36 + 1)) {
                                 var isPositionEmptyWithoutOneWay2: Bool = isPositionEmptyWithoutOneWay(i4, n49);
                                 if (!isPositionEmptyWithoutOneWay2) {
@@ -751,13 +706,9 @@ class Merchant extends en.Interactive {
                         var n77: Int = (n60 < n62 ? 1 : -1);
                         var flag25: Bool = true;
                         if (flag24) {
-                            var n78: Int;
                             for (i5 in n59...(n61 + 1)) {
                                 var levelMap21: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap22: LevelMap;
-                                var list3: Array<Int>;
-                                var n79: Int;
-                                var n80: Int;
                                 var collision3: Int;
                                 var flag26: Bool;
                                 if (!(n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei) || (n76 >= 0 && n76 < levelMap21.wid && i5 >= 0 && i5 < levelMap21.hei ? levelMap21.collisions[n76 + i5 * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[n76 + i5 * levelMap21.wid] & 4 == 0) {
@@ -788,12 +739,10 @@ class Merchant extends en.Interactive {
                                 if (!flag26) {
                                     var levelMap23: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit7: Int = cast(rtLimit1, Int);
-                                    var wid10: Int;
                                     var cellIdx: Int = n76 + i5 * levelMap23.wid;
                                     if (cellIdx >= levelMap23.fastSpots.length) {
                                         flag14 = false;
                                     } else {
-                                        var fastSpots4: Array<SpotFlags>;
                                         var fastSpot7: SpotFlags = levelMap23.fastSpots[cellIdx];
                                         flag14 = fastSpot7 != null
                                             && (rtLimit7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit7 != 0;
@@ -813,13 +762,9 @@ class Merchant extends en.Interactive {
                                 }
                             }
                         } else {
-                            var n83: Int;
                             for (i6 in n59...(n61 + 1)) {
                                 var levelMap24: LevelMap = rtOwner1.getLevelMap();
                                 var levelMap25: LevelMap;
-                                var list4: Array<Int>;
-                                var n84: Int;
-                                var n85: Int;
                                 var collision4: Int;
                                 var flag27: Bool;
                                 if (!(i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei) || (i6 >= 0 && i6 < levelMap24.wid && n76 >= 0 && n76 < levelMap24.hei ? levelMap24.collisions[i6 + n76 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i6 + n76 * levelMap24.wid] & 4 == 0) {
@@ -850,12 +795,10 @@ class Merchant extends en.Interactive {
                                 if (!flag27) {
                                     var levelMap26: LevelMap = rtOwner1.getLevelMap();
                                     var rtLimit8: Int = cast(rtLimit1, Int);
-                                    var wid13: Int;
                                     var cellIdx: Int = i6 + n76 * levelMap26.wid;
                                     if (cellIdx >= levelMap26.fastSpots.length) {
                                         flag28 = false;
                                     } else {
-                                        var fastSpots5: Array<SpotFlags>;
                                         var fastSpot8: SpotFlags = levelMap26.fastSpots[cellIdx];
                                         flag28 = fastSpot8 != null
                                             && (rtLimit8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit8 != 0;
@@ -915,7 +858,6 @@ class Merchant extends en.Interactive {
                         var n104: Int = (n89 < n91 ? 1 : -1);
                         var flag30: Bool = true;
                         if (flag29) {
-                            var n105: Int;
                             for (i7 in n88...(n90 + 1)) {
                                 if (!isPositionEmptyWithoutOneWay2(n103, i7)) {
                                     flag30 = false;
@@ -929,7 +871,6 @@ class Merchant extends en.Interactive {
                                 }
                             }
                         } else {
-                            var n107: Int;
                             for (i8 in n88...(n90 + 1)) {
                                 if (!isPositionEmptyWithoutOneWay2(i8, n103)) {
                                     flag30 = false;

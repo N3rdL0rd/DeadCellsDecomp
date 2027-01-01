@@ -212,44 +212,11 @@ class TrainingKnight extends en.inter.Npc {
                     var sentenceIndex: Int = Std.random(3);
                     switch (sentenceIndex) {
                         case 0:
-                            var text: String = Lang.t._("Hello again! || TutoKnight training room emote");
-                            if (this.life > 0 && !this.destroyed) {
-                                super.say(text, null, null, null);
-                                if (this.lastSay != null) {
-                                    var cd3: tool.Cooldown = this.cd;
-                                    var cd4: tool.Cooldown = this.cd;
-                                    var frames: Float = this.cd.getF("keepSaying");
-                                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
-                                    this.lastSay.hideBg();
-                                    this.lastSay.tf.set_textColor(16777215);
-                                }
-                            }
+                            this.sayAside(Lang.t._("Hello again! || TutoKnight training room emote"));
                         case 1:
-                            var text2: String = Lang.t._("It's great to see you invested in your training!");
-                            if (this.life > 0 && !this.destroyed) {
-                                super.say(text2, null, null, null);
-                                if (this.lastSay != null) {
-                                    var cd5: tool.Cooldown = this.cd;
-                                    var cd6: tool.Cooldown = this.cd;
-                                    var frames2: Float = this.cd.getF("keepSaying");
-                                    cd5.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
-                                    this.lastSay.hideBg();
-                                    this.lastSay.tf.set_textColor(16777215);
-                                }
-                            }
+                            this.sayAside(Lang.t._("It's great to see you invested in your training!"));
                         case 2:
-                            var text3: String = Lang.t._("No pain, no gain!");
-                            if (this.life > 0 && !this.destroyed) {
-                                super.say(text3, null, null, null);
-                                if (this.lastSay != null) {
-                                    var cd7: tool.Cooldown = this.cd;
-                                    var cd8: tool.Cooldown = this.cd;
-                                    var frames3: Float = this.cd.getF("keepSaying");
-                                    cd7.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
-                                    this.lastSay.hideBg();
-                                    this.lastSay.tf.set_textColor(16777215);
-                                }
-                            }
+                            this.sayAside(Lang.t._("No pain, no gain!"));
                     }
             }
         }

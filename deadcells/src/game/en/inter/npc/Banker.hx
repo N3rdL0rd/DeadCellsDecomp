@@ -101,18 +101,7 @@ class Banker extends en.inter.Npc {
             case 2:
                 super.say(Lang.t._("U28_BANKER_DIALOG_NEED_KEY_3"), null, null, null);
             default:
-                var text: String = Lang.t._("U28_BANKER_DIALOG_NEED_KEY_4");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U28_BANKER_DIALOG_NEED_KEY_4"));
                 return;
         }
         this.doorSpeechId++;
@@ -127,56 +116,15 @@ class Banker extends en.inter.Npc {
         switch (Std.random(3)) {
             case 0:
                 s = Lang.t._("U28_BANKER_GREET_1");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(s, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(s);
             case 1:
                 s = Lang.t._("U28_BANKER_GREET_2");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(s, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(s);
             case 2:
                 s = Lang.t._("U28_BANKER_GREET_3");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(s, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd8: tool.Cooldown = this.cd;
-                        var cd9: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(s);
             default:
-                s = Lang.t._("U28_BANKER_GREET_1");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(s, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames4: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U28_BANKER_GREET_1"));
                 return;
         }
         if (!this.dropKeyOnCine) {

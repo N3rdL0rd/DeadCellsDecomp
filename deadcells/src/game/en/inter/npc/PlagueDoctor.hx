@@ -28,18 +28,7 @@ class PlagueDoctor extends en.inter.Npc {
             return;
         }
         if (this.cd.has("cured")) {
-            var text: String = Lang.t._("Je sais que c'est bon, mais il ne faut pas en abuser...");
-            if (this.life > 0 && !this.destroyed) {
-                super.say(text, null, null, null);
-                if (this.lastSay != null) {
-                    var cd3: tool.Cooldown = this.cd;
-                    var cd2: tool.Cooldown = this.cd;
-                    var frames: Float = this.cd.getF("keepSaying");
-                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(Lang.t._("Je sais que c'est bon, mais il ne faut pas en abuser..."));
         } else {
             this.playGreetings();
             return;

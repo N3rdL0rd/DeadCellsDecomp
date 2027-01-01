@@ -140,18 +140,7 @@ class S_Cat extends en.pet.PetMob {
     public function mariaCineEnd(): Void {
         super.setPosCase(this.parent.cx + this.parent.dir * 2, this.parent.cy, null, null);
         this.spr.get_anim().play("Petting", null, null);
-        var text: String = Lang.t._("DLCP_CAT_PET");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(Lang.t._("DLCP_CAT_PET"));
         this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
     }
 
@@ -1988,18 +1977,7 @@ class S_Cat extends en.pet.PetMob {
 
     public override function petReaction(): Void {
         this.spr.get_anim().play("Petting", null, null);
-        var text: String = Lang.t._("DLCP_CAT_PET");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(Lang.t._("DLCP_CAT_PET"));
         this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_pet, null, null, null);
     }
 

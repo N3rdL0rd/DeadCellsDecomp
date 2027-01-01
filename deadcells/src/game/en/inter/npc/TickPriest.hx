@@ -103,33 +103,14 @@ class TickPriest extends en.inter.Npc {
             }
         }
         this.sid++;
-        if (this.life > 0 && !this.destroyed) {
-            super.say(t, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(t);
     }
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         if (this.progress == 0) {
             var text: String = Lang.t._("Un nouveau disciple !");
-            if (this.life > 0 && !this.destroyed) {
-                super.say(text, null, null, null);
-                if (this.lastSay != null) {
-                    var cd2: tool.Cooldown = this.cd;
-                    var cd3: tool.Cooldown = this.cd;
-                    cd2.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(text);
         } else {
             var str: String = switch (Std.random(4)) {
                 case 0: Lang.t._("Repentez-vous...");
@@ -138,32 +119,12 @@ class TickPriest extends en.inter.Npc {
                 case 3: Lang.t._("Vous revoilà... Quelle dévotion !");
                 default: Lang.t._("Qu'est-ce qu'il est lourd, ce chapeau.");
             }
-            if (this.life > 0 && !this.destroyed) {
-                super.say(str, null, null, null);
-                if (this.lastSay != null) {
-                    var cd4: tool.Cooldown = this.cd;
-                    var cd5: tool.Cooldown = this.cd;
-                    cd4.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(str);
         }
     }
 
     public function reactToSacrifice(): Void {
-        var text: String = Lang.t._("LE SACRIFICE !");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(Lang.t._("LE SACRIFICE !"));
         this.cd.setS("dance", 2.0, false);
         if (!this.sacrificed) {
             this.sacrificed = true;

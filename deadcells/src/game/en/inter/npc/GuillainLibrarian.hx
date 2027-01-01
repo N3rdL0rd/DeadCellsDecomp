@@ -40,20 +40,7 @@ class GuillainLibrarian extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var text: String = Lang.t._("U28_LIBRARIAN_GREET_1");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(Lang.t._("U28_LIBRARIAN_GREET_1"));
     }
 
     public override function getEntityCLIDS(): Array<Int> {

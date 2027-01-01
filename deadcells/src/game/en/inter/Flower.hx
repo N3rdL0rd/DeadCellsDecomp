@@ -84,17 +84,7 @@ class Flower extends en.Interactive {
             case 2: Lang.t._("Aie !");
             default: Lang.t._("Aie !!");
         }
-        if (this.life > 0 && !this.destroyed) {
-            super.say(str, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(str);
     }
 
     public override function onDie(): Void {

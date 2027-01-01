@@ -181,18 +181,7 @@ class PerkMaster extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         super.lookAt(h);
-        var text: String = Lang.t._("Hé, bonjour monsieur le prisonnier !");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(Lang.t._("Hé, bonjour monsieur le prisonnier !"));
     }
 
     public function setDoor(wantOpen: Bool): Void {

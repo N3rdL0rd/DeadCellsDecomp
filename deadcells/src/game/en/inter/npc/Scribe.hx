@@ -50,18 +50,7 @@ class Scribe extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         if (this.progress == 0) {
-            var text: String = Lang.t._("Encore mort ?");
-            if (this.life > 0 && !this.destroyed) {
-                super.say(text, null, null, null);
-                if (this.lastSay != null) {
-                    var cd2: tool.Cooldown = this.cd;
-                    var cd3: tool.Cooldown = this.cd;
-                    var frames: Float = this.cd.getF("keepSaying");
-                    cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(Lang.t._("Encore mort ?"));
         } else {
             var str: String = switch (Std.random(4)) {
                 case 0: Lang.t._("Vous avez été lamentable.");
@@ -70,17 +59,7 @@ class Scribe extends en.inter.Npc {
                 case 3: Lang.t._("Encore mort ?");
                 default: Lang.t._("Vous mourez de plus en plus vite à ce que je vois.");
             }
-            if (this.life > 0 && !this.destroyed) {
-                super.say(str, null, null, null);
-                if (this.lastSay != null) {
-                    var cd4: tool.Cooldown = this.cd;
-                    var cd5: tool.Cooldown = this.cd;
-                    var frames2: Float = this.cd.getF("keepSaying");
-                    cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(str);
         }
     }
 

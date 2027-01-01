@@ -916,7 +916,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 if (forS != null) {
                     var cd2: tool.Cooldown = this.cd;
-                    var value: Float;
                     cd2.setF("stopIntengible", cast(forS, Float) * this.cd.baseFps, false);
                 }
                 this.intengibleShader = new Intengible(noiseTex);
@@ -1429,20 +1428,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var kindId: String = a.sourceItem.getKindId();
                 var flag2:Bool;
                 if (kindId != "DiverseDeckJuggernaut") {
-                    var kindId:String;
                     flag2 = a.sourceItem.getKindId() == "DiverseDeckCatalyst";
                 } else {
                     flag2 = true;
                 }
                 var flag3:Bool;
                 if (!flag2) {
-                    var kindId:String;
                     flag3 = a.sourceItem.getKindId() == "DiverseDeckElectro";
                 } else {
                     flag3 = true;
                 }
                 if (!flag3) {
-                    var kindId:String;
                     flag = a.sourceItem.getKindId() == "DiverseDeckWatcher";
                 } else {
                     flag = true;
@@ -1726,14 +1722,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return this._level == null ? null : this.getLevelMap().getRoomAt(this.cx, this.cy);
     }
 
-    /** Says a remark without a background, in white, which stays up for less time. **/
-    extern public inline function sayAside(str: String): Void {
+    /** Says a remark without a background, in white by default, which stays up for less time. **/
+    extern public inline function sayAside(str: String, ?color: Int = 0xFFFFFF): Void {
         if (this.life > 0 && !this.destroyed) {
             this.say(str, null, null, null);
             if (this.lastSay != null) {
                 this.cd.setF("keepSaying", this.cd._secToFrames(this.cd.getS("keepSaying") * 0.7), false);
                 this.lastSay.hideBg();
-                this.lastSay.tf.textColor = 0xFFFFFF;
+                this.lastSay.tf.textColor = color;
             }
         }
     }
@@ -1911,7 +1907,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (gameCd.has("critFlash")) {
                 flag2 = true;
             } else {
-                var value2: Float;
                 gameCd.setF("critFlash", value, true, null);
                 flag2 = false;
             }
@@ -2768,7 +2763,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             var necromancyClones: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
             necromancyClones = cast this.necromancyClones;
-            var n2: Int;
             var signX: Int = switch (i % 4) {
                 case 0, 1: 1;
                 case 2, 3: -1;
@@ -3089,7 +3083,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cd2.has("invisDisp")) {
                 flag2 = true;
             } else {
-                var value6: Float;
                 cd2.setF("invisDisp", frames, false);
                 flag2 = false;
             }
@@ -3108,7 +3101,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cd3.has("globalShieldFx")) {
                 flag4 = true;
             } else {
-                var value8: Float;
                 cd3.setF("globalShieldFx", frames, false);
                 flag4 = false;
             }
@@ -3128,7 +3120,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (cd4.has("necromancySparkleFx")) {
                 flag6 = true;
             } else {
-                var value10: Float;
                 cd4.setF("necromancySparkleFx", rand, false);
                 flag6 = false;
             }
@@ -3154,18 +3145,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function spriteUpdate(): Void {
-        var value: Float;
-        var value2: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var iPoint: h2d.col.IPoint;
         var pivot: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var libGroup: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var libGroup2: LibGroup;
-        var frameData3: FrameData;
         if (this.easeSpritePos) {
             var r: Float = this._level.accu * 0.5;
             var spr2: HSprite = this.spr;
@@ -3515,7 +3496,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function onStep(): Void {
         var levelMap: LevelMap;
-        var n: Int;
         levelMap = this.getLevelMap();
         var cellIdx: Int = this.cx + this.cy * levelMap.wid;
         var flag: Bool;
@@ -3834,7 +3814,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var levelMap6: level.LevelMap;
                     var levelMap7: level.LevelMap;
                     var fastSpot2: level.LevelTypes.SpotFlags;
-                    var tr0_var354: Int;
                     var levelMap8: level.LevelMap;
                     var levelMap9: level.LevelMap;
                     var levelMap10: level.LevelMap;
@@ -3843,7 +3822,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var levelMap12: level.LevelMap;
                     var levelMap13: level.LevelMap;
                     var fastSpot4: level.LevelTypes.SpotFlags;
-                    var tr0_var615: Int;
                     var tr0_rtFlag0:Bool = false;
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = this;

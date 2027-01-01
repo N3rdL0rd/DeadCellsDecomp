@@ -76,21 +76,7 @@ class BankATMButton extends en.Interactive {
         } else {
             this._level.lAudio.playEvent(this.maxBorrowSound, null, null, null);
             var text: String = Lang.t._("U28_ATM_LIMIT");
-            var color: Null<Int> = Text.COLORS.get("BR");
-            if (color == null) {
-                color = 16777215;
-            }
-            if (this.life > 0 && !this.destroyed) {
-                super.say(text, null, null, null);
-                if (this.lastSay != null) {
-                    var cd2: tool.Cooldown = this.cd;
-                    var cd3: tool.Cooldown = this.cd;
-                    var frames: Float = this.cd.getF("keepSaying");
-                    cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(cast(color, Int));
-                }
-            }
+            this.sayAside(text, Text.COLORS.get("BR"));
         }
     }
 
@@ -108,70 +94,15 @@ class BankATMButton extends en.Interactive {
             var random: Int = Std.random(4);
             switch (random) {
                 case 0:
-                    var text: String = Lang.t._("U28_ATM_GIVE_MONEY_1");
-                    if (this.life > 0 && !this.destroyed) {
-                        this.say(text, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd5: tool.Cooldown = this.cd;
-                            var cd6: tool.Cooldown = this.cd;
-                            var frames: Float = this.cd.getF("keepSaying");
-                            cd5.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd6.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(Lang.t._("U28_ATM_GIVE_MONEY_1"));
                 case 1:
-                    var text2: String = Lang.t._("U28_ATM_GIVE_MONEY_2");
-                    if (this.life > 0 && !this.destroyed) {
-                        this.say(text2, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd7: tool.Cooldown = this.cd;
-                            var cd8: tool.Cooldown = this.cd;
-                            var frames2: Float = this.cd.getF("keepSaying");
-                            cd7.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(Lang.t._("U28_ATM_GIVE_MONEY_2"));
                 case 2:
-                    var text3: String = Lang.t._("U28_ATM_GIVE_MONEY_3");
-                    if (this.life > 0 && !this.destroyed) {
-                        this.say(text3, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd9: tool.Cooldown = this.cd;
-                            var cd10: tool.Cooldown = this.cd;
-                            var frames3: Float = this.cd.getF("keepSaying");
-                            cd9.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd10.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(Lang.t._("U28_ATM_GIVE_MONEY_3"));
                 case 3:
-                    var text4: String = Lang.t._("U28_ATM_GIVE_MONEY_4");
-                    if (this.life > 0 && !this.destroyed) {
-                        this.say(text4, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd11: tool.Cooldown = this.cd;
-                            var cd12: tool.Cooldown = this.cd;
-                            var frames4: Float = this.cd.getF("keepSaying");
-                            cd11.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd12.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(Lang.t._("U28_ATM_GIVE_MONEY_4"));
                 default:
-                    var text5: String = Lang.t._("U28_ATM_GIVE_MONEY_1");
-                    if (this.life > 0 && !this.destroyed) {
-                        this.say(text5, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd4: tool.Cooldown = this.cd;
-                            var cd3: tool.Cooldown = this.cd;
-                            var frames5: Float = this.cd.getF("keepSaying");
-                            cd4.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(Lang.t._("U28_ATM_GIVE_MONEY_1"));
                     return;
             }
         }

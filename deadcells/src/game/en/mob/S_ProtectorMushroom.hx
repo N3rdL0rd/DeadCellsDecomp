@@ -59,15 +59,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
-        var arg0Cx: Int;
-        var n: Int;
-        var arg0Yr: Float;
-        var groundYr: Float;
-        var levelMap2: LevelMap;
-        var n2: Int;
-        var n3: Int;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (!flag) {
             return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
@@ -90,15 +81,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         return true;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var levelMap3: LevelMap;
-        var levelMap: LevelMap;
-        var arg0Cx: Int;
-        var n: Int;
-        var arg0Yr: Float;
-        var groundYr: Float;
-        var levelMap2: LevelMap;
-        var n2: Int;
-        var n3: Int;
         var flag: Bool = this._level != null && this.getLevelMap() != null && (this.getLevelMap().hasColl(this.cx, this.cy + 1) && this.yr >= this.getLevelMap().getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = this.getLevelMap(); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (flag) {
             return this.cd.has("land");
@@ -502,45 +484,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         this.explosion = super.createOldSkill(inf.id, null);
         this.explosion.setTimers(inf.charge, inf.coolDown, null);
         this.explosion.dynOnChargeComplete = () -> {
-            var all: en.mob.S_ProtectorMushroom;
-            var dir2: LevelMap;
-            var n2: Int;
-            var n3: Int;
-            var n4: Int;
-            var n5: Int;
             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
             var ratio: Float;
-            var typeof2: Type.ValueType;
-            var str: String;
-            var values: Array<Float>;
-            var value14: Float;
-            var value15: Float;
-            var seed2: Float;
-            var value16: Float;
-            var value17: Float;
-            var typeof3: Type.ValueType;
-            var valueType: Type.ValueType;
-            var value18: Float;
-            var value19: Float;
-            var value20: Float;
-            var seed3: Float;
-            var value21: Float;
             var inf2: Data.Mob_skill;
-            var typeof4: Type.ValueType;
-            var str2: String;
-            var values2: Array<Float>;
-            var value22: Float;
-            var value23: Float;
-            var seed4: Float;
-            var value24: Float;
-            var value25: Float;
-            var typeof5: Type.ValueType;
-            var valueType2: Type.ValueType;
-            var value28: Float;
-            var value29: Float;
-            var value30: Float;
-            var seed5: Float;
-            var value31: Float;
             var range: Float = inf.radius;
             var fullDist: Int = 3;
             this.hei = 48.0;
@@ -579,7 +525,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     var levelMap6: level.LevelMap;
                     var levelMap7: level.LevelMap;
                     var fastSpot2: level.LevelTypes.SpotFlags;
-                    var tr0_var354: Int;
                     var levelMap8: level.LevelMap;
                     var levelMap9: level.LevelMap;
                     var levelMap10: level.LevelMap;
@@ -588,7 +533,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     var levelMap12: level.LevelMap;
                     var levelMap13: level.LevelMap;
                     var fastSpot4: level.LevelTypes.SpotFlags;
-                    var tr0_var615: Int;
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = this;
                     var hasColl: Bool;
@@ -1257,7 +1201,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     e.setAffectS(8, factor * 0.5);
                     var propsPower: Dynamic = this.chargingSkillInf.props.power2;
                     var propsPower3: Float;
-                    var value: Float;
                     var rangeRng: libs.Rand = null;
                     var rangeDeterministic: Bool = false;
                     if (propsPower == null) {
@@ -1454,32 +1397,11 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public override function noPetReaction(): Void {
         var text: String = Lang.t._("U30_HARDY_NOPAT");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(text);
     }
 
     public override function petReaction(): Void {
-        var text: String = Lang.t._("U30_HARDY_PAT");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(Lang.t._("U30_HARDY_PAT"));
     }
 
     public override function getEntityCLIDS(): Array<Int> {

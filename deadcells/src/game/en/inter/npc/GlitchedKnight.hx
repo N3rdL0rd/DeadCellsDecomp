@@ -74,34 +74,13 @@ class GlitchedKnight extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         var sentence: String = this.getSentence();
-        if (this.life > 0 && !this.destroyed) {
-            super.say(sentence, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(sentence);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (this.progress > 0 || this.cd.has("chatted")) {
-            var sentence: String = this.getSentence();
-            if (this.life > 0 && !this.destroyed) {
-                super.say(sentence, null, null, null);
-                if (this.lastSay != null) {
-                    var cd3: tool.Cooldown = this.cd;
-                    var cd2: tool.Cooldown = this.cd;
-                    var frames: Float = this.cd.getF("keepSaying");
-                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(this.getSentence());
             return;
         }
         var onComplete: (Void -> Void) = function() {

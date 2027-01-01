@@ -1371,21 +1371,7 @@ class FlyingSword extends en.Pet {
         }
         var text: String = textDeck[Std.random(textDeck.length - 1 + 1)];
         super.closeSay();
-        var textColor2: Null<Int> = textColor;
-        if (textColor2 == null) {
-            textColor2 = 16777215;
-        }
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd3: tool.Cooldown = this.cd;
-                var cd2: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(cast(textColor2, Int));
-            }
-        }
+        this.sayAside(text, textColor);
         this.lastSay.forceSfxPlay = true;
         this.lastSay.speechVolume = 0.5;
         this.cd.setS("punchlineCD", (5.0 + Math.random() * 5.0), false);
@@ -1601,7 +1587,6 @@ class FlyingSword extends en.Pet {
             var levelMap6: level.LevelMap;
             var levelMap7: level.LevelMap;
             var fastSpot2: level.LevelTypes.SpotFlags;
-            var tr0_var354: Int;
             var levelMap8: level.LevelMap;
             var levelMap9: level.LevelMap;
             var levelMap10: level.LevelMap;
@@ -1610,7 +1595,6 @@ class FlyingSword extends en.Pet {
             var levelMap12: level.LevelMap;
             var levelMap13: level.LevelMap;
             var fastSpot4: level.LevelTypes.SpotFlags;
-            var tr0_var615: Int;
 
             var tr0_rtLimit0:Null<Int> = null;
             var tr0_rtOwner0:Entity = parent3;
@@ -2323,17 +2307,7 @@ class FlyingSword extends en.Pet {
 
     public override function noPetReaction(): Void {
         var text: String = Lang.t._("U30_SERENADE_NOPAT");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(text);
     }
 
     public override function petReaction(): Void {
@@ -2341,52 +2315,18 @@ class FlyingSword extends en.Pet {
         this.cd.setS("noTalking", 2.0, false);
         if (this.petCount == 0) {
             var text: String = Lang.t._("U30_SERENADE_PAT_1");
-            if (this.life > 0 && !this.destroyed) {
-                super.say(text, null, null, null);
-                if (this.lastSay != null) {
-                    var cd3: tool.Cooldown = this.cd;
-                    var cd4: tool.Cooldown = this.cd;
-                    var frames: Float = this.cd.getF("keepSaying");
-                    cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(text);
         } else {
             if (this.petCount == 1) {
                 var text: String = Lang.t._("U30_SERENADE_PAT_2");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd5: tool.Cooldown = this.cd;
-                        var cd6: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd5.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(text);
             } else {
-                var text: String = Lang.t._("U30_SERENADE_PAT_3");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd7: tool.Cooldown = this.cd;
-                        var cd8: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd7.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U30_SERENADE_PAT_3"));
                 var parent: Entity;
                 parent = this.parent;
                 var dir: Int = (parent == null ? this.dir : ((parent.cx + parent.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 this.dir = dir;
                 this.spr.get_anim().play("atkB", null, null).onEnd(function() {
-        var arg0Cd: tool.Cooldown;
-        var arg0Cd2: tool.Cooldown;
-        var frames4: Float;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 1, null);
         atk.addTags([3, 7, 8, 9, 6, 10, 11, 12, 16]);
         tool.atk.AttackUtils.hit(atk, (cast this.parent : en.Hero));

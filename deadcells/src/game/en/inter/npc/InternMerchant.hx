@@ -36,122 +36,23 @@ class InternMerchant extends en.inter.Npc {
         super.onActivate(by, lp);
         switch (this.chatId++) {
             case 0:
-                var text: String = Lang.t._("Euh. Bonjour, j'imagine ?");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Euh. Bonjour, j'imagine ?"));
             case 1:
-                var text2: String = Lang.t._("Vous voulez m'acheter quelque chose ?");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Vous voulez m'acheter quelque chose ?"));
             case 2:
-                var text3: String = Lang.t._("C'est juste là.");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd8: tool.Cooldown = this.cd;
-                        var cd9: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("C'est juste là."));
             case 3:
-                var text4: String = Lang.t._("Je n'ai pas grand chose, désolé.");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text4, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd10: tool.Cooldown = this.cd;
-                        var cd11: tool.Cooldown = this.cd;
-                        var frames4: Float = this.cd.getF("keepSaying");
-                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Je n'ai pas grand chose, désolé."));
             case 4:
-                var text5: String = Lang.t._("Un jour, moi aussi j'aurai une vraie boutique.");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text5, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd12: tool.Cooldown = this.cd;
-                        var cd13: tool.Cooldown = this.cd;
-                        var frames5: Float = this.cd.getF("keepSaying");
-                        cd12.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd13.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Un jour, moi aussi j'aurai une vraie boutique."));
             case 5:
-                var text6: String = Lang.t._("Peut-être qu'ils arrêteront de m'appeler \"Guilain le stagiaire\".");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text6, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd14: tool.Cooldown = this.cd;
-                        var cd15: tool.Cooldown = this.cd;
-                        var frames6: Float = this.cd.getF("keepSaying");
-                        cd14.setF("keepSaying", frames6 / this.cd.baseFps * 0.7 * cd15.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Peut-être qu'ils arrêteront de m'appeler \"Guilain le stagiaire\"."));
             case 6:
-                var text7: String = Lang.t._("Achetez quelque chose sinon ils vont me punir !");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text7, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd16: tool.Cooldown = this.cd;
-                        var cd17: tool.Cooldown = this.cd;
-                        var frames7: Float = this.cd.getF("keepSaying");
-                        cd16.setF("keepSaying", frames7 / this.cd.baseFps * 0.7 * cd17.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Achetez quelque chose sinon ils vont me punir !"));
             case 7:
-                var text8: String = Lang.t._("Allez, s'il vous plait !");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text8, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd18: tool.Cooldown = this.cd;
-                        var cd19: tool.Cooldown = this.cd;
-                        var frames8: Float = this.cd.getF("keepSaying");
-                        cd18.setF("keepSaying", frames8 / this.cd.baseFps * 0.7 * cd19.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Allez, s'il vous plait !"));
             default:
-                var text9: String = Lang.t._("...");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text9, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames9: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames9 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("..."));
                 this.chatId = 1;
         }
     }

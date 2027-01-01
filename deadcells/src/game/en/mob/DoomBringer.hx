@@ -299,43 +299,12 @@ class DoomBringer extends en.Mob {
             switch (rndSaying) {
                 case 0:
                     saying = Lang.t._("U35_DOOM_BRINGER_WALK_SPEECH_0");
-                    if (this.life > 0 && !this.destroyed) {
-                        super.say(saying, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd2: tool.Cooldown = this.cd;
-                            var cd3: tool.Cooldown = this.cd;
-                            var frames: Float = this.cd.getF("keepSaying");
-                            cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(saying);
                 case 1:
                     saying = Lang.t._("U35_DOOM_BRINGER_WALK_SPEECH_1");
-                    if (this.life > 0 && !this.destroyed) {
-                        super.say(saying, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd4: tool.Cooldown = this.cd;
-                            var cd5: tool.Cooldown = this.cd;
-                            var frames2: Float = this.cd.getF("keepSaying");
-                            cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(saying);
                 case 2:
-                    saying = Lang.t._("U35_DOOM_BRINGER_WALK_SPEECH_2");
-                    if (this.life > 0 && !this.destroyed) {
-                        super.say(saying, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd6: tool.Cooldown = this.cd;
-                            var cd7: tool.Cooldown = this.cd;
-                            var frames3: Float = this.cd.getF("keepSaying");
-                            cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(Lang.t._("U35_DOOM_BRINGER_WALK_SPEECH_2"));
             }
             if (this.lastSay != null) {
                 this.lastSay.forceSfxPlay = true;
@@ -354,44 +323,11 @@ class DoomBringer extends en.Mob {
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
-                var text: String = Lang.t._("U35_DOOM_BRINGER_CURSE_SPEECH_0");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U35_DOOM_BRINGER_CURSE_SPEECH_0"));
             case 1:
-                var text2: String = Lang.t._("U35_DOOM_BRINGER_CURSE_SPEECH_1");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U35_DOOM_BRINGER_CURSE_SPEECH_1"));
             case 2:
-                var text3: String = Lang.t._("U35_DOOM_BRINGER_CURSE_SPEECH_2");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U35_DOOM_BRINGER_CURSE_SPEECH_2"));
         }
         this.cd.setS("speak", (4.0 + Math.random() * 2.0), false);
     }
@@ -400,44 +336,11 @@ class DoomBringer extends en.Mob {
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
-                var text: String = Lang.t._("U35_DOOM_BRINGER_STUN_SPEECH_0");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U35_DOOM_BRINGER_STUN_SPEECH_0"));
             case 1:
-                var text2: String = Lang.t._("U35_DOOM_BRINGER_STUN_SPEECH_1");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U35_DOOM_BRINGER_STUN_SPEECH_1"));
             case 2:
-                var text3: String = Lang.t._("U35_DOOM_BRINGER_STUN_SPEECH_2");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U35_DOOM_BRINGER_STUN_SPEECH_2"));
         }
         this.cd.setS("speak", (4.0 + Math.random() * 2.0), false);
     }

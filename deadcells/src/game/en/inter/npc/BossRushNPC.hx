@@ -126,70 +126,15 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var text: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_1 || Dialog in prison start");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_1 || Dialog in prison start"));
             case 1:
-                var text2: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_2 || Dialog in prison start");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_2 || Dialog in prison start"));
             case 2:
-                var text3: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_3 || Dialog in prison start");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd8: tool.Cooldown = this.cd;
-                        var cd9: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_3 || Dialog in prison start"));
             case 3:
-                var text4: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_4 || Dialog in prison start");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text4, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd10: tool.Cooldown = this.cd;
-                        var cd11: tool.Cooldown = this.cd;
-                        var frames4: Float = this.cd.getF("keepSaying");
-                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_4 || Dialog in prison start"));
             default:
-                var text5: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_5 || Dialog in prison start");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text5, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames5: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_ENTER_5 || Dialog in prison start"));
         }
     }
 
@@ -200,70 +145,15 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var text: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_1 || Dialog when beginning boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_1 || Dialog when beginning boss rush"));
             case 1:
-                var text2: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_2 || Dialog when beginning boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_2 || Dialog when beginning boss rush"));
             case 2:
-                var text3: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_3 || Dialog when beginning boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd8: tool.Cooldown = this.cd;
-                        var cd9: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_3 || Dialog when beginning boss rush"));
             case 3:
-                var text4: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_4 || Dialog when beginning boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text4, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd10: tool.Cooldown = this.cd;
-                        var cd11: tool.Cooldown = this.cd;
-                        var frames4: Float = this.cd.getF("keepSaying");
-                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_4 || Dialog when beginning boss rush"));
             default:
-                var text5: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_5 || Dialog when beginning boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text5, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames5: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_BEGIN_5 || Dialog when beginning boss rush"));
         }
     }
 
@@ -274,70 +164,15 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var text: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_1 || Dialog between bosses");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_1 || Dialog between bosses"));
             case 1:
-                var text2: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_2 || Dialog between bosses");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_2 || Dialog between bosses"));
             case 2:
-                var text3: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_3 || Dialog between bosses");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd8: tool.Cooldown = this.cd;
-                        var cd9: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_3 || Dialog between bosses"));
             case 3:
-                var text4: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_4 || Dialog between bosses");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text4, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd10: tool.Cooldown = this.cd;
-                        var cd11: tool.Cooldown = this.cd;
-                        var frames4: Float = this.cd.getF("keepSaying");
-                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_4 || Dialog between bosses"));
             default:
-                var text5: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_5 || Dialog between bosses");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text5, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames5: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_CONTINUE_5 || Dialog between bosses"));
         }
     }
 
@@ -348,70 +183,15 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var text: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_1 || Dialog after completing boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_1 || Dialog after completing boss rush"));
             case 1:
-                var text2: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_2 || Dialog after completing boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_2 || Dialog after completing boss rush"));
             case 2:
-                var text3: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_3 || Dialog after completing boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd8: tool.Cooldown = this.cd;
-                        var cd9: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_3 || Dialog after completing boss rush"));
             case 3:
-                var text4: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_4 || Dialog after completing boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text4, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd10: tool.Cooldown = this.cd;
-                        var cd11: tool.Cooldown = this.cd;
-                        var frames4: Float = this.cd.getF("keepSaying");
-                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_4 || Dialog after completing boss rush"));
             default:
-                var text5: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_5 || Dialog after completing boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text5, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames5: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_FINISH_5 || Dialog after completing boss rush"));
         }
     }
 
@@ -422,70 +202,15 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var text: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_1 || Dialog after dying in boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_1 || Dialog after dying in boss rush"));
             case 1:
-                var text2: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_2 || Dialog after dying in boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_2 || Dialog after dying in boss rush"));
             case 2:
-                var text3: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_3 || Dialog after dying in boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd8: tool.Cooldown = this.cd;
-                        var cd9: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_3 || Dialog after dying in boss rush"));
             case 3:
-                var text4: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_4 || Dialog after dying in boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text4, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd10: tool.Cooldown = this.cd;
-                        var cd11: tool.Cooldown = this.cd;
-                        var frames4: Float = this.cd.getF("keepSaying");
-                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_4 || Dialog after dying in boss rush"));
             default:
-                var text5: String = Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_5 || Dialog after dying in boss rush");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text5, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames5: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("U31_BOSSRUSH_NPC_TALK_DEATH_5 || Dialog after dying in boss rush"));
         }
     }
 

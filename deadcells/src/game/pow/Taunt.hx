@@ -102,21 +102,7 @@ class Taunt extends Power {
         var taunts: Array<String> = cast hl.types.ArrayObj.alloc(nativeArray);
         var owner3: Entity = this.owner;
         var random: Int = Std.random(taunts.length - 1 + 1);
-        var n: Null<Int> = 13369344;
-        if (n == null) {
-            n = 16777215;
-        }
-        if (owner3.life > 0 && !owner3.destroyed) {
-            owner3.say(taunts[random], null, null, null);
-            if (owner3.lastSay != null) {
-                var cd2: tool.Cooldown = owner3.cd;
-                var cd3: tool.Cooldown = owner3.cd;
-                var frames: Float = owner3.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / owner3.cd.baseFps * 0.7 * cd3.baseFps, false);
-                owner3.lastSay.hideBg();
-                owner3.lastSay.tf.set_textColor(cast(n, Int));
-            }
-        }
+        owner3.sayAside(taunts[random], 13369344);
         this.startPrepare();
     }
 

@@ -43,9 +43,6 @@ class GuillainMimic extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var text: String;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var frames: Float;
         super.onActivate(by, lp);
         if (!(this._level.map.id == "Bank")) {
             var speechId3: Int = this.speechId;
@@ -66,17 +63,7 @@ class GuillainMimic extends en.inter.Npc {
                     super.say(Lang.t._("..."), null, null, null);
                 default:
                     text = Lang.t._("...");
-                    if (this.life > 0 && !this.destroyed) {
-                        super.say(text, null, null, null);
-                        if (this.lastSay != null) {
-                            cd2 = this.cd;
-                            cd3 = this.cd;
-                            frames = this.cd.getF("keepSaying");
-                            cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(text);
             }
         } else {
             var speechId2: Int = this.speechId;
@@ -98,18 +85,7 @@ class GuillainMimic extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var text: String = Lang.t._("U28_GUILLAIN_MIMIC_GREET_1");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(Lang.t._("U28_GUILLAIN_MIMIC_GREET_1"));
         if (this._level.map.id != "Bank") {
             this._level.lAudio.playEventAt(hxd.Res.sfx.npc.npc_guillain_affraid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }

@@ -937,24 +937,11 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         };
         this.hook.onHook = (inf) -> {
-            var cd2: tool.Cooldown;
-            var cd3: tool.Cooldown;
             inf.cancelVelocities();
             inf.setAffectS(8, cast(inf1.props.stunTime, Float));
             inf.lookAt(this);
             var text: String = Lang.t._("Viens par ici, toi !");
-            var life: Int = this.life;
-            if (life > 0 && !this.destroyed) {
-                this.say(text, null, null, null);
-                if (this.lastSay != null) {
-                    cd2 = this.cd;
-                    cd3 = this.cd;
-                    var frames2: Float = this.cd.getF("keepSaying");
-                    cd2.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(text);
             if (this.isInDanger) {
                 this.setOutOfDanger();
             }

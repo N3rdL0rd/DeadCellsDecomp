@@ -79,70 +79,15 @@ class Maria extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var text: String = Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_1");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown = this.cd;
-                        var cd5: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_1"));
             case 1:
-                var text2: String = Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_2");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text2, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd6: tool.Cooldown = this.cd;
-                        var cd7: tool.Cooldown = this.cd;
-                        var frames2: Float = this.cd.getF("keepSaying");
-                        cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_2"));
             case 2:
-                var text3: String = Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_3");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text3, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd8: tool.Cooldown = this.cd;
-                        var cd9: tool.Cooldown = this.cd;
-                        var frames3: Float = this.cd.getF("keepSaying");
-                        cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_3"));
             case 3:
-                var text4: String = Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_4");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text4, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd10: tool.Cooldown = this.cd;
-                        var cd11: tool.Cooldown = this.cd;
-                        var frames4: Float = this.cd.getF("keepSaying");
-                        cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_4"));
             default:
-                var text5: String = Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_5");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text5, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames5: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("DLCP_MARIA_TALK_AFTER_CINE_5"));
         }
     }
 
@@ -171,18 +116,7 @@ class Maria extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        var text: String = Lang.t._("DLCP_MARIA_GREET_1");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(Lang.t._("DLCP_MARIA_GREET_1"));
     }
 
     public override function fixedUpdate(): Void {

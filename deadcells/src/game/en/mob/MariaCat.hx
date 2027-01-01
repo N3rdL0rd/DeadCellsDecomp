@@ -109,18 +109,7 @@ class MariaCat extends en.Mob {
         key.dx = 0.15;
         key.dy = -0.3;
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.drop_key, (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
-        var text: String = Lang.t._("DLCP_MARIA_CAT_MEOW");
-        if (this.life > 0 && !this.destroyed) {
-            super.say(text, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(Lang.t._("DLCP_MARIA_CAT_MEOW"));
         this.cd.setS("keyDropped", 99999.0, false);
     }
 

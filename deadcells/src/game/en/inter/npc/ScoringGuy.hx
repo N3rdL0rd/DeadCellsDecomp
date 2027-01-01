@@ -43,17 +43,7 @@ class ScoringGuy extends en.inter.Npc {
             case 1: Lang.t._("J'ai cru entendre dire que les monstres sont de plus en plus belliqueux à mesure qu'on s'approche de la fin...");
             default: Lang.t._("Apparemment, des choses sont cachés dans les murs. Peut-être que ça vaut VRAIMENT le coup de les scruter.");
         }
-        if (this.life > 0 && !this.destroyed) {
-            super.say(str, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(str);
     }
 
     public override function onGreet(by: en.Hero): Void {

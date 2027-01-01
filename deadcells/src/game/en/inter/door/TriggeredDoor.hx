@@ -110,16 +110,7 @@ class TriggeredDoor extends en.inter.Door {
         msg = roomAt.rType;
         if (msg == "Collector") {
             msg = Lang.t._("Cette porte ne s'ouvrira pas si j'ai encore des cellules sur moi.");
-            if (by.life > 0 && !by.destroyed) {
-                by.say(msg, null, null, null);
-                if (by.lastSay != null) {
-                    var byCd: tool.Cooldown = by.cd;
-                    var byCd2: tool.Cooldown = by.cd;
-                    byCd.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                    by.lastSay.hideBg();
-                    by.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            by.sayAside(msg);
         } else {
             var roomAt2: Room;
             if (this._level == null) {
@@ -131,16 +122,7 @@ class TriggeredDoor extends en.inter.Door {
             msg = roomAt2.rTemplate;
             if (msg == "PerkShop") {
                 msg = Lang.t._("Cette porte ne s'ouvrira pas tant que je n'aurai pas choisi des Mutations.");
-                if (by.life > 0 && !by.destroyed) {
-                    by.say(msg, null, null, null);
-                    if (by.lastSay != null) {
-                        var byCd3: tool.Cooldown = by.cd;
-                        var byCd4: tool.Cooldown = by.cd;
-                        byCd3.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
-                        by.lastSay.hideBg();
-                        by.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                by.sayAside(msg);
             } else {
                 var roomAt3: Room;
                 if (this._level == null) {
@@ -151,17 +133,7 @@ class TriggeredDoor extends en.inter.Door {
                 }
                 msg = roomAt3.rTemplate;
                 if (msg == "BossRushUpChoice") {
-                    msg = Lang.t._("U31_BOSSRUSH_TIER_DOOR_HINT");
-                    if (by.life > 0 && !by.destroyed) {
-                        by.say(msg, null, null, null);
-                        if (by.lastSay != null) {
-                            var byCd5: tool.Cooldown = by.cd;
-                            var byCd6: tool.Cooldown = by.cd;
-                            byCd5.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
-                            by.lastSay.hideBg();
-                            by.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    by.sayAside(Lang.t._("U31_BOSSRUSH_TIER_DOOR_HINT"));
                 } else {
                     var msg2: String;
                     msg2 = switch (Std.random(4)) {
@@ -170,16 +142,7 @@ class TriggeredDoor extends en.inter.Door {
                         case 3: Lang.t._("Un mécanisme bloque la porte.");
                         default: Lang.t._("Cette porte s'ouvre depuis un autre endroit.");
                     }
-                    if (by.life > 0 && !by.destroyed) {
-                        by.say(msg2, null, null, null);
-                        if (by.lastSay != null) {
-                            var byCd7: tool.Cooldown = by.cd;
-                            var byCd8: tool.Cooldown = by.cd;
-                            byCd7.setF("keepSaying", by.cd.getF("keepSaying") / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
-                            by.lastSay.hideBg();
-                            by.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    by.sayAside(msg2);
                 }
             }
         }

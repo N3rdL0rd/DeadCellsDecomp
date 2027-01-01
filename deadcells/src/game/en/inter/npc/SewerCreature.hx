@@ -130,17 +130,7 @@ class SewerCreature extends en.inter.Npc {
                     case 3: Lang.t._("Oh ma chère petite rune, où te trouves-tu...");
                     default: Lang.t._("Ca y est ? Tu l'as ?");
                 }
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(str, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        var frames: Float = this.cd.getF("keepSaying");
-                        cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(str);
             } else {
                 if (this.progress == 2) {
                     var random3: Int = Std.random(5);
@@ -152,17 +142,7 @@ class SewerCreature extends en.inter.Npc {
                         case 3: Lang.t._("Un peu de nerf !");
                         default: Lang.t._("Tu ne voudrais pas abandonner une pauvre âme en peine, hein, dis moi ?");
                     }
-                    if (this.life > 0 && !this.destroyed) {
-                        super.say(str2, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd4: tool.Cooldown = this.cd;
-                            var cd5: tool.Cooldown = this.cd;
-                            var frames2: Float = this.cd.getF("keepSaying");
-                            cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
+                    this.sayAside(str2);
                 }
             }
         } else {

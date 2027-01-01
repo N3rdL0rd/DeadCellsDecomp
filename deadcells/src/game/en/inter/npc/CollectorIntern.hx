@@ -61,18 +61,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         if (this.progress == 0) {
             new MeetCollectorIntern(h, this);
         } else {
-            var text: String = Lang.t._("Salut !");
-            if (this.life > 0 && !this.destroyed) {
-                super.say(text, null, null, null);
-                if (this.lastSay != null) {
-                    var cd2: tool.Cooldown = this.cd;
-                    var cd3: tool.Cooldown = this.cd;
-                    var frames: Float = this.cd.getF("keepSaying");
-                    cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(Lang.t._("Salut !"));
         }
     }
 

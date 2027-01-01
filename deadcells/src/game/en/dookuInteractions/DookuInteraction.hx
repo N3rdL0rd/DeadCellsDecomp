@@ -162,17 +162,7 @@ class DookuInteraction {
         var toSay: String = this.textsToSay[0];
         if (toSay != null) {
             var parent4: en.dookuInteractions.DookuInteractionsManager = this.parent;
-            if (parent4.life > 0 && !parent4.destroyed) {
-                parent4.say(toSay, null, null, null);
-                if (parent4.lastSay != null) {
-                    var cd2: tool.Cooldown = parent4.cd;
-                    var cd3: tool.Cooldown = parent4.cd;
-                    var frames: Float = parent4.cd.getF("keepSaying");
-                    cd2.setF("keepSaying", frames / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
-                    parent4.lastSay.hideBg();
-                    parent4.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            parent4.sayAside(toSay);
         }
         this.uses++;
         this.dynOnExecute();

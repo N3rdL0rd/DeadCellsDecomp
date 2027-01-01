@@ -72,17 +72,7 @@ class TailorDaughter extends en.inter.Npc {
     } else {
         if (this.checkHeads()) {
             var t: String = Lang.t._("U35_TAILORDAUGHTER_NEWHEADS");
-            if (this.life > 0 && !this.destroyed) {
-                super.say(t, null, null, null);
-                if (this.lastSay != null) {
-                    var cd2: tool.Cooldown = this.cd;
-                    var cd3: tool.Cooldown = this.cd;
-                    var frames: Float = this.cd.getF("keepSaying");
-                    cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(t);
         } else {
             var s: String = switch (Std.random(4)) {
                 case 0: Lang.t._("U34_TAILORDAUGHTER_GREET_1");
@@ -91,17 +81,7 @@ class TailorDaughter extends en.inter.Npc {
                 case 3: Lang.t._("U34_TAILORDAUGHTER_GREET_4");
                 default: Lang.t._("U34_TAILORDAUGHTER_GREET_5");
             };
-            if (this.life > 0 && !this.destroyed) {
-                super.say(s, null, null, null);
-                if (this.lastSay != null) {
-                    var cd4: tool.Cooldown = this.cd;
-                    var cd5: tool.Cooldown = this.cd;
-                    var frames2: Float = this.cd.getF("keepSaying");
-                    cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                    this.lastSay.hideBg();
-                    this.lastSay.tf.set_textColor(16777215);
-                }
-            }
+            this.sayAside(s);
         }
     }
 }
@@ -165,17 +145,7 @@ class TailorDaughter extends en.inter.Npc {
         } else {
             t = Lang.t._("...");
         }
-        if (this.life > 0 && !this.destroyed) {
-            super.say(t, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var frames: Float = this.cd.getF("keepSaying");
-                cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.sayAside(t);
         this.sid++;
     }
 

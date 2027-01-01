@@ -94,82 +94,21 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {}, 400, null);
             gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames2: Float;
-        var value2: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var text: String = Lang.t._("\"Monsieur le Jardinier Royal, avec tout le respect que je vous dois... OBÉISSEZ AUX ORDRES ou vous finirez dans le ventre des tiques.\"");
-        var n: Null<Int> = 16773299;
-        if (n == null) {
-            n = 16777215;
-        }
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames2 = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(cast(n, Int));
-            }
-        }
+        by.sayAside(text, 16773299);
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames2: Float;
-        var value2: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var text: String = Lang.t._("\"Pour notre salut à tous, ceci est votre dernier avertissement.\"");
-        var n: Null<Int> = 16773299;
-        if (n == null) {
-            n = 16777215;
-        }
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames2 = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(cast(n, Int));
-            }
-        }
+        by.sayAside(text, 16773299);
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var frames2: Float;
-        var value2: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var text: String = Lang.t._("\"Signé: Commandant Castaing.\"");
-        var n: Null<Int> = 16773299;
-        if (n == null) {
-            n = 16777215;
-        }
-        if (by.life > 0 && !by.destroyed) {
-            by.say(text, null, null, null);
-            if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                frames2 = by.cd.getF("keepSaying");
-                byCd.setF("keepSaying", frames2 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
-                by.lastSay.hideBg();
-                by.lastSay.tf.set_textColor(cast(n, Int));
-            }
-        }
+        by.sayAside(Lang.t._("\"Signé: Commandant Castaing.\""), 16773299);
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
         }

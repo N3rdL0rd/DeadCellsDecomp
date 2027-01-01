@@ -81,17 +81,7 @@ class Knight extends en.inter.Npc {
                 h2 = this.h;
                 h2.sayAside(Lang.t._("Elle est morte."));
             } else {
-                var text: String = Lang.t._("Vous avez mieux à faire...");
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(text, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown = this.cd;
-                        var cd3: tool.Cooldown = this.cd;
-                        cd2.setF("keepSaying", this.cd.getF("keepSaying") / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
+                this.sayAside(Lang.t._("Vous avez mieux à faire..."));
             }
             return;
         }
@@ -263,8 +253,6 @@ class Knight extends en.inter.Npc {
             }, 0, null);
             gc3.cm.__add(function() {}, 500, null);
             gc3.cm.__add(function() {
-                var value: Float;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 arg0H.sayAside(Lang.t._("Et c'est récent..."));
             }, 0, null);
@@ -300,8 +288,6 @@ class Knight extends en.inter.Npc {
             gc3.cm.__add(() -> this.dropLoot(), 0, null);
             gc3.cm.__add(function() {}, 800, null);
             gc3.cm.__add(function() {
-                var value: Float;
-                var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 arg0H.sayAside(Lang.t._("Oh... Intéressant !"));
             }, 0, null);
@@ -384,8 +370,6 @@ class Knight extends en.inter.Npc {
         var levelMap4: LevelMap;
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
-        var n2: Int;
-        var n3: Int;
         var dir: Int;
         super.fixedUpdate();
         var h: en.Hero = this._level.game.hero;
