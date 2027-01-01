@@ -31,6 +31,8 @@ differ.
   `initChroma` is an empty body.
 - **Discord Rich Presence** (Windows only): `ui.HUD.updateRichPresence` calls
   the `discord.update_state` native; Linux has an empty body.
+- **Opening links**: `Main.openUrlInBrowser` runs `start` on Windows and `xdg-open`
+  on Linux.
 - **Options UI**: `ui.Options.showVideo`, `showGP`, `apply` differ. The video
   menu has a borderless fullscreen option and the gameplay menu a Chroma toggle.
 - **Cooldown keys**: `level.lore.*.postUpdate`, `en.deco.HLDAltar.*`,

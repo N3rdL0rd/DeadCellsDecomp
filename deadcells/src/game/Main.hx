@@ -75,7 +75,7 @@ class Main extends Process {
     }
 
     public static function openUrlInBrowser(url: String): Void {
-        Sys.command("xdg-open", [url]);
+        Sys.command(#if deadcells_windows "start" #else "xdg-open" #end, [url]);
     }
 
     public static function openURL(url: String): Void {
