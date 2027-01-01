@@ -471,7 +471,6 @@ class PirateChief extends en.Mob {
     }
 
     public function doSlash(): Void {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         var inf: Data.Mob_skill = super.getOldSkillInfos("slash");
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 40, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, (this.affects[133].length > 0 ? super.get_slowFactor() : cast 1), null);
@@ -941,7 +940,7 @@ class PirateChief extends en.Mob {
             }
             var flag12: Bool;
             if (flag) {
-                flag12 = this.sightCheck(e, pickFlag);
+                flag12 = this.sightCheck(e);
             } else {
                 flag12 = false;
             }

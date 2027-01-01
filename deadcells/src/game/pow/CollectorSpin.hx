@@ -390,7 +390,6 @@ class CollectorSpin extends Power {
     }
 
     public override function fixedUpdate(): Void {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         if (pr.Game.ME.hasCinematic() && !this.destroyed) {
             this.destroyed = true;
@@ -888,7 +887,7 @@ class CollectorSpin extends Power {
                 }
                 var flag12: Bool;
                 if (flag11) {
-                    flag12 = this.owner.sightCheck(e2, pickFlag);
+                    flag12 = this.owner.sightCheck(e2);
                 } else {
                     flag12 = false;
                 }

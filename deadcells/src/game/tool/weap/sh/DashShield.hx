@@ -59,7 +59,6 @@ class DashShield extends tool.weap.BaseShield {
     }
 
     public override function fixedUpdate(): Void {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         super.fixedUpdate();
         if (pr.Game.ME != null && pr.Game.ME.hasCinematic()) {
@@ -461,7 +460,7 @@ class DashShield extends tool.weap.BaseShield {
                 }
                 var flag18: Bool;
                 if (flag15) {
-                    flag18 = this.owner.sightCheck(e2, pickFlag);
+                    flag18 = this.owner.sightCheck(e2);
                 } else {
                     flag18 = false;
                 }

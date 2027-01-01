@@ -78,7 +78,6 @@ class FlameThrower extends tool.Weapon {
     }
 
     public function tick(): Void {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
@@ -528,7 +527,7 @@ class FlameThrower extends tool.Weapon {
                 var flag13: Bool;
                 if (!flag2) {
                     var flag15: Bool;
-                    flag15 = this.owner.sightCheck(e2, pickFlag);
+                    flag15 = this.owner.sightCheck(e2);
                     if (!flag15) {
                         var level2: pr.Level = e2._level;
                         var levelMap: LevelMap = e2._level.map;

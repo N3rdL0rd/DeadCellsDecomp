@@ -243,7 +243,6 @@ class CastleKnight extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         super.fixedUpdate();
         if (this.isSpinning() && !super.isUnconscious() && !this._level.game.hasCinematic()) {
@@ -693,7 +692,7 @@ class CastleKnight extends en.Mob {
                     var flag11: Bool;
                     if (flag) {
                         var flag13: Bool;
-                        flag13 = this.sightCheck(e2, pickFlag);
+                        flag13 = this.sightCheck(e2);
                         flag11 = !flag13;
                     } else {
                         flag11 = true;

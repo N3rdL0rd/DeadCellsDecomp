@@ -48,7 +48,6 @@ class SmokeBomb extends Power {
     }
 
     public function finishCast(): Void {
-        var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         var owner2: Entity = this.owner;
         var owner3: Entity = this.owner;
@@ -608,7 +607,7 @@ class SmokeBomb extends Power {
                     flag12 = true;
                 }
                 if (!flag12) {
-                    flag11 = this.owner.sightCheck(e2, pickFlag);
+                    flag11 = this.owner.sightCheck(e2);
                 } else {
                     flag11 = true;
                 }
