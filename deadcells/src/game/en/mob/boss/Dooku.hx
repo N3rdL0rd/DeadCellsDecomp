@@ -978,15 +978,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     b.init();
                     b.initOrigin((this.cx + this.xr) * 24.0 + this.dir * cast(this.shootAngInf.props.x, Float), (this.cy - 2) * 24);
                     var shootFx: HParticle = this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
-                    var red: Float = 16777215 >>> 16;
-                    var mixedRed: Float = red + ((16711680 >>> 16) - red) * 1.0;
-                    shootFx.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                    var green: Float = 16777215 >>> 8 & 255;
-                    var mixedGreen: Float = green + ((16711680 >>> 8 & 255) - green) * 1.0;
-                    shootFx.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                    var blue: Float = 16777215 & 255;
-                    var mixedBlue: Float = blue + ((16711680 & 255) - blue) * 1.0;
-                    shootFx.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                    shootFx.colorize(16711680);
                     b.maxDist = 840.0;
                     b.tail = en.BulletTail.Line(16737860, 1.0, null);
                     var bSpr: HSprite = b.spr;

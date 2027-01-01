@@ -304,15 +304,7 @@ class Duelist extends en.Mob {
                 }
                 var propsColor: Int = cast(this._infos.props.color, Int);
                 var ratio: Float = cast 1.0;
-                var red: Float = cast(16777215, UInt) >>> 16;
-                var mixedRed: Float = red + ((((propsColor >>> 16 : UInt))) - red) * ratio;
-                p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                var dir: Float = cast(16777215, UInt) >>> 8 & 255;
-                var mixedGreen: Float = dir + ((((propsColor >>> 8 & 255 : UInt))) - dir) * ratio;
-                p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                var blue: Float = cast(16777215, UInt) & 255;
-                var mixedBlue: Float = blue + (((propsColor & 255 : UInt)) - blue) * ratio;
-                p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                p.colorize(propsColor, ratio);
                 return;
             };
                 atk.dynOnChargeComplete = function(): Void {

@@ -73,16 +73,7 @@ class DookuCastleExit extends en.inter.Exit {
             gadd.x = px;
             gadd.y = (this.cy + this.yr) * 24.0;
             var destColor3: Int = cast(this.destColor, Int);
-            var ratio: Float = 1.0;
-            var red: Float = (16777215 >>> 16 : UInt);
-            var mixedRed: Float = red + (((destColor3 >>> 16 : UInt) : Float) - red) * ratio;
-            gadd.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-            var green: Float = (16777215 >>> 8 & 255 : UInt);
-            var mixedGreen: Float = green + ((((destColor3 >>> 8 & 255 : UInt) : Float)) - green) * ratio;
-            gadd.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = (16777215 & 255 : UInt);
-            var mixedBlue: Float = blue + ((((destColor3 & 255 : UInt) : Float)) - blue) * ratio;
-            gadd.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+            gadd.colorize(destColor3);
             gadd.a = 1.0;
         }
     }

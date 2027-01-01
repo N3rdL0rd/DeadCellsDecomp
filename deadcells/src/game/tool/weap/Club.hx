@@ -555,17 +555,7 @@ class ClubBroken extends tool.Weapon {
             i++;
             var p: HParticle = fx.allocBgNormal(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 300.0, true), (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + rnd(0.0, 150.0, true), (null : { var __alloc: Int; }));
             var rnd2: Float = rnd(0.0, 0.4);
-            var red: Float = 16777215 >>> 16;
-            var value2: Float = ((0 >>> 16) - red) * rnd2;
-            var value3: Float = red + value2;
-            p.r = Std.int((red + value2 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
-            var green: Float = 16777215 >>> 8 & 255;
-            var mixedGreen: Float = green + ((0 >>> 8 & 255) - green) * rnd2;
-            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = 16777215 & 255;
-            var value7: Float = ((0 & 255) - blue) * rnd2;
-            var value8: Float = blue + value7;
-            p.b = Std.int((blue + value7 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
+            p.colorize(0, rnd2);
             p.scaleX = p.scaleY = rnd(0.5, 1.5);
             p.setFadeS(1.0, 0.3, 1.5);
             p.rotation = rnd(0.0, 6.28);

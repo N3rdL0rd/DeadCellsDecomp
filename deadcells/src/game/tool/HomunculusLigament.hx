@@ -56,15 +56,7 @@ class HomunculusLigament {
                     value = 1.0;
                 }
                 var value2: Float = cast(value, Float);
-                var red: Float = 16777215 >>> 16;
-                var mixedRed: Float = red + ((((color2 >>> 16 : UInt))) - red) * value2;
-                e.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                var green: Float = 16777215 >>> 8 & 255;
-                var mixedGreen: Float = green + ((((color2 >>> 8 & 255 : UInt))) - green) * value2;
-                e.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                var blue: Float = 16777215 & 255;
-                var mixedBlue: Float = blue + (((color2 & 255 : UInt)) - blue) * value2;
-                e.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                e.colorize(color2, value2);
             }
             this.parts.push(e);
         }

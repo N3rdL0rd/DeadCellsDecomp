@@ -406,16 +406,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 maxAlpha = 0.2 + 0.8 * ratio;
                 var p: HParticle;
                 p = fx.allocBg(_assetsTile._fxDirt[Std.random(_assetsTile._fxDirt.length)], x + rnd(0.0, 2.0, true), y + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
-                var colorRatio: Float = 1.0;
-                var red: Float = (16777215 >>> 16 : UInt);
-                var mixedRed: Float = red + (((color >>> 16) : UInt) - red) * colorRatio;
-                p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-                var green: Float = (16777215 >>> 8 & 255 : UInt);
-                var mixedGreen: Float = green + (((color >>> 8 & 255) : UInt) - green) * colorRatio;
-                p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-                var blue: Float = (16777215 & 255 : UInt);
-                var mixedBlue: Float = blue + (((color & 255) : UInt) - blue) * colorRatio;
-                p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+                p.colorize(color);
                 p.setFadeS(rnd(0.5, 0.9) * maxAlpha, 0.2, 0.2);
                 p.dx = 0.0;
                 p.dy = 0.0;

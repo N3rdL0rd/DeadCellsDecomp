@@ -278,16 +278,7 @@ class ScarfSegment {
         if (this.infos.color != null) {
             var spr3: HSpriteBE = this.spr;
             var infosColor: Int = cast(this.infos.color, Int);
-            var ratio: Float = 1.0;
-            var red: Float = cast(16777215, UInt) >>> 16;
-            var mixedRed: Float = red + (((infosColor >>> 16 : UInt) : Float) - red) * ratio;
-            spr3.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
-            var green: Float = ((cast(16777215, Int) >>> 8 & 255) : UInt);
-            var mixedGreen: Float = green + ((((infosColor >>> 8 & 255) : UInt) : Float) - green) * ratio;
-            spr3.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
-            var blue: Float = ((cast(16777215, Int) & 255) : UInt);
-            var mixedBlue: Float = blue + ((((infosColor & 255) : UInt) : Float) - blue) * ratio;
-            spr3.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
+            spr3.colorize(infosColor);
         }
         this.endX = 0.0;
         this.endY = 0.0;
