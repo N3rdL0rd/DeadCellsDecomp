@@ -411,6 +411,6 @@ class Tick extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Tick.__eclids;
+        return __eclids;
     }
 }

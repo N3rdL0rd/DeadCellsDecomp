@@ -96,6 +96,6 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.exit.RockDoorWithCultistStatues.__eclids;
+        return __eclids;
     }
 }

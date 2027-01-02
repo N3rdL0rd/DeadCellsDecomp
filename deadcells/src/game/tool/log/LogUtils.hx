@@ -29,64 +29,64 @@ class LogUtils {
 
     public static function init(outputData: LogConfig): Void {
         if (outputData == null) {
-            outputData = tool.log.LogUtils.getDefaultConfigData();
+            outputData = getDefaultConfigData();
         }
-        tool.log.LogUtils.registerOutputType(tool.log.BufferedFileOutput);
-        tool.log.LogUtils.registerOutputType(tool.log.TraceOutput);
+        registerOutputType(tool.log.BufferedFileOutput);
+        registerOutputType(tool.log.TraceOutput);
         var minSeverityLiteral: String = "WARNING";
         if (outputData.minSeverity != null && Std.is(outputData.minSeverity, String)) {
             minSeverityLiteral = outputData.minSeverity;
         }
-        tool.log.LogUtils.minSeverity = Type.createEnum(tool.log.Severity, minSeverityLiteral, null);
-        tool.log.LogUtils.initOutputs(outputData);
+        minSeverity = Type.createEnum(tool.log.Severity, minSeverityLiteral, null);
+        initOutputs(outputData);
     }
 
     public static function initOutputs(data: LogConfig): Void {
-        tool.log.LogUtils.outputs = new haxe.ds.StringMap<Dynamic>();
+        outputs = new haxe.ds.StringMap<Dynamic>();
         if (data == null || data.outputsData == null) {
             return;
         }
         var dataOutputsData: Array<LogOutputConfig> = cast data.outputsData;
         for (outputData in dataOutputsData) {
-            if (outputData == null || !tool.log.LogUtils.registeredOutputs.exists(outputData.kind)) {
+            if (outputData == null || !registeredOutputs.exists(outputData.kind)) {
                 continue;
             }
-            var type: Class<Dynamic> = tool.log.LogUtils.registeredOutputs.get(outputData.kind);
+            var type: Class<Dynamic> = registeredOutputs.get(outputData.kind);
             var output: LogOutput = Type.createInstance(type, [outputData.configData]);
-            tool.log.LogUtils.outputs.set(tool.log.LogUtils.getShortClassName(Type.getClassName(type)), output);
+            outputs.set(getShortClassName(Type.getClassName(type)), output);
         }
     }
 
     public static function logTrace(text: String, ?pos: haxe.PosInfos): Void {
-        tool.log.LogUtils.log(text, tool.log.Severity.TRACE, pos);
+        log(text, tool.log.Severity.TRACE, pos);
     }
 
     public static function logDebug(text: String, ?pos: haxe.PosInfos): Void {
-        tool.log.LogUtils.log(text, tool.log.Severity.DEBUG, pos);
+        log(text, tool.log.Severity.DEBUG, pos);
     }
 
     public static function logInformation(text: String, ?pos: haxe.PosInfos): Void {
-        tool.log.LogUtils.log(text, tool.log.Severity.INFORMATION, pos);
+        log(text, tool.log.Severity.INFORMATION, pos);
     }
 
     public static function logWarning(text: String, ?pos: haxe.PosInfos): Void {
-        tool.log.LogUtils.log(text, tool.log.Severity.WARNING, pos);
+        log(text, tool.log.Severity.WARNING, pos);
     }
 
     public static function logError(text: String, ?pos: haxe.PosInfos): Void {
-        tool.log.LogUtils.log(text, tool.log.Severity.ERROR, pos);
+        log(text, tool.log.Severity.ERROR, pos);
     }
 
     public static function logFatal(text: String, ?pos: haxe.PosInfos): Void {
-        tool.log.LogUtils.log(text, tool.log.Severity.FATAL, pos);
+        log(text, tool.log.Severity.FATAL, pos);
     }
 
     public static function log(text: String, severity: tool.log.Severity, ?pos: haxe.PosInfos): Void {
-        if (text == null || tool.log.LogUtils.minSeverity == null || Type.enumIndex(severity) < Type.enumIndex(tool.log.LogUtils.minSeverity)) {
+        if (text == null || minSeverity == null || Type.enumIndex(severity) < Type.enumIndex(minSeverity)) {
             return;
         }
         var logEntry: LogEntry = { text: text, severity: severity, date: Date.now(), pos: pos };
-        var output: Iterator<LogOutput> = tool.log.LogUtils.outputs.iterator();
+        var output: Iterator<LogOutput> = outputs.iterator();
         while (output.hasNext()) {
             var output: LogOutput = output.next();
             output.receiveLog(logEntry);
@@ -106,12 +106,12 @@ class LogUtils {
     }
 
     public static function getOutput(outputType: Class<Dynamic>): Dynamic {
-        var output: tool.log.ILogOutput = tool.log.LogUtils.outputs.get(tool.log.LogUtils.getShortClassName(Type.getClassName(outputType)));
+        var output: tool.log.ILogOutput = outputs.get(getShortClassName(Type.getClassName(outputType)));
         return output;
     }
 
     public static function registerOutputType(outputType: Class<Dynamic>): Void {
-        tool.log.LogUtils.registeredOutputs.set(tool.log.LogUtils.getShortClassName(Type.getClassName(outputType)), outputType);
+        registeredOutputs.set(getShortClassName(Type.getClassName(outputType)), outputType);
     }
 
     public static function getShortClassName(fullClassName: String): String {

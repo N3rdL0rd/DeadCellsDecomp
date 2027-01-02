@@ -50,7 +50,7 @@ class WallFragment extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.WallFragment.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

@@ -161,8 +161,8 @@ class DarknessRemover extends en.Interactive {
             return this.maxRadius;
         }
         var getRatio: Float = this.cd.getRatio("alive");
-        if (en.inter.DarknessRemover.LOW_LIFE >= getRatio) {
-            return en.inter.DarknessRemover.LOW_LIFE * this.maxRadius;
+        if (LOW_LIFE >= getRatio) {
+            return LOW_LIFE * this.maxRadius;
         }
         return this.maxRadius * this.cd.getRatio("alive");
     }
@@ -358,7 +358,7 @@ class DarknessRemover extends en.Interactive {
                 l.l.shader.intensity = intensity * l.globalAlpha;
                 l.intensity = intensity;
             } else {
-                if (!this.permanent && this.cd.getRatio("alive") <= en.inter.DarknessRemover.LOW_LIFE) {
+                if (!this.permanent && this.cd.getRatio("alive") <= LOW_LIFE) {
                     var intensity2: Float = this.baseLightInt * (0.85 + 0.15 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
                         l.invalidateDebug = true;
                         l.l.shader.intensity = intensity2 * l.globalAlpha;
@@ -523,6 +523,6 @@ class DarknessRemover extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.DarknessRemover.__eclids;
+        return __eclids;
     }
 }

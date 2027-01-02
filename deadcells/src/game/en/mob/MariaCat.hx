@@ -393,6 +393,6 @@ class MariaCat extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.MariaCat.__eclids;
+        return __eclids;
     }
 }

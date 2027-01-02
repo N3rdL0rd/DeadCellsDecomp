@@ -500,6 +500,6 @@ class Necromant extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Necromant.__eclids;
+        return __eclids;
     }
 }

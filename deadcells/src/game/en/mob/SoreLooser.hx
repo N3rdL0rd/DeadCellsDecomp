@@ -345,6 +345,6 @@ class SoreLooser extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.SoreLooser.__eclids;
+        return __eclids;
     }
 }

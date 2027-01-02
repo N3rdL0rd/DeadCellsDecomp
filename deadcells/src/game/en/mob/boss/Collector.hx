@@ -3981,6 +3981,6 @@ class Collector extends en.mob.Boss {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.Collector.__eclids;
+        return __eclids;
     }
 }

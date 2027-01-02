@@ -57,6 +57,6 @@ class MagicSalve extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.MagicSalve.__eclids;
+        return __eclids;
     }
 }

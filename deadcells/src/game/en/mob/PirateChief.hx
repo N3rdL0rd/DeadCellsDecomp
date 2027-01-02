@@ -1277,6 +1277,6 @@ class PirateChief extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.PirateChief.__eclids;
+        return __eclids;
     }
 }

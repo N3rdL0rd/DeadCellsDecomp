@@ -213,18 +213,18 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.phaseTimer = this.initialTimer * 30.0;
         this.offsetCamY = -144;
         this.allowHitOverlapAnims = false;
-        if (en.mob.boss.GardenerBoss.actionDeck1 == null) {
-            en.mob.boss.GardenerBoss.actionDeck1 = new RandDeck(null);
-            en.mob.boss.GardenerBoss.actionDeck1.push(en.mob.boss.ActionDeck.PitchFork);
-            en.mob.boss.GardenerBoss.actionDeck1.push(en.mob.boss.ActionDeck.Shovel);
-            en.mob.boss.GardenerBoss.actionDeck1.shuffle();
+        if (actionDeck1 == null) {
+            actionDeck1 = new RandDeck(null);
+            actionDeck1.push(en.mob.boss.ActionDeck.PitchFork);
+            actionDeck1.push(en.mob.boss.ActionDeck.Shovel);
+            actionDeck1.shuffle();
         }
-        if (en.mob.boss.GardenerBoss.actionDeck2 == null) {
-            en.mob.boss.GardenerBoss.actionDeck2 = new RandDeck(null);
-            en.mob.boss.GardenerBoss.actionDeck2.push(en.mob.boss.ActionDeck.PitchFork);
-            en.mob.boss.GardenerBoss.actionDeck2.push(en.mob.boss.ActionDeck.Shovel);
-            en.mob.boss.GardenerBoss.actionDeck2.push(en.mob.boss.ActionDeck.WateringCan);
-            en.mob.boss.GardenerBoss.actionDeck2.shuffle();
+        if (actionDeck2 == null) {
+            actionDeck2 = new RandDeck(null);
+            actionDeck2.push(en.mob.boss.ActionDeck.PitchFork);
+            actionDeck2.push(en.mob.boss.ActionDeck.Shovel);
+            actionDeck2.push(en.mob.boss.ActionDeck.WateringCan);
+            actionDeck2.shuffle();
         }
         this.initRoomInfos();
         this.defeatAchievement = EAchievement.FIGHT_BEAT_GARDENER;
@@ -1178,7 +1178,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     case 3:
                         if (this.newStepCreation) {
                             this.newStepCreation = false;
-                            this.newAction = en.mob.boss.GardenerBoss.actionDeck1.pop();
+                            this.newAction = actionDeck1.pop();
                         }
                         if (this.newAction == en.mob.boss.ActionDeck.PitchFork) {
                             this.pitchFork(2, 1.0);
@@ -1197,7 +1197,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     case 3:
                         if (this.newStepCreation) {
                             this.newStepCreation = false;
-                            this.newAction = en.mob.boss.GardenerBoss.actionDeck1.pop();
+                            this.newAction = actionDeck1.pop();
                         }
                         if (this.newAction == en.mob.boss.ActionDeck.PitchFork) {
                             this.pitchFork(3, 1.3);
@@ -1216,7 +1216,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     case 3:
                         if (this.newStepCreation) {
                             this.newStepCreation = false;
-                            this.newAction = en.mob.boss.GardenerBoss.actionDeck2.pop();
+                            this.newAction = actionDeck2.pop();
                             if (this.mushes.length > 2) {
                                 this.newAction = en.mob.boss.ActionDeck.Shovel;
                             }
@@ -1242,7 +1242,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     case 3:
                         if (this.newStepCreation) {
                             this.newStepCreation = false;
-                            this.newAction = en.mob.boss.GardenerBoss.actionDeck2.pop();
+                            this.newAction = actionDeck2.pop();
                             if (this.mushes.length > 2) {
                                 this.newAction = en.mob.boss.ActionDeck.Shovel;
                             }
@@ -3016,6 +3016,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.GardenerBoss.__eclids;
+        return __eclids;
     }
 }

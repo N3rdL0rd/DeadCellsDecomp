@@ -66,6 +66,6 @@ class CaltropBase extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.CaltropBase.__eclids;
+        return __eclids;
     }
 }

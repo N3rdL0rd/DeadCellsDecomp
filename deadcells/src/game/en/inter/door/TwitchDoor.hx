@@ -66,6 +66,6 @@ class TwitchDoor extends en.inter.Door {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.door.TwitchDoor.__eclids;
+        return __eclids;
     }
 }

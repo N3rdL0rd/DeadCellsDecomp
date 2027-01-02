@@ -75,6 +75,6 @@ class ShovelPaint extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ShovelPaint.__eclids;
+        return __eclids;
     }
 }

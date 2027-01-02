@@ -183,6 +183,6 @@ class SideDoor extends en.inter.Exit {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.exit.SideDoor.__eclids;
+        return __eclids;
     }
 }

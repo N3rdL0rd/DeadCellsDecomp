@@ -113,7 +113,7 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function markLoreRoomAsGenerated(l: Data.Level, k: String): Void {
-        if (!tool.StoryManager.DEBUG_LORE) {
+        if (!DEBUG_LORE) {
             var ids: haxe.Constraints.IMap<String, Int> = cast this.loreRoomRunIds;
             var last: Int = (cast this.loreRoomRunIds : haxe.Constraints.IMap<String, Int>).get(k);
             var curRunId: Int = (Main.ME != null ? Main.ME.user : null) != null && (Main.ME != null ? Main.ME.user : null).game != null ? Main.ME.user.game.data.curRunId : -1;
@@ -123,7 +123,7 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function wasLoreRoomGeneratedRecently(r: String): Bool {
-        if (tool.StoryManager.DEBUG_LORE) {
+        if (DEBUG_LORE) {
             return false;
         }
         var curRunId: Int = (Main.ME != null ? Main.ME.user : null) != null && (Main.ME != null ? Main.ME.user : null).game != null ? Main.ME.user.game.data.curRunId : -1;
@@ -144,7 +144,7 @@ class StoryManager implements hxbit.Serializable {
         if (ldata.group != Data.Level_group.MainLevels) {
             return false;
         }
-        if (tool.StoryManager.DEBUG_LORE) {
+        if (DEBUG_LORE) {
             return true;
         }
         for (d in this.plannedLores) {

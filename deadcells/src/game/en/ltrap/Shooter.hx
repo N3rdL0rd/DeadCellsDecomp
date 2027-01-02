@@ -107,6 +107,6 @@ class Shooter extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.Shooter.__eclids;
+        return __eclids;
     }
 }

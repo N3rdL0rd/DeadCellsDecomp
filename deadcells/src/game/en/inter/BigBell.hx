@@ -215,8 +215,8 @@ class BigBell extends en.Interactive {
         while (value > 3.141592653589793) {
             value -= 6.283185307179586;
         }
-        if (value >= en.inter.BigBell.MAX_BALL_ANG) {
-            this.bAng = this.spr.rotation + en.inter.BigBell.MAX_BALL_ANG;
+        if (value >= MAX_BALL_ANG) {
+            this.bAng = this.spr.rotation + MAX_BALL_ANG;
             if (this.lastHitSide != 1) {
                 this.lastHitSide = 1;
                 var value2: Float = Math.abs(this.dr - this.bdr) * 20.0;
@@ -249,8 +249,8 @@ class BigBell extends en.Interactive {
             while (value4 > 3.141592653589793) {
                 value4 -= 6.283185307179586;
             }
-            if (value4 < -en.inter.BigBell.MAX_BALL_ANG) {
-                this.bAng = this.spr.rotation - en.inter.BigBell.MAX_BALL_ANG;
+            if (value4 < -MAX_BALL_ANG) {
+                this.bAng = this.spr.rotation - MAX_BALL_ANG;
                 if (this.lastHitSide != -1) {
                     this.lastHitSide = -1;
                     var value5: Float = Math.abs(this.dr - this.bdr) * 20.0;
@@ -278,6 +278,6 @@ class BigBell extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.BigBell.__eclids;
+        return __eclids;
     }
 }

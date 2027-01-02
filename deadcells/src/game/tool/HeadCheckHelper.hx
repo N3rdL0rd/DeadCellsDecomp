@@ -12,7 +12,7 @@ class HeadCheckHelper {
     }
 
     public static function checkItemsUnlockedHeads(array: Array<String>): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked("BlackHoleGreen")) {
+        if (checkUnlocked("BlackHoleGreen")) {
             return false;
         }
         var user: User;
@@ -40,7 +40,7 @@ class HeadCheckHelper {
     }
 
     public static function checkMetaItemsUnlockedHeads(array: Array<String>): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked("BlackHoleBlue")) {
+        if (checkUnlocked("BlackHoleBlue")) {
             return false;
         }
         var allUpgradesArray2: Array<String> = ([] : Array<String>);
@@ -73,13 +73,13 @@ class HeadCheckHelper {
     public static var guillainHeadFlagName: String = "meetAllGuillains";
 
     public static function checkGuillainMeetHeads(array: Array<String>): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked("Guillain")) {
+        if (checkUnlocked("Guillain")) {
             return false;
         }
         var expectedFlag: Int = 63;
         var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
         var story: tool.StoryManager = user.story;
-        var headCheckHelperGuillainHeadFlagName: String = tool.HeadCheckHelper.guillainHeadFlagName;
+        var headCheckHelperGuillainHeadFlagName: String = guillainHeadFlagName;
         var guillainFlag: Null<Int> = (story.counters.exists(headCheckHelperGuillainHeadFlagName) ? story.counters.get(headCheckHelperGuillainHeadFlagName) : 0);
         if (guillainFlag != expectedFlag) {
             return false;
@@ -93,7 +93,7 @@ class HeadCheckHelper {
     }
 
     public static function checkPierHead(array: Array<String>): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked("Pecheur")) {
+        if (checkUnlocked("Pecheur")) {
             return false;
         }
         var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
@@ -126,7 +126,7 @@ class HeadCheckHelper {
     }
 
     public static function checkFlawless(array: Array<String>): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked("Flawless")) {
+        if (checkUnlocked("Flawless")) {
             return false;
         }
         var bossOrderArrayLength: Int = tool.HeadCheckHelper.bossOrderArray.length;
@@ -152,12 +152,12 @@ class HeadCheckHelper {
                 continue;
             }
             var user2: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
-            user2.story.setBitFlag(tool.HeadCheckHelper.flawlessHeadFlagName, i, true);
+            user2.story.setBitFlag(flawlessHeadFlagName, i, true);
         }
         var expectedFlag: Float = Math.pow(2.0, tool.HeadCheckHelper.bossOrderArray.length) - 1.0;
         var user3: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
         var story: tool.StoryManager = user3.story;
-        var headCheckHelperFlawlessHeadFlagName: String = tool.HeadCheckHelper.flawlessHeadFlagName;
+        var headCheckHelperFlawlessHeadFlagName: String = flawlessHeadFlagName;
         var flag: Null<Int> = (story.counters.exists(headCheckHelperFlawlessHeadFlagName) ? story.counters.get(headCheckHelperFlawlessHeadFlagName) : 0);
         var flag2: Null<Float> = (flag != null ? (cast(flag, Int) : Float) : null);
         if (flag2 != expectedFlag) {
@@ -172,7 +172,7 @@ class HeadCheckHelper {
     }
 
     public static function checkAmount(count: Int, item: String): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked(item)) {
+        if (checkUnlocked(item)) {
             return false;
         }
         var requiredCount: Null<Int> = Data.item.byId.get(item).props.count;
@@ -185,7 +185,7 @@ class HeadCheckHelper {
     }
 
     public static function unlockHead(head: String): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked(head)) {
+        if (checkUnlocked(head)) {
             return false;
         }
         var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
@@ -196,11 +196,11 @@ class HeadCheckHelper {
     public static var blobbyGumHeadFlagName: String = "blobbyGumHeadCounter";
 
     public static function checkBlobbyGum(): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked("BlobbyFlameGum")) {
+        if (checkUnlocked("BlobbyFlameGum")) {
             return false;
         }
         var data: tool.GameData = pr.Game.ME.data;
-        var headCheckHelperBlobbyGumHeadFlagName: String = tool.HeadCheckHelper.blobbyGumHeadFlagName;
+        var headCheckHelperBlobbyGumHeadFlagName: String = blobbyGumHeadFlagName;
         var nBitters: Null<Int> = data.gameFlags.exists(headCheckHelperBlobbyGumHeadFlagName) ? data.gameFlags.get(headCheckHelperBlobbyGumHeadFlagName) : cast 0;
         var requiredCount: Null<Int> = Data.item.byId.get("BlobbyFlameGum").props.count;
         if (cast(nBitters, Int) < cast(requiredCount, Int)) {
@@ -212,7 +212,7 @@ class HeadCheckHelper {
     }
 
     public static function checkTrueEnding(array: Array<String>): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked("GlitchyHead")) {
+        if (checkUnlocked("GlitchyHead")) {
             return false;
         }
         var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
@@ -267,10 +267,10 @@ class HeadCheckHelper {
 
     public static function checkBoss(boss: String, array: Array<String>): Bool {
         if (boss == "AmazonBrutal" || boss == "AmazonTactic" || boss == "AmazonSurvival") {
-            return tool.HeadCheckHelper.checkServants();
+            return checkServants();
         }
-        var headKind: String = tool.HeadCheckHelper.getBossHead(boss);
-        if (headKind == null || tool.HeadCheckHelper.checkUnlocked(headKind)) {
+        var headKind: String = getBossHead(boss);
+        if (headKind == null || checkUnlocked(headKind)) {
             return false;
         }
         var requiredKills: Null<Int> = Data.item.byId.get(headKind).props.count;
@@ -306,14 +306,14 @@ class HeadCheckHelper {
             }
         }
         for (boss in mobs) {
-            hasNewHead = tool.HeadCheckHelper.checkBoss(boss.id.toString(), array) || hasNewHead;
+            hasNewHead = checkBoss(boss.id.toString(), array) || hasNewHead;
         }
         return hasNewHead;
     }
 
     public static function checkServants(): Bool {
         var headKind: String = "ServantsMask";
-        if (tool.HeadCheckHelper.checkUnlocked(headKind)) {
+        if (checkUnlocked(headKind)) {
             return false;
         }
         var requiredKills: Null<Int> = Data.item.byId.get(headKind).props.count;
@@ -334,7 +334,7 @@ class HeadCheckHelper {
     }
 
     public static function checkBossCells(array: Array<String>): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked("BossCellHead")) {
+        if (checkUnlocked("BossCellHead")) {
             return false;
         }
         var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
@@ -350,7 +350,7 @@ class HeadCheckHelper {
     }
 
     public static function checkGlitch(array: Array<String>): Bool {
-        if (tool.HeadCheckHelper.checkUnlocked("GlitchyHead")) {
+        if (checkUnlocked("GlitchyHead")) {
             return false;
         }
         var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);

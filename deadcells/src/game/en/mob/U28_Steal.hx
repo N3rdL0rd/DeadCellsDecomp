@@ -732,6 +732,6 @@ class U28_Steal extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.U28_Steal.__eclids;
+        return __eclids;
     }
 }

@@ -1265,6 +1265,6 @@ class CarnivorousPlant extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.CarnivorousPlant.__eclids;
+        return __eclids;
     }
 }

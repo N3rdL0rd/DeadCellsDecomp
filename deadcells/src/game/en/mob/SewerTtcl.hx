@@ -166,7 +166,7 @@ class SewerTtcl extends en.Mob {
         this.isStrokeAttk = false;
         super.init();
         this.set_isInGround(true);
-        var newPos: tool.CPoint = en.mob.SewerTtcl.canSpawnAt(this._level, this.cx, this.cy);
+        var newPos: tool.CPoint = canSpawnAt(this._level, this.cx, this.cy);
         if (newPos == null) {
             super.destroy();
             return;
@@ -753,6 +753,6 @@ class SewerTtcl extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.SewerTtcl.__eclids;
+        return __eclids;
     }
 }

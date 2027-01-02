@@ -393,6 +393,6 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.NecromancySpot.__eclids;
+        return __eclids;
     }
 }

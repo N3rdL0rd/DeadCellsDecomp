@@ -126,6 +126,6 @@ class TickWall extends en.inter.ForceField {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.mamaTick.TickWall.__eclids;
+        return __eclids;
     }
 }

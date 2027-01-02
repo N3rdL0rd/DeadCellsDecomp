@@ -37,6 +37,6 @@ class WreckingBallHeroAmmo extends en.loot.Ammo {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.WreckingBallHeroAmmo.__eclids;
+        return __eclids;
     }
 }

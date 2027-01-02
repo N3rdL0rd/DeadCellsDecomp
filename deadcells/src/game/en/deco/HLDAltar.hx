@@ -85,6 +85,6 @@ class HLDAltar extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.HLDAltar.__eclids;
+        return __eclids;
     }
 }

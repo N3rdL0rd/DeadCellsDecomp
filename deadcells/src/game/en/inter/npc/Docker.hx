@@ -23,6 +23,6 @@ class Docker extends en.inter.Npc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.Docker.__eclids;
+        return __eclids;
     }
 }

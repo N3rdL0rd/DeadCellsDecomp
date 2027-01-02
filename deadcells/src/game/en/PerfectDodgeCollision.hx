@@ -66,6 +66,6 @@ class PerfectDodgeCollision extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.PerfectDodgeCollision.__eclids;
+        return __eclids;
     }
 }

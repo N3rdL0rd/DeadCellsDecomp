@@ -43,6 +43,6 @@ class StaphyRoomManager extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.StaphyRoomManager.__eclids;
+        return __eclids;
     }
 }

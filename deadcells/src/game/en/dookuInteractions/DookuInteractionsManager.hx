@@ -190,6 +190,6 @@ class DookuInteractionsManager extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.dookuInteractions.DookuInteractionsManager.__eclids;
+        return __eclids;
     }
 }

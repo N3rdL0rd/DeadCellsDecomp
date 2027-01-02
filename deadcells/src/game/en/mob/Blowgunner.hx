@@ -968,6 +968,6 @@ class Blowgunner extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Blowgunner.__eclids;
+        return __eclids;
     }
 }

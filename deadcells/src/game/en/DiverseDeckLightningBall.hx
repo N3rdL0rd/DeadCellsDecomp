@@ -254,6 +254,6 @@ class DiverseDeckLightningBall extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.DiverseDeckLightningBall.__eclids;
+        return __eclids;
     }
 }

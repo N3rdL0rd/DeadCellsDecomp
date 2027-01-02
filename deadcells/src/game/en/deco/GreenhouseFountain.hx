@@ -124,6 +124,6 @@ class GreenhouseFountain extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.GreenhouseFountain.__eclids;
+        return __eclids;
     }
 }

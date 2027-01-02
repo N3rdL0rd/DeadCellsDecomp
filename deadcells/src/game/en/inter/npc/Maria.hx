@@ -127,6 +127,6 @@ class Maria extends en.inter.Npc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.Maria.__eclids;
+        return __eclids;
     }
 }

@@ -325,6 +325,6 @@ class Orb extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.Orb.__eclids;
+        return __eclids;
     }
 }

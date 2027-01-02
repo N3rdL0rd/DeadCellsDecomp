@@ -172,6 +172,6 @@ class Shielder extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Shielder.__eclids;
+        return __eclids;
     }
 }

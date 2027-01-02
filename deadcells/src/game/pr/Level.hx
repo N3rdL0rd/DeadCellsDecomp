@@ -1048,16 +1048,16 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
             this.viewport = new Viewport(this);
         }
         this.entitiesByClass = new haxe.ds.IntMap<Array<Entity>>();
-        if (pr.Level.ENTITIES_CLIDS == null) {
+        if (ENTITIES_CLIDS == null) {
             var m: Array<Dynamic> = (haxe.rtti.Meta.getType(pr.Level) : Dynamic).entitiesByClassUsed;
             var entitiesClids: Array<Int> = ([] : Array<Int>);
             for (e in m) {
                 entitiesClids.push(cast(e, Int));
             }
-            pr.Level.ENTITIES_CLIDS = entitiesClids;
+            ENTITIES_CLIDS = entitiesClids;
         }
         var clid: Int = 0;
-        for (clid2 in pr.Level.ENTITIES_CLIDS) {
+        for (clid2 in ENTITIES_CLIDS) {
             clid = clid2;
             this.entitiesByClass.set(clid, ([] : Array<Entity>));
         }
@@ -1074,7 +1074,7 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
         this.uiProcesses = ([] : Array<UiProcess>);
         this.entitiesGC = ([] : Array<Entity>);
         this.accu = 0.0;
-        var levelCirColBufferMaxCount: Int = pr.Level.cirColBufferMaxCount;
+        var levelCirColBufferMaxCount: Int = cirColBufferMaxCount;
         var cirColEntitiesBuffer: Array<Entity> = ([] : Array<Entity>);
         if (levelCirColBufferMaxCount > 0) {
             cirColEntitiesBuffer[levelCirColBufferMaxCount - 1] = cast null;
@@ -3782,9 +3782,9 @@ class Level #if !macro extends Process implements hxbit.Serializable #end {
     public function fillCircularCollisionEntitiesBuffer(entities: Array<Entity>): Void {
         for (entity in entities) {
             if (!entity.destroyed && entity.hasEntityTouchChecks && entity.canUpdate()) {
-                if (this.currentCirColEntitiesCount >= pr.Level.cirColBufferMaxCount) {
-                    tool.log.LogUtils.logWarning("Exceed circular collision entities buffer size. Will only compute the " + pr.Level.cirColBufferMaxCount + " first collisions.", cast { fileName: "src/pr/Level.hx", lineNumber: 2608, className: "pr.Level", methodName: "fillCircularCollisionEntitiesBuffer" });
-                    this.currentCirColEntitiesCount = pr.Level.cirColBufferMaxCount;
+                if (this.currentCirColEntitiesCount >= cirColBufferMaxCount) {
+                    tool.log.LogUtils.logWarning("Exceed circular collision entities buffer size. Will only compute the " + cirColBufferMaxCount + " first collisions.", cast { fileName: "src/pr/Level.hx", lineNumber: 2608, className: "pr.Level", methodName: "fillCircularCollisionEntitiesBuffer" });
+                    this.currentCirColEntitiesCount = cirColBufferMaxCount;
                     return;
                 }
                 this.cirColEntitiesBuffer[this.currentCirColEntitiesCount] = entity;

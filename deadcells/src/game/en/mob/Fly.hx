@@ -313,6 +313,6 @@ class Fly extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Fly.__eclids;
+        return __eclids;
     }
 }

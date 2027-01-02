@@ -34,19 +34,19 @@ class DebugScrollingGraph extends h2d.Drawable {
     }
 
     public static function toggle(): Void {
-        if (!tool.DebugScrollingGraph.enabled) {
-            tool.DebugScrollingGraph.fpsGraph = new tool.DebugScrollingGraph.FrameProfilerRealTime(null, 450);
-            tool.DebugScrollingGraph.fxGraph = new tool.DebugScrollingGraph.ParticleProfilerRealTime(null, 450);
-            var debugScrollingGraphFxGraph: tool.DebugScrollingGraph = tool.DebugScrollingGraph.fxGraph;
+        if (!enabled) {
+            fpsGraph = new tool.DebugScrollingGraph.FrameProfilerRealTime(null, 450);
+            fxGraph = new tool.DebugScrollingGraph.ParticleProfilerRealTime(null, 450);
+            var debugScrollingGraphFxGraph: tool.DebugScrollingGraph = fxGraph;
             debugScrollingGraphFxGraph.y = 360.0;
         } else {
-            tool.DebugScrollingGraph.fpsGraph.shutdown();
-            tool.DebugScrollingGraph.fxGraph.shutdown();
-            tool.DebugScrollingGraph.fpsGraph = null;
-            tool.DebugScrollingGraph.fxGraph = null;
+            fpsGraph.shutdown();
+            fxGraph.shutdown();
+            fpsGraph = null;
+            fxGraph = null;
         }
-        var debugScrollingGraphEnabled: Bool = tool.DebugScrollingGraph.enabled;
-        tool.DebugScrollingGraph.enabled = !debugScrollingGraphEnabled;
+        var debugScrollingGraphEnabled: Bool = enabled;
+        enabled = !debugScrollingGraphEnabled;
     }
 
     public function shutdown(): Void {

@@ -180,7 +180,7 @@ class SharkAmmo extends en.loot.Ammo {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.SharkAmmo.__eclids;
+        return __eclids;
     }
 
     public override dynamic function beforeFallFromEntity(): Void {

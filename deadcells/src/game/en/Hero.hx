@@ -9777,7 +9777,7 @@ class Hero extends Entity {
         if (this.nearbyMobCounts == null) {
             this.nearbyMobCounts = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
         }
-        var nextMaxNearbyDist: Int = en.Hero.MAX_NEARBY_DIST + 1;
+        var nextMaxNearbyDist: Int = MAX_NEARBY_DIST + 1;
         for (d in 0...nextMaxNearbyDist) {
             this.nearbyMobCounts[d] = 0;
         }
@@ -10001,7 +10001,7 @@ class Hero extends Entity {
                                 if (flag66) {
                                     var n147: Int = n134 + 1;
                                     for (i3 in n132...n147) {
-                                        if (!((isPositionEmptyWithoutOneWay(n145, i3)) : Bool)) {
+                                        if (!(isPositionEmptyWithoutOneWay(n145, i3))) {
                                             sightCheckCase2 = false;
                                             break;
                                         }
@@ -10015,7 +10015,7 @@ class Hero extends Entity {
                                 } else {
                                     var n149: Int = n134 + 1;
                                     for (i4 in n132...n149) {
-                                        if (!((isPositionEmptyWithoutOneWay(i4, n145)) : Bool)) {
+                                        if (!(isPositionEmptyWithoutOneWay(i4, n145))) {
                                             sightCheckCase2 = false;
                                             break;
                                         }
@@ -10050,7 +10050,7 @@ class Hero extends Entity {
                     }
                     dist = Math.sqrt(distSq);
                 }
-                for(d in Std.int(dist)...(en.Hero.MAX_NEARBY_DIST+1)){
+                for(d in Std.int(dist)...(MAX_NEARBY_DIST+1)){
                     this.nearbyMobCounts[d]++;
                 }
                 e.cd.setF("nearRecently", 0.7*e.cd.baseFps, false);
@@ -10812,7 +10812,7 @@ class Hero extends Entity {
         var flag3: Bool;
         if (this.inventory.hasItem("P_NoMobAround")) {
             var propsRange: Float = cast(Data.item.byId.get("P_NoMobAround").props.range, Float);
-            if (Std.int(propsRange) > en.Hero.MAX_NEARBY_DIST) {
+            if (Std.int(propsRange) > MAX_NEARBY_DIST) {
                 throw 'Cannot count nearby mobs at dist $propsRange (max=${en.Hero.MAX_NEARBY_DIST})';
             }
             flag3 = this.nearbyMobCounts[Std.int(propsRange)] == 0;
@@ -12722,6 +12722,6 @@ if (!(0.0 >= propsPower2) && g._level != null) {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Hero.__eclids;
+        return __eclids;
     }
 }

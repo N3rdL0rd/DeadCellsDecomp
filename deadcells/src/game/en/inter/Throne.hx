@@ -305,6 +305,6 @@ class Throne extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.Throne.__eclids;
+        return __eclids;
     }
 }

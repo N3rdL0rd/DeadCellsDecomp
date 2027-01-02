@@ -382,6 +382,6 @@ class MonsterDoor extends en.inter.ZDoor {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.MonsterDoor.__eclids;
+        return __eclids;
     }
 }

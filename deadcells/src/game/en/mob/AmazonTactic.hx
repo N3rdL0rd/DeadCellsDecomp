@@ -2377,6 +2377,6 @@ class AmazonTactic extends en.mob.AmazonBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.AmazonTactic.__eclids;
+        return __eclids;
     }
 }

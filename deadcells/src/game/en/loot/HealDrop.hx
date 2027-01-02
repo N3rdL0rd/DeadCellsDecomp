@@ -143,6 +143,6 @@ class HealDrop extends en.Loot {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.HealDrop.__eclids;
+        return __eclids;
     }
 }

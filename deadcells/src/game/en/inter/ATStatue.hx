@@ -306,6 +306,6 @@ class ATStatue extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.ATStatue.__eclids;
+        return __eclids;
     }
 }

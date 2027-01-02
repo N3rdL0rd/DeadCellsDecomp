@@ -120,6 +120,6 @@ class PipeFall extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.PipeFall.__eclids;
+        return __eclids;
     }
 }

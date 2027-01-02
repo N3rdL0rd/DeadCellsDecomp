@@ -216,6 +216,6 @@ class Flail extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.Flail.__eclids;
+        return __eclids;
     }
 }

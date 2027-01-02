@@ -84,6 +84,6 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.GoldenBatKamikaze.__eclids;
+        return __eclids;
     }
 }

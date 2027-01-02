@@ -58,6 +58,6 @@ class TwitchEnemyGrenade extends en.Grenade {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.gr.TwitchEnemyGrenade.__eclids;
+        return __eclids;
     }
 }

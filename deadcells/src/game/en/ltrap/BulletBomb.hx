@@ -125,6 +125,6 @@ class BulletBomb extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.BulletBomb.__eclids;
+        return __eclids;
     }
 }

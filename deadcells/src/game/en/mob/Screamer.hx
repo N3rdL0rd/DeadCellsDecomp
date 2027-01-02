@@ -581,7 +581,7 @@ class Screamer extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Screamer.__eclids;
+        return __eclids;
     }
 }
 

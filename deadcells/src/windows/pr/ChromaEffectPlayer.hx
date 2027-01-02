@@ -4,7 +4,7 @@ import libs.Process;
 
 class ChromaEffectPlayer extends Process {
     public static function instance(): pr.ChromaEffectPlayer {
-        return pr.ChromaEffectPlayer.instanceV;
+        return instanceV;
     }
 
     public static var instanceV: pr.ChromaEffectPlayer;
@@ -16,7 +16,7 @@ class ChromaEffectPlayer extends Process {
     public function new() {
         super(null);
         this.stop();
-        pr.ChromaEffectPlayer.instanceV = this;
+        instanceV = this;
     }
 
     public function play(effect: chroma.ChromaEffect): Void {

@@ -25,6 +25,6 @@ class PurpleTeleportZDoor extends en.inter.ZDoor {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.zdoor.PurpleTeleportZDoor.__eclids;
+        return __eclids;
     }
 }

@@ -314,7 +314,7 @@ class Anchor extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.Anchor.__eclids;
+        return __eclids;
     }
 
     public dynamic function onTouchGroundCallback(): Void {

@@ -92,6 +92,6 @@ class Werewolf extends en.mob.Rampager {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Werewolf.__eclids;
+        return __eclids;
     }
 }

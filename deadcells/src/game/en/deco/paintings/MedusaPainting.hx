@@ -19,7 +19,7 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
     @:s public var resetDistCase: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, _speed: Float, _resetDistCase: Float) {
-        super(lvl, x, y, en.deco.paintings.MedusaPainting.baseSpriteName, _speed);
+        super(lvl, x, y, baseSpriteName, _speed);
         this.playedAnim = false;
         this.shouldReset = false;
         this.resetDistCase = _resetDistCase;
@@ -82,7 +82,7 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
     }
 
     public function playAnim(): Void {
-        var stopOnLastFrame: AnimManager = this.spr.anim.play(en.deco.paintings.MedusaPainting.animSpriteName, null, null).stopOnLastFrame();
+        var stopOnLastFrame: AnimManager = this.spr.anim.play(animSpriteName, null, null).stopOnLastFrame();
         var fn: (Void -> Bool) = function(): Bool {
         this.shouldReset = true;
         return true;
@@ -94,8 +94,8 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
     }
 
     public function reset(): Void {
-        this.spr.anim.play(en.deco.paintings.MedusaPainting.fadeSpriteName, null, null).onEnd(function() {
-            this.spr.set(null, en.deco.paintings.MedusaPainting.baseSpriteName);
+        this.spr.anim.play(fadeSpriteName, null, null).onEnd(function() {
+            this.spr.set(null, baseSpriteName);
             this.playedAnim = false;
         });
         this.spr.anim.setSpeed(this.speed);
@@ -103,6 +103,6 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.paintings.MedusaPainting.__eclids;
+        return __eclids;
     }
 }

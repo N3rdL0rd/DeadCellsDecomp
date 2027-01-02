@@ -467,9 +467,9 @@ class Earthquaker extends en.Mob {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var flag: Bool;
         if (this.spr.groupName == "walk") {
-            var diff: Int = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F0;
+            var diff: Int = this.spr.frame - FOOT_GROUND_F0;
             if ((diff < 0 ? -diff : diff) > 1) {
-                var diff: Int = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F1;
+                var diff: Int = this.spr.frame - FOOT_GROUND_F1;
                 flag = (diff < 0 ? -diff : diff) <= 1;
             } else {
                 flag = true;
@@ -523,7 +523,7 @@ class Earthquaker extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.spr.groupName == "walk" && this.spr.frame != this.lastFrame && (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 || this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F1)) {
+        if (this.spr.groupName == "walk" && this.spr.frame != this.lastFrame && (this.spr.frame == FOOT_GROUND_F0 || this.spr.frame == FOOT_GROUND_F1)) {
             var gameHero: en.Hero = this._level.game.hero;
             var dist: Float;
             if (gameHero == null) {
@@ -541,7 +541,7 @@ class Earthquaker extends en.Mob {
             }
             var value5: Float = 1.0 - dist / 20.0;
             var int: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
-            this.legHitAt(this.getFootX() + this.dir * 24 * (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 ? 2.1 : 1.1), this.getFootY(), false);
+            this.legHitAt(this.getFootX() + this.dir * 24 * (this.spr.frame == FOOT_GROUND_F0 ? 2.1 : 1.1), this.getFootY(), false);
             this._level.viewport.bumpAng(-1.57, int);
             this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_heavy, this.getFootX(), this.getFootY(), 0.6, null, null);
         }
@@ -554,6 +554,6 @@ class Earthquaker extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Earthquaker.__eclids;
+        return __eclids;
     }
 }

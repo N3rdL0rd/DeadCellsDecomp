@@ -40,7 +40,7 @@ class SecretTip extends tool.TwitchVote {
 
     public override function markUser(u: String): Void {
         super.markUser(u);
-        this.userVotesTimer.push({ u: u, t: 60 * tool.vote.SecretTip.USER_LOCK_S });
+        this.userVotesTimer.push({ u: u, t: 60 * USER_LOCK_S });
     }
 
     public override function acceptsVote(m: tool.TwitchMessage): Bool {
@@ -77,7 +77,7 @@ class SecretTip extends tool.TwitchVote {
                 }
             }
         }
-        if (!this.cd.hasSetS("arrayGC", tool.vote.SecretTip.GC_S, false)) {
+        if (!this.cd.hasSetS("arrayGC", GC_S, false)) {
             var i: Int = 0;
             while (i < this.userVotesTimer.length) {
                 var t2: Float = this.userVotesTimer[i].t;

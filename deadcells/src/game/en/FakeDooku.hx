@@ -78,6 +78,6 @@ class FakeDooku extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.FakeDooku.__eclids;
+        return __eclids;
     }
 }

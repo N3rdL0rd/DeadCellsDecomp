@@ -572,6 +572,6 @@ class KingsFinger extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.KingsFinger.__eclids;
+        return __eclids;
     }
 }

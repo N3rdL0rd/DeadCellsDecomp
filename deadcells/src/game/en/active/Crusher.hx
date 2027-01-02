@@ -276,6 +276,6 @@ class Crusher extends en.Active {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.Crusher.__eclids;
+        return __eclids;
     }
 }

@@ -9,6 +9,6 @@ class CaltropRetiarus extends en.CaltropBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.CaltropRetiarus.__eclids;
+        return __eclids;
     }
 }

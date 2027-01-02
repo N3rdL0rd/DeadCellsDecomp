@@ -375,6 +375,6 @@ class Morpher extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Morpher.__eclids;
+        return __eclids;
     }
 }

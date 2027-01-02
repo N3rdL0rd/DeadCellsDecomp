@@ -141,6 +141,6 @@ class BloodFountain extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.BloodFountain.__eclids;
+        return __eclids;
     }
 }

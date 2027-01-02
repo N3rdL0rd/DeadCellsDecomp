@@ -154,6 +154,6 @@ class WreckingBallHero extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.WreckingBallHero.__eclids;
+        return __eclids;
     }
 }

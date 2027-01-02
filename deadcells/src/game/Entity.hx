@@ -309,7 +309,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             diminishingReturnsTimers[diminishingFactorsCount - 1] = cast(null, Float);
         }
         this.diminishingReturnsTimers = cast diminishingReturnsTimers;
-        var entityMaxAffects: Int = Entity.maxAffects;
+        var entityMaxAffects: Int = maxAffects;
         var affects: Array<Array<Affect>> = [];
         if (entityMaxAffects > 0) {
             affects[entityMaxAffects - 1] = cast null;
@@ -318,7 +318,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         for (i in 0...Entity.maxAffects) {
             this.affects[i] = ([] : Array<Affect>);
         }
-        var entityMaxAffects2: Int = Entity.maxAffects;
+        var entityMaxAffects2: Int = maxAffects;
         var affectResists: Array<Float> = ([] : Array<Float>);
         if (entityMaxAffects2 > 0) {
             affectResists[entityMaxAffects2 - 1] = cast(null, Float);
@@ -750,7 +750,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function onCooldownEnd(k: String, subIndex: Int): Void {
-        if (k == Entity.str_fatalFallDmg) {
+        if (k == str_fatalFallDmg) {
             this.onFatalFallDamage();
         } else {
             if (k == "stopIntengible") {
@@ -5515,6 +5515,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getEntityCLIDS(): Array<Int> {
-        return Entity.__eclids;
+        return __eclids;
     }
 }

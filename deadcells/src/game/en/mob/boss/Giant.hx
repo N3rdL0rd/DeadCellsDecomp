@@ -621,18 +621,18 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var spr3: HSprite = this.spr;
         spr3.y += this.curHeadOffsetY;
         var spr4: HSprite = this.spr;
-        var moved: Float = (spr4.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED) * 2.0);
+        var moved: Float = (spr4.y + Math.cos(pr.Game.ME.ftime * BREATHE_SPEED) * 2.0);
         spr4.y = moved;
-        var shoulderOffsetY: Float = Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.2) * 2.0;
+        var shoulderOffsetY: Float = Math.cos(pr.Game.ME.ftime * BREATHE_SPEED + 0.2) * 2.0;
         shoulderOffsetY += Math.sin(this.laughRate) * 8.0;
         var jaws: HSprite = this.jaws;
         var jawsX: Float = (this.spr.x + this.jawsOffsetX);
-        var jawsY: Float = (this.spr.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.1) * 2.0 + this.jawsOffsetY);
+        var jawsY: Float = (this.spr.y + Math.cos(pr.Game.ME.ftime * BREATHE_SPEED + 0.1) * 2.0 + this.jawsOffsetY);
         jaws.x = jawsX;
         jaws.y = jawsY;
         var torso: HSprite = this.torso;
         var torsoX: Float = (this.spr.x - this.curHeadOffsetX * 0.3);
-        var torsoY: Float = (this.spr.y - this.curHeadOffsetY * 0.3 + shoulderOffsetY * 0.5 + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.5) * 2.0);
+        var torsoY: Float = (this.spr.y - this.curHeadOffsetY * 0.3 + shoulderOffsetY * 0.5 + Math.cos(pr.Game.ME.ftime * BREATHE_SPEED + 0.5) * 2.0);
         torso.x = torsoX;
         torso.y = torsoY;
         var torsoPoint: h2d.col.Point = this.torsoPoint;
@@ -696,8 +696,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         rightShoulderGlow2.y = this.rightShoulder.y;
         var rightShoulderGlow3: HSprite = this.rightShoulderGlow;
         rightShoulderGlow3.rotation = this.rightShoulder.rotation;
-        this.leftShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.3) + 1.0) * 0.5 * 0.3;
-        this.rightShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.4) + 1.0) * 0.5 * 0.3;
+        this.leftShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * BREATHE_SPEED + 0.3) + 1.0) * 0.5 * 0.3;
+        this.rightShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * BREATHE_SPEED + 0.4) + 1.0) * 0.5 * 0.3;
         var destroyedLevel: Int = this.bossLevel - 1;
         if (destroyedLevel > 2) {
             destroyedLevel = 2;
@@ -1392,6 +1392,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.Giant.__eclids;
+        return __eclids;
     }
 }

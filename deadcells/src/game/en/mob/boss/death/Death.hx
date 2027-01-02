@@ -1920,7 +1920,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.death.Death.__eclids;
+        return __eclids;
     }
 }
 

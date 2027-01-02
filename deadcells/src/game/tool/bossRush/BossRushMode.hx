@@ -248,7 +248,7 @@ class BossRushMode {
     }
 
     public function isOver(): Bool {
-        if (this.currentStage >= 0 && tool.bossRush.BossRushMode.LAST_STAGE >= this.currentStage) {
+        if (this.currentStage >= 0 && LAST_STAGE >= this.currentStage) {
             return this.isCustomRoute && this.customRoute.length <= 0 && (this.currentStageBosses == null || this.currentStageBosses.length == 0) && this.currentStage > 0;
         }
         return true;

@@ -146,7 +146,7 @@ class Greenhouse extends level.LevelStruct {
         var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
         rng.seed = seed;
         var swampOnRight: Bool = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
-        var dimCombos: Array<Array<RoomDimensions>> = ([[level.struct.Greenhouse.SMALL, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.SMALL, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.MEDIUM, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.MEDIUM, level.struct.Greenhouse.SMALL], [level.struct.Greenhouse.BIG]] : Array<Array<RoomDimensions>>);
+        var dimCombos: Array<Array<RoomDimensions>> = ([[SMALL, SMALL], [SMALL, SMALL], [MEDIUM, SMALL], [MEDIUM, SMALL], [BIG]] : Array<Array<RoomDimensions>>);
         this.buildGreenhousePath(start, swampExit, cast this.rng.arraySplice(cast dimCombos), swampOnRight);
         this.buildGreenhousePath(start, roofExit, cast this.rng.arraySplice(cast dimCombos), !swampOnRight);
         var availableRooms: Array<RoomNode> = ([] : Array<RoomNode>);

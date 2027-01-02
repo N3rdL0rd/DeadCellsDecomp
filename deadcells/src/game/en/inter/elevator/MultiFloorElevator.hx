@@ -1273,6 +1273,6 @@ class MultiFloorElevator extends en.inter.Elevator {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.elevator.MultiFloorElevator.__eclids;
+        return __eclids;
     }
 }

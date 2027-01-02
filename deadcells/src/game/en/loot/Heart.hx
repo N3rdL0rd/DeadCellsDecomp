@@ -125,6 +125,6 @@ class Heart extends en.Loot {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.Heart.__eclids;
+        return __eclids;
     }
 }

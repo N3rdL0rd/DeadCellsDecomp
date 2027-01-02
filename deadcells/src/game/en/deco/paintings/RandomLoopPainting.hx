@@ -35,6 +35,6 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.paintings.RandomLoopPainting.__eclids;
+        return __eclids;
     }
 }

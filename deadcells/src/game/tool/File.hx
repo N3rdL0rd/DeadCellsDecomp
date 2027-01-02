@@ -32,8 +32,8 @@ class File {
                     if (useCloud && Cloud.exists(f)) {
                         b = Cloud.read(f);
                     }
-                    if (b == null && hxd.File.exists(tool.File.PATH + "/" + f)) {
-                        b = hxd.File.getBytes(tool.File.PATH + "/" + f);
+                    if (b == null && hxd.File.exists(PATH + "/" + f)) {
+                        b = hxd.File.getBytes(PATH + "/" + f);
                     }
                 } catch (obj:Dynamic) {
                 }
@@ -48,17 +48,17 @@ class File {
                 var message: String = (('DEAD CELLS SAVE BACKUP\r\nTo restore this backup, disable Steam Cloud, then extract the contents of the zip file to the "save" folder.\r\n\r\nGame update...: ${Main.GAME_VERSION}\r\nMade on........: ${DateTools.format(now, "%Y-%m-%d %H:%M:%S")}\r\nReason.........: $reason') + "\r\nSteam Cloud....: " + Std.string(useCloud)) + "\r\n";
         entries.push(zipEntry("README.TXT", haxe.io.Bytes.ofString(message)));
         try {
-            if (!sys.FileSystem.exists(tool.File.PATH)) {
-                sys.FileSystem.createDirectory(tool.File.PATH);
+            if (!sys.FileSystem.exists(PATH)) {
+                sys.FileSystem.createDirectory(PATH);
             }
             var i: Int = 1;
-            var outPath: String = tool.File.pathToBackupZip(now, i);
+            var outPath: String = pathToBackupZip(now, i);
             while (true) {
                 if (!hxd.File.exists(outPath)) {
                     break;
                 }
                 i++;
-                outPath = tool.File.pathToBackupZip(now, i);
+                outPath = pathToBackupZip(now, i);
                 if (i > 1000) {
                     return;
                 }
@@ -71,35 +71,35 @@ class File {
     }
 
     public static function dailyBackup(): Void {
-        var todaysFirstBackup: String = tool.File.pathToBackupZip(Date.now(), 1);
+        var todaysFirstBackup: String = pathToBackupZip(Date.now(), 1);
         if (hxd.File.exists(todaysFirstBackup)) {
             return;
         }
-        tool.File.makeBackupZip(Cloud.isEnabledForApp(), "Daily backup");
+        makeBackupZip(Cloud.isEnabledForApp(), "Daily backup");
     }
 
     public static function purgeOldBackups(): Void {
         var path: String;
-        if (!sys.FileSystem.exists(tool.File.PATH)) {
+        if (!sys.FileSystem.exists(PATH)) {
             return;
         }
         var today: String = DateTools.format(Date.now(), "%Y-%m-%d");
         var regex: EReg = new EReg("backup-([0-9]+-[0-9]+-[0-9]+)-[0-9]+.zip", "");
         var backupFiles: Array<String> = ([] : Array<String>);
-        for (item in sys.FileSystem.readDirectory(tool.File.PATH)) {
+        for (item in sys.FileSystem.readDirectory(PATH)) {
             if (regex.match(item) && regex.matched(1) < today) {
                 backupFiles.push(item);
             }
         }
         backupFiles.sort((a, b) -> (a < b ? -1 : 1));
-        if (backupFiles.length <= tool.File.NUMBER_OF_BACKUP_ZIPS_TO_KEEP) {
+        if (backupFiles.length <= NUMBER_OF_BACKUP_ZIPS_TO_KEEP) {
             return;
         }
-        var nukeFiles: Array<String> = backupFiles.slice(0, backupFiles.length - tool.File.NUMBER_OF_BACKUP_ZIPS_TO_KEEP);
+        var nukeFiles: Array<String> = backupFiles.slice(0, backupFiles.length - NUMBER_OF_BACKUP_ZIPS_TO_KEEP);
         for (f in nukeFiles) {
             try {
-                path = tool.File.PATH;
-                path = tool.File.PATH + "/";
+                path = PATH;
+                path = PATH + "/";
                 path = path + f;
                 hxd.File.delete(path);
                 continue;
@@ -116,11 +116,11 @@ class File {
     public static function transferCloudToLocal(): Bool {
         var f: String;
         var p: String;
-        tool.File.makeBackupZip(false, "Backup of local saves before downloading cloud saves");
+        makeBackupZip(false, "Backup of local saves before downloading cloud saves");
         try {
-            var exists: Bool = sys.FileSystem.exists(tool.File.PATH);
+            var exists: Bool = sys.FileSystem.exists(PATH);
             if (!exists) {
-                sys.FileSystem.createDirectory(tool.File.PATH);
+                sys.FileSystem.createDirectory(PATH);
             }
             var n: Int = 0;
             var listFiles: Array<String> = tool.File.listFiles();
@@ -130,7 +130,7 @@ class File {
                 }
                 f = listFiles[n];
                 n++;
-                p = tool.File.PATH + "/" + f;
+                p = PATH + "/" + f;
                 if (Cloud.exists(f)) {
                     hxd.File.saveBytes(p, Cloud.read(f));
                     continue;
@@ -145,7 +145,7 @@ class File {
     public static function transferLocalToCloud(): Bool {
         var f: String;
         var p: String;
-        tool.File.makeBackupZip(true, "Backup of cloud saves before uploading local saves to cloud");
+        makeBackupZip(true, "Backup of cloud saves before uploading local saves to cloud");
         try {
             var n: Int = 0;
             var listFiles: Array<String> = tool.File.listFiles();
@@ -155,7 +155,7 @@ class File {
                 }
                 f = listFiles[n];
                 n++;
-                p = tool.File.PATH + "/" + f;
+                p = PATH + "/" + f;
                 if (hxd.File.exists(p)) {
                     Cloud.write(f, hxd.File.getBytes(p));
                     continue;
@@ -187,13 +187,13 @@ class File {
         // Saves are local; ignore what an earlier Steam session recorded.
         return null;
 #end
-        if (tool.File.steamCloudStatus == null) {
-            var f: String = tool.File.PATH + "/steam_cloud.dat";
+        if (steamCloudStatus == null) {
+            var f: String = PATH + "/steam_cloud.dat";
             if (hxd.File.exists(f)) {
-                tool.File.steamCloudStatus = sys.io.File.getContent(f) == "1";
+                steamCloudStatus = sys.io.File.getContent(f) == "1";
             }
         }
-        return tool.File.steamCloudStatus;
+        return steamCloudStatus;
     }
 
     public static function saveSteamCloudStatus(): Void {
@@ -201,14 +201,14 @@ class File {
             return;
         }
         var v: Bool = Cloud.isEnabledForApp();
-        if (tool.File.steamCloudStatus == v) {
+        if (steamCloudStatus == v) {
             return;
         }
-        tool.File.steamCloudStatus = v;
-        if (!sys.FileSystem.exists(tool.File.PATH)) {
-            sys.FileSystem.createDirectory(tool.File.PATH);
+        steamCloudStatus = v;
+        if (!sys.FileSystem.exists(PATH)) {
+            sys.FileSystem.createDirectory(PATH);
         }
-        sys.io.File.saveContent(tool.File.PATH + "/steam_cloud.dat", (cast(tool.File.steamCloudStatus, Bool) ? "1" : "0"));
+        sys.io.File.saveContent(PATH + "/steam_cloud.dat", (cast(steamCloudStatus, Bool) ? "1" : "0"));
     }
 
     public static function delete(file: String): Void {
@@ -216,20 +216,20 @@ class File {
             Cloud.delete(file);
         }
         try {
-            hxd.File.delete(tool.File.PATH + "/" + file);
+            hxd.File.delete(PATH + "/" + file);
         } catch (var4:Dynamic) {
         }
     }
 
     public static function getBytes(file: String): haxe.io.Bytes {
-        if (Api.isUserLoggedIn() && Cloud.isEnabled() || cast(tool.File.getSteamCloudStatus(), Bool)) {
+        if (Api.isUserLoggedIn() && Cloud.isEnabled() || cast(getSteamCloudStatus(), Bool)) {
             var b: haxe.io.Bytes = Cloud.read(file);
             if (b != null) {
                 return b;
             }
         }
         try {
-            return hxd.File.getBytes(tool.File.PATH + "/" + file);
+            return hxd.File.getBytes(PATH + "/" + file);
         } catch (var6:Dynamic) {
             tool.TraceUtils.logWithException(var6, "Could not read save file.", cast { fileName: "src/tool/File.hx", lineNumber: 91, className: "tool.File", methodName: "getBytes" });
             return null;
@@ -238,21 +238,21 @@ class File {
 
     public static function saveBytes(file: String, b: haxe.io.Bytes): Void {
         if (file != Options.FILE && file != Options.LEGACY_FILE) {
-            tool.File.saveSteamCloudStatus();
+            saveSteamCloudStatus();
         }
-        if ((Api.isUserLoggedIn() && Cloud.isEnabled() || cast(tool.File.getSteamCloudStatus(), Bool)) && Cloud.write(file, b)) {
+        if ((Api.isUserLoggedIn() && Cloud.isEnabled() || cast(getSteamCloudStatus(), Bool)) && Cloud.write(file, b)) {
             return;
         }
-        if (!sys.FileSystem.exists(tool.File.PATH)) {
-            sys.FileSystem.createDirectory(tool.File.PATH);
+        if (!sys.FileSystem.exists(PATH)) {
+            sys.FileSystem.createDirectory(PATH);
         }
-        hxd.File.saveBytes(tool.File.PATH + "/" + file, b);
+        hxd.File.saveBytes(PATH + "/" + file, b);
     }
 
     public static function exists(file: String): Bool {
         if (Cloud.isEnabled() && Cloud.exists(file)) {
             return true;
         }
-        return hxd.File.exists(tool.File.PATH + "/" + file);
+        return hxd.File.exists(PATH + "/" + file);
     }
 }

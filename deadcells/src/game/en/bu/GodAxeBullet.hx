@@ -197,7 +197,7 @@ class GodAxeBullet extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.GodAxeBullet.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

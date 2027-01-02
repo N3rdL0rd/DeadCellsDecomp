@@ -271,14 +271,14 @@ class EntityLight {
             core.x = this.l.x;
             core.y = this.l.y;
         }
-        if (this.debug != null && !ui.Console.ME.flags.exists(tool.EntityLight.DEBUG_LIGHTS_FLAGS)) {
+        if (this.debug != null && !ui.Console.ME.flags.exists(DEBUG_LIGHTS_FLAGS)) {
             var debug3: h2d.Graphics = this.debug;
             if (debug3 != null && debug3.parent != null) {
                 debug3.parent.removeChild(debug3);
             }
             this.debug = null;
         }
-        if (this.debug == null && ui.Console.ME.flags.exists(tool.EntityLight.DEBUG_LIGHTS_FLAGS)) {
+        if (this.debug == null && ui.Console.ME.flags.exists(DEBUG_LIGHTS_FLAGS)) {
             this.debug = new h2d.Graphics(null);
             this.level.scroller.addChildAt(this.debug, Const.DP_DEBUG);
             this.invalidateDebug = true;

@@ -374,7 +374,7 @@ class AggressiveZombie extends en.Mob {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var inRange: Bool;
         if (this.spr.groupName == "walk") {
-            var diff: Int = this.spr.frame - en.mob.AggressiveZombie.METAL_LEG_HIT_FRAME;
+            var diff: Int = this.spr.frame - METAL_LEG_HIT_FRAME;
             inRange = (diff < 0 ? -diff : diff) <= 2;
         } else {
             inRange = false;
@@ -411,7 +411,7 @@ class AggressiveZombie extends en.Mob {
             tool.OnionSkin.fromEntity(this, null, 16711680, 0.2);
             this._level.fx.tailLine(this, 16711680, 0.7, 3.0, null);
         }
-        if (this.spr.groupName == "walk" && this.spr.frame != this.lastFrame && this.spr.frame == en.mob.AggressiveZombie.METAL_LEG_HIT_FRAME) {
+        if (this.spr.groupName == "walk" && this.spr.frame != this.lastFrame && this.spr.frame == METAL_LEG_HIT_FRAME) {
             this._level.fx.metalOnGround(this.getFootX(), this.getFootY(), 1711940, 11376235);
             this._level.lAudio.playEventAt(hxd.Res.sfx.env.hit_broadsword, this.getFootX(), this.getFootY(), 0.6, null, null);
             var hero2: en.Hero = pr.Game.ME.hero;
@@ -846,6 +846,6 @@ class AggressiveZombie extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.AggressiveZombie.__eclids;
+        return __eclids;
     }
 }

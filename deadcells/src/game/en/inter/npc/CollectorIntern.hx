@@ -93,6 +93,6 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.CollectorIntern.__eclids;
+        return __eclids;
     }
 }

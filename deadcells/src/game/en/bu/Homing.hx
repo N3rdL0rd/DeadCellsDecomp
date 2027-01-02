@@ -60,6 +60,6 @@ class Homing extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.Homing.__eclids;
+        return __eclids;
     }
 }

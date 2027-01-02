@@ -13,11 +13,11 @@ class Vertex {
         this.x = x;
         this.y = y;
         this.sample = sample;
-        if (libs.tilemap.Vertex.CONCAVE_MATRIX == null) {
+        if (CONCAVE_MATRIX == null) {
             var o: Bool = false;
             var x: Bool = true;
-            libs.tilemap.Vertex.CONCAVE_MATRIX = [o, o, o, o, o, o, o, x, o, o, o, x, o, x, x, o];
-            libs.tilemap.Vertex.CONVEX_MATRIX = [o, x, x, o, x, x, o, o, x, o, x, o, o, o, o, o];
+            CONCAVE_MATRIX = [o, o, o, o, o, o, o, x, o, o, o, x, o, x, x, o];
+            CONVEX_MATRIX = [o, x, x, o, x, x, o, o, x, o, x, o, o, o, o, o];
         }
     }
 

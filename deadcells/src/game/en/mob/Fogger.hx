@@ -124,6 +124,6 @@ class Fogger extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Fogger.__eclids;
+        return __eclids;
     }
 }

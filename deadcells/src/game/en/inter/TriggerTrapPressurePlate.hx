@@ -31,6 +31,6 @@ class TriggerTrapPressurePlate extends en.inter.PressurePlate {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.TriggerTrapPressurePlate.__eclids;
+        return __eclids;
     }
 }

@@ -197,6 +197,6 @@ class Examinable extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.Examinable.__eclids;
+        return __eclids;
     }
 }

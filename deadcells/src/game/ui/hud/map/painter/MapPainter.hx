@@ -328,7 +328,7 @@ class MapPainter {
         if (x >= 0 && x < levelMap7.wid && y >= 0 && y < levelMap7.hei) {
             if (levelMap7.collisions[x + y * levelMap7.wid] & 8 != 0) {
                 var below = y + 1;
-                if ((((x >= 0 && x < levelMap7.wid && below >= 0 && below < levelMap7.hei ? levelMap7.collisions[x + (below) * levelMap7.wid] & 1 != 0 : true)) : Bool)) {
+                if (((x >= 0 && x < levelMap7.wid && below >= 0 && below < levelMap7.hei ? levelMap7.collisions[x + (below) * levelMap7.wid] & 1 != 0 : true))) {
                     var above = y - 1;
                     flag7 = x >= 0 && x < levelMap7.wid && above >= 0 && above < levelMap7.hei && levelMap7.collisions[x + above * levelMap7.wid] & 512 != 0;
                 } else {
@@ -415,7 +415,7 @@ class MapPainter {
             } else {
                 flag15 = false;
             }
-            flag14 = !(((flag15 ? levelMap4.collisions[x + n9 * levelMap4.wid] & 289 == 1 || levelMap4.collisions[x + n9 * levelMap4.wid] & 512 != 0 : true)) : Bool);
+            flag14 = !((flag15 ? levelMap4.collisions[x + n9 * levelMap4.wid] & 289 == 1 || levelMap4.collisions[x + n9 * levelMap4.wid] & 512 != 0 : true));
         } else {
             flag14 = true;
         }
@@ -438,7 +438,7 @@ class MapPainter {
             } else {
                 flag18 = false;
             }
-            flag17 = !(((flag18 ? levelMap11.collisions[n11 + y * levelMap11.wid] & 289 == 1 || levelMap11.collisions[n11 + y * levelMap11.wid] & 512 != 0 : true)) : Bool);
+            flag17 = !((flag18 ? levelMap11.collisions[n11 + y * levelMap11.wid] & 289 == 1 || levelMap11.collisions[n11 + y * levelMap11.wid] & 512 != 0 : true));
         } else {
             flag17 = true;
         }
@@ -461,7 +461,7 @@ class MapPainter {
             } else {
                 flag21 = false;
             }
-            flag20 = !(((flag21 ? levelMap12.collisions[x + n13 * levelMap12.wid] & 289 == 1 || levelMap12.collisions[x + n13 * levelMap12.wid] & 512 != 0 : true)) : Bool);
+            flag20 = !((flag21 ? levelMap12.collisions[x + n13 * levelMap12.wid] & 289 == 1 || levelMap12.collisions[x + n13 * levelMap12.wid] & 512 != 0 : true));
         } else {
             flag20 = true;
         }
@@ -485,7 +485,7 @@ class MapPainter {
             } else {
                 flag24 = false;
             }
-            flag23 = !(((flag24 ? levelMap13.collisions[n15 + n16 * levelMap13.wid] & 289 == 1 || levelMap13.collisions[n15 + n16 * levelMap13.wid] & 512 != 0 : true)) : Bool);
+            flag23 = !((flag24 ? levelMap13.collisions[n15 + n16 * levelMap13.wid] & 289 == 1 || levelMap13.collisions[n15 + n16 * levelMap13.wid] & 512 != 0 : true));
         } else {
             flag23 = true;
         }
@@ -509,7 +509,7 @@ class MapPainter {
             } else {
                 flag27 = false;
             }
-            flag26 = !(((flag27 ? levelMap14.collisions[n18 + n19 * levelMap14.wid] & 289 == 1 || levelMap14.collisions[n18 + n19 * levelMap14.wid] & 512 != 0 : true)) : Bool);
+            flag26 = !((flag27 ? levelMap14.collisions[n18 + n19 * levelMap14.wid] & 289 == 1 || levelMap14.collisions[n18 + n19 * levelMap14.wid] & 512 != 0 : true));
         } else {
             flag26 = true;
         }
@@ -533,7 +533,7 @@ class MapPainter {
             } else {
                 flag30 = false;
             }
-            flag29 = !(((flag30 ? levelMap15.collisions[n21 + n22 * levelMap15.wid] & 289 == 1 || levelMap15.collisions[n21 + n22 * levelMap15.wid] & 512 != 0 : true)) : Bool);
+            flag29 = !((flag30 ? levelMap15.collisions[n21 + n22 * levelMap15.wid] & 289 == 1 || levelMap15.collisions[n21 + n22 * levelMap15.wid] & 512 != 0 : true));
         } else {
             flag29 = true;
         }
@@ -557,7 +557,7 @@ class MapPainter {
             } else {
                 flag33 = false;
             }
-            flag32 = !(((flag33 ? levelMap16.collisions[n24 + n25 * levelMap16.wid] & 289 == 1 || levelMap16.collisions[n24 + n25 * levelMap16.wid] & 512 != 0 : true)) : Bool);
+            flag32 = !((flag33 ? levelMap16.collisions[n24 + n25 * levelMap16.wid] & 289 == 1 || levelMap16.collisions[n24 + n25 * levelMap16.wid] & 512 != 0 : true));
         } else {
             flag32 = true;
         }
@@ -593,7 +593,7 @@ class MapPainter {
                             } else {
                                 flag36 = false;
                             }
-                            flag35 = (((flag36 ? levelMap5.collisions[x + n27 * levelMap5.wid] & 289 == 1 || levelMap5.collisions[x + n27 * levelMap5.wid] & 512 != 0 : true)) : Bool);
+                            flag35 = ((flag36 ? levelMap5.collisions[x + n27 * levelMap5.wid] & 289 == 1 || levelMap5.collisions[x + n27 * levelMap5.wid] & 512 != 0 : true));
                         } else {
                             flag35 = false;
                         }
@@ -618,7 +618,7 @@ class MapPainter {
                             } else {
                                 flag39 = false;
                             }
-                            flag38 = (((flag39 ? levelMap18.collisions[n29 + n30 * levelMap18.wid] & 289 == 1 || levelMap18.collisions[n29 + n30 * levelMap18.wid] & 512 != 0 : true)) : Bool);
+                            flag38 = ((flag39 ? levelMap18.collisions[n29 + n30 * levelMap18.wid] & 289 == 1 || levelMap18.collisions[n29 + n30 * levelMap18.wid] & 512 != 0 : true));
                         } else {
                             flag38 = false;
                         }
@@ -643,7 +643,7 @@ class MapPainter {
                             } else {
                                 flag42 = false;
                             }
-                            flag41 = (((flag42 ? levelMap19.collisions[n32 + n33 * levelMap19.wid] & 289 == 1 || levelMap19.collisions[n32 + n33 * levelMap19.wid] & 512 != 0 : true)) : Bool);
+                            flag41 = ((flag42 ? levelMap19.collisions[n32 + n33 * levelMap19.wid] & 289 == 1 || levelMap19.collisions[n32 + n33 * levelMap19.wid] & 512 != 0 : true));
                         } else {
                             flag41 = false;
                         }

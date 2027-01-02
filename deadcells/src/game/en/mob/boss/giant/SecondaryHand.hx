@@ -194,6 +194,6 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.giant.SecondaryHand.__eclids;
+        return __eclids;
     }
 }

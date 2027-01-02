@@ -59,6 +59,6 @@ class MessengerTtcl extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.MessengerTtcl.__eclids;
+        return __eclids;
     }
 }

@@ -155,6 +155,6 @@ class GroundPart extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.GroundPart.__eclids;
+        return __eclids;
     }
 }

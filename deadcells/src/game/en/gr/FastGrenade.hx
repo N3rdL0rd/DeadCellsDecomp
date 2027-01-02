@@ -40,7 +40,7 @@ class FastGrenade extends en.gr.GrenadeSkill {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.gr.FastGrenade.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onTrigger(): Void {

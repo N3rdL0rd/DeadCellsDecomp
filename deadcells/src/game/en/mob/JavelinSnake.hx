@@ -676,6 +676,6 @@ class JavelinSnake extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.JavelinSnake.__eclids;
+        return __eclids;
     }
 }

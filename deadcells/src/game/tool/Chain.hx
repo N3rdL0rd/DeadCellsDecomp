@@ -52,7 +52,7 @@ class Chain {
         this.offsetX = 0;
         this.minSegmentCount = 0;
         this.segmentLength = 12;
-        var chainMaxSegmentCount: Int = tool.Chain.maxSegmentCount;
+        var chainMaxSegmentCount: Int = maxSegmentCount;
         var chainSegments: Array<tool.Chain.ChainSegment> = ([] : Array<tool.Chain.ChainSegment>);
         if (chainMaxSegmentCount > 0) {
             chainSegments[chainMaxSegmentCount - 1] = cast null;
@@ -107,8 +107,8 @@ class Chain {
 
     public function updateNbSegments(nbSegments: Int, lastSegmentLength: Int = 0): Void {
         var previousLastIndex: Int = this.lastSegmentIndex;
-        if (tool.Chain.maxSegmentCount < nbSegments) {
-            nbSegments = tool.Chain.maxSegmentCount;
+        if (maxSegmentCount < nbSegments) {
+            nbSegments = maxSegmentCount;
         }
         var trueTargetLength: Int = nbSegments + (lastSegmentLength > 0 ? 1 : 0);
         var wantedLastIndex: Int = nbSegments - 1;

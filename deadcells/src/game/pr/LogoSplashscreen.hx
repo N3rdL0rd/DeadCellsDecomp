@@ -34,7 +34,7 @@ class LogoSplashscreen extends Process {
         this.delay = delay;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MAIN);
         this.controller = Boot.ME.controller.createAccess("titleScreen", null);
-        this.bg = new h2d.Bitmap(h2d.Tile.fromColor(pr.LogoSplashscreen.BG, null, null, null, null), this.root);
+        this.bg = new h2d.Bitmap(h2d.Tile.fromColor(BG, null, null, null, null), this.root);
         this.bg.smooth = true;
         this.logoMT = new h2d.Bitmap(hxd.Res.mtwin.toTile(), this.root);
         this.logoEvilEmpire = new h2d.Bitmap(hxd.Res.eeLogo.toTile(), this.root);

@@ -273,6 +273,6 @@ class LavaGiant extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.LavaGiant.__eclids;
+        return __eclids;
     }
 }

@@ -74,6 +74,6 @@ class DookuCastleExit extends en.inter.Exit {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.exit.DookuCastleExit.__eclids;
+        return __eclids;
     }
 }

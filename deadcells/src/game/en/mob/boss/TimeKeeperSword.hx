@@ -365,6 +365,6 @@ class TimeKeeperSword extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.TimeKeeperSword.__eclids;
+        return __eclids;
     }
 }

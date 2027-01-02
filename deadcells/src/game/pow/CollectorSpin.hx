@@ -16,10 +16,10 @@ class CollectorSpin extends Power {
 
     public static function getCellsNeeded(): Int {
         var inf = Data.item.byId.get("CollectorSpin");
-        if (pow.CollectorSpin.getTierDamage() >= cast(inf.props.uses, Int)) {
+        if (getTierDamage() >= cast(inf.props.uses, Int)) {
             return (cast(inf.props.uses, Int) : Int) - 1;
         }
-        return pow.CollectorSpin.getTierDamage();
+        return getTierDamage();
     }
 
     public static function getTierDamage(): Int {
@@ -59,11 +59,11 @@ class CollectorSpin extends Power {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        var tierDamage: Int = pow.CollectorSpin.getTierDamage();
-        var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
+        var tierDamage: Int = getTierDamage();
+        var timeLeft: Float = getTimeLeft();
         (cast this.owner : en.Hero).resetCooldownForItem(i);
         i.getCountdown = function(): CountdownDisplay {
-            var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
+            var timeLeft: Float = getTimeLeft();
             var timeLeft2: Int;
             if (timeLeft >= 0.0) {
                 timeLeft2 = Std.int(timeLeft);
@@ -201,7 +201,7 @@ class CollectorSpin extends Power {
         }
     });
         } else {
-            (cast this.owner : en.Hero).substractCells(pow.CollectorSpin.getCellsNeeded(), true);
+            (cast this.owner : en.Hero).substractCells(getCellsNeeded(), true);
             this.owner.cd.unset("collectorSpinning" + tierDamage);
             var itemData13: Data.Item;
             if (this.item == null) {
@@ -283,7 +283,7 @@ class CollectorSpin extends Power {
                 itemData21 = (item22.getItemData());
             }
             anim.setStateAnimSpeed("atkSpin", 1.0 + tierDamage / cast(itemData21.props.uses, Int));
-            var point: tool.CPoint = pow.CollectorSpin.icons[tierDamage];
+            var point: tool.CPoint = icons[tierDamage];
             if (this.hudSkill != null) {
                 var hudSkill: Skill = this.hudSkill;
                 var assetsItemIcons: h2d.Tile = Assets.itemIcons;
@@ -357,7 +357,7 @@ class CollectorSpin extends Power {
             return this.owner.affects[62].length > 0;
         }
         return false;
-    }, true, 0.5, (chan) -> chan.volume = (pow.CollectorSpin.getTimeLeft() > 1.5 ? 1.0 : 0.5));
+    }, true, 0.5, (chan) -> chan.volume = (getTimeLeft() > 1.5 ? 1.0 : 0.5));
         }
     }
 
@@ -399,8 +399,8 @@ class CollectorSpin extends Power {
             }
         }
         super.fixedUpdate();
-        var tierDamage: Int = pow.CollectorSpin.getTierDamage();
-        var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
+        var tierDamage: Int = getTierDamage();
+        var timeLeft: Float = getTimeLeft();
         if (!this.cd.has("chargingCollectorSpin") && timeLeft > 0.0) {
             var itemData: Data.Item;
             var text: String;
@@ -1557,8 +1557,8 @@ class CollectorSpin extends Power {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var tierDamage: Int = pow.CollectorSpin.getTierDamage();
-        var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
+        var tierDamage: Int = getTierDamage();
+        var timeLeft: Float = getTimeLeft();
         var tick: Float = 0.02;
         tick = tick / tierDamage;
         if (timeLeft <= 2.0) {

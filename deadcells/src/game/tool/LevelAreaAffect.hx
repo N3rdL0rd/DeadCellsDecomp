@@ -183,7 +183,7 @@ class LevelAreaAffect implements hxbit.Serializable {
     }
 
     public static function waterPropagation(level: pr.Level, affect: Int, cx: Int, cy: Int, aoeMinS: Float, aoeMaxS: Float, aDurationS: Float, aValue: Float): Void {
-        if (!tool.LevelAreaAffect.isValidPosFor(level, affect, cx, cy)) {
+        if (!isValidPosFor(level, affect, cx, cy)) {
             return;
         }
         var level_Map: LevelMap = level.map;
@@ -241,11 +241,11 @@ class LevelAreaAffect implements hxbit.Serializable {
     }
 
     public static function electricityWaterPropagation(level: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
-        tool.LevelAreaAffect.waterPropagation(level, 93, cx, cy, 2.0, 6.0, aDurationS, aValue);
+        waterPropagation(level, 93, cx, cy, 2.0, 6.0, aDurationS, aValue);
     }
 
     public static function iceWaterPropagation(level: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
-        tool.LevelAreaAffect.waterPropagation(level, 92, cx, cy, 9.0, 12.0, aDurationS, aValue);
+        waterPropagation(level, 92, cx, cy, 9.0, 12.0, aDurationS, aValue);
     }
 
     public function init(x: Int, y: Int, durationS: Float, a: Int, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {
@@ -366,7 +366,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             f1 = s1 != null && (spotK1 > 31 ? s1.high : s1.low) & 1 << spotK1 != 0;
         }
         if (f1) {
-            tool.LevelAreaAffect.waterPropagation(this.level, affect, this.cx + 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
+            waterPropagation(this.level, affect, this.cx + 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
         }
         var levelMap4: LevelMap = this.level.map;
         var spotK2: Int = 5;
@@ -379,7 +379,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             f2 = s2 != null && (spotK2 > 31 ? s2.high : s2.low) & 1 << spotK2 != 0;
         }
         if (f2) {
-            tool.LevelAreaAffect.waterPropagation(this.level, affect, this.cx - 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
+            waterPropagation(this.level, affect, this.cx - 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
         }
     }
 

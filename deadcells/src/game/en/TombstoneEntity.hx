@@ -414,6 +414,6 @@ class TombstoneEntity extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.TombstoneEntity.__eclids;
+        return __eclids;
     }
 }

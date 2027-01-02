@@ -47,6 +47,6 @@ class SkulBonePile extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.SkulBonePile.__eclids;
+        return __eclids;
     }
 }

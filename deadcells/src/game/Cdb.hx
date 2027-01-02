@@ -94,7 +94,7 @@ class Cdb {
                 return l.mobAtkTier;
             }
         }
-        return Cdb.getMobTier("PrisonStart", diff);
+        return getMobTier("PrisonStart", diff);
     }
 
     public static function getExtraMobTierValue(lid: String, diff: Int, useLifeTier: Bool = false): Null<Int> {
@@ -114,7 +114,7 @@ class Cdb {
                 return 1;
             }
         }
-        return Cdb.getExtraMobTierValue("PrisonStart", diff);
+        return getExtraMobTierValue("PrisonStart", diff);
     }
 
     public static function getAllItemsInGame(needUnlock: Bool): Array<tool.InventItem> {

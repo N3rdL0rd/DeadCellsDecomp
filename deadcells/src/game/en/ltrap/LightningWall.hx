@@ -657,7 +657,7 @@ class LightningWall extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.LightningWall.__eclids;
+        return __eclids;
     }
 
     public dynamic function onRotSet(lastRot: Int): Void {

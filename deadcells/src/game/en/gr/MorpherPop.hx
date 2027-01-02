@@ -18,6 +18,6 @@ class MorpherPop extends en.Grenade {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.gr.MorpherPop.__eclids;
+        return __eclids;
     }
 }

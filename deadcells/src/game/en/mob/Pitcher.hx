@@ -804,7 +804,7 @@ class Pitcher extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Pitcher.__eclids;
+        return __eclids;
     }
 }
 

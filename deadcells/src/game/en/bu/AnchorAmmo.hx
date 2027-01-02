@@ -206,6 +206,6 @@ class AnchorAmmo extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.AnchorAmmo.__eclids;
+        return __eclids;
     }
 }

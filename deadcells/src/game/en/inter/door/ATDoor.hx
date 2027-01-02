@@ -72,6 +72,6 @@ class ATDoor extends en.inter.Door {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.door.ATDoor.__eclids;
+        return __eclids;
     }
 }

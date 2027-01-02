@@ -211,6 +211,6 @@ class TimedDoor extends en.inter.Door {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.door.TimedDoor.__eclids;
+        return __eclids;
     }
 }

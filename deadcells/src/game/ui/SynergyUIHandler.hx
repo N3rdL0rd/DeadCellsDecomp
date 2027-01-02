@@ -7,10 +7,10 @@ class SynergyUIHandler {
 
     public static function countSynergy(synergy: String, trigger: Bool): Int {
         var c: Int = 0;
-        if (ui.SynergyUIHandler.includedItems == null) {
-            ui.SynergyUIHandler.includedItems = ([] : Array<tool.InventItem>);
+        if (includedItems == null) {
+            includedItems = ([] : Array<tool.InventItem>);
         }
-        for (item in ui.SynergyUIHandler.includedItems) {
+        for (item in includedItems) {
             c += item.countSynergy(synergy, trigger);
         }
         if (pr.Game.ME == null || pr.Game.ME.hero == null || pr.Game.ME.hero.inventory == null || pr.Game.ME.hero.inventory.items == null) {
@@ -22,7 +22,7 @@ class SynergyUIHandler {
             if (i.canHaveSynergy()) {
                 var n: Int = -1;
                 var n2: Int = -1;
-                for (excludedItem in ui.SynergyUIHandler.excludedItems) {
+                for (excludedItem in excludedItems) {
                     n2++;
                     if (excludedItem == i) {
                         n = n2;
@@ -42,7 +42,7 @@ class SynergyUIHandler {
     }
 
     public static function hasSynergy(synergy: String, trigger: Bool): Bool {
-        return ui.SynergyUIHandler.countSynergy(synergy, trigger) > 0;
+        return countSynergy(synergy, trigger) > 0;
     }
 
     public static function hasSynergyCombo(synergy: String, i: tool.InventItem): Bool {
@@ -50,7 +50,7 @@ class SynergyUIHandler {
         if (i != null) {
             var n: Int = -1;
             var n2: Int = -1;
-            for (excludedItem in ui.SynergyUIHandler.excludedItems) {
+            for (excludedItem in excludedItems) {
                 n2++;
                 if (excludedItem == i) {
                     n = n2;
@@ -64,28 +64,28 @@ class SynergyUIHandler {
         if (flag) {
             return false;
         }
-        var sTrigger: Bool = ui.SynergyUIHandler.hasSynergy(synergy, true);
-        var sReact: Bool = ui.SynergyUIHandler.hasSynergy(synergy, false);
+        var sTrigger: Bool = hasSynergy(synergy, true);
+        var sReact: Bool = hasSynergy(synergy, false);
         var sCombo: Bool = sTrigger && sReact;
         switch (synergy) {
             case "BlueFire":
-                if (!sCombo && sReact && ui.SynergyUIHandler.hasSynergy("Fire", true) && ui.SynergyUIHandler.hasSynergy("Oil", true)) {
+                if (!sCombo && sReact && hasSynergy("Fire", true) && hasSynergy("Oil", true)) {
                     sCombo = true;
                 }
             case "Fire":
-                if (!sCombo && sTrigger && ui.SynergyUIHandler.hasSynergy("Oil", true)) {
+                if (!sCombo && sTrigger && hasSynergy("Oil", true)) {
                     sCombo = true;
                 }
             case "Ice":
-                if (!sCombo && sTrigger && ui.SynergyUIHandler.hasSynergy("Slow", false)) {
+                if (!sCombo && sTrigger && hasSynergy("Slow", false)) {
                     sCombo = true;
                 }
             case "Oil":
-                if (!sCombo && sTrigger && ui.SynergyUIHandler.hasSynergy("Fire", true)) {
+                if (!sCombo && sTrigger && hasSynergy("Fire", true)) {
                     sCombo = true;
                 }
             case "Slow":
-                if (!sCombo && sReact && ui.SynergyUIHandler.hasSynergy("Ice", true)) {
+                if (!sCombo && sReact && hasSynergy("Ice", true)) {
                     sCombo = true;
                 }
         }
@@ -93,7 +93,7 @@ class SynergyUIHandler {
     }
 
     public static function getSynergyIcon(synergy: String, i: tool.InventItem): String {
-        var combo: Bool = ui.SynergyUIHandler.hasSynergyCombo(synergy, i);
+        var combo: Bool = hasSynergyCombo(synergy, i);
         var t: String = "{";
         var synergy2: String = synergy;
         switch (synergy) {
@@ -127,19 +127,19 @@ class SynergyUIHandler {
     }
 
     public static function resetIncludedAndExcluded(): Void {
-        ui.SynergyUIHandler.resetIncludedItems();
-        ui.SynergyUIHandler.resetExcludedItems();
+        resetIncludedItems();
+        resetExcludedItems();
     }
 
     public static function resetIncludedItems(): Void {
-        ui.SynergyUIHandler.includedItems = ([] : Array<tool.InventItem>);
+        includedItems = ([] : Array<tool.InventItem>);
     }
 
     public static function addIncludedItem(item: tool.InventItem): Void {
-        ui.SynergyUIHandler.removeExcludedItem(item);
+        removeExcludedItem(item);
         var n: Int = -1;
         var n2: Int = -1;
-        for (includedItem in ui.SynergyUIHandler.includedItems) {
+        for (includedItem in includedItems) {
             n2++;
             if (includedItem == item) {
                 n = n2;
@@ -149,18 +149,18 @@ class SynergyUIHandler {
         if (n >= 0) {
             return;
         }
-        ui.SynergyUIHandler.includedItems.push(item);
+        includedItems.push(item);
     }
 
     public static function setExcludedItems(items: Array<tool.InventItem>): Void {
-        ui.SynergyUIHandler.excludedItems = items;
+        excludedItems = items;
     }
 
     public static function resetExcludedItems(): Void {
-        ui.SynergyUIHandler.excludedItems = ([] : Array<tool.InventItem>);
+        excludedItems = ([] : Array<tool.InventItem>);
     }
 
     public static function removeExcludedItem(item: tool.InventItem): Void {
-        ui.SynergyUIHandler.excludedItems.remove(item);
+        excludedItems.remove(item);
     }
 }

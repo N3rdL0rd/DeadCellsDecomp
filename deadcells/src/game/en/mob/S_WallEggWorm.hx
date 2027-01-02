@@ -22,6 +22,6 @@ class S_WallEggWorm extends en.mob.S_Worm {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.S_WallEggWorm.__eclids;
+        return __eclids;
     }
 }

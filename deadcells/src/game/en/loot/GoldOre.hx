@@ -99,6 +99,6 @@ class GoldOre extends en.Loot {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.GoldOre.__eclids;
+        return __eclids;
     }
 }

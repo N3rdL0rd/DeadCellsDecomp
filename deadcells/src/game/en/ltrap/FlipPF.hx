@@ -154,6 +154,6 @@ class FlipPF extends en.LevelTrap {
 }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.FlipPF.__eclids;
+        return __eclids;
     }
 }

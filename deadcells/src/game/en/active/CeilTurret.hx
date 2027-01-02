@@ -676,6 +676,6 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.CeilTurret.__eclids;
+        return __eclids;
     }
 }

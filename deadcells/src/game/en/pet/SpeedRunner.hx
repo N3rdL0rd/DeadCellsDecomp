@@ -450,6 +450,6 @@ class SpeedRunner extends en.Pet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.pet.SpeedRunner.__eclids;
+        return __eclids;
     }
 }

@@ -65,7 +65,7 @@ class OnionSkin extends h2d.Bitmap {
     }
 
     public static function fromEntity(e: Entity, custTile: h2d.Tile, c: Null<Int>, alpha: Float = 0.3, sec: Float = 1.0, fadeOutMovement: Bool = true, useColorAdjust: Bool = false, colorAdjustAlpha: Float = 1.0): tool.OnionSkin {
-        var o: tool.OnionSkin = tool.OnionSkin.getOne(e._level);
+        var o: tool.OnionSkin = getOne(e._level);
         var custTile2: h2d.Tile;
         if (custTile == null) {
             var eSpr: HSprite = e.spr;

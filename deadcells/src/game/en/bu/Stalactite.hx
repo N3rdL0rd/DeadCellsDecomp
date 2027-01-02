@@ -74,6 +74,6 @@ class Stalactite extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.Stalactite.__eclids;
+        return __eclids;
     }
 }

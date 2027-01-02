@@ -38,7 +38,7 @@ class Infection extends Process {
         var idx = 0;
         while (idx < all.length) {
             var rule = all[idx++];
-            if (pr.Infection.isInfectionRuleActiveForTier(rule, tier) && !pr.Infection.isInfectionRuleActiveForTier(rule, tier - 1)) {
+            if (isInfectionRuleActiveForTier(rule, tier) && !isInfectionRuleActiveForTier(rule, tier - 1)) {
                 res.push(rule);
             }
         }
@@ -51,7 +51,7 @@ class Infection extends Process {
         var idx = 0;
         while (idx < all.length) {
             var rule = all[idx++];
-            if (pr.Infection.isInfectionRuleActiveForTier(rule, tier)) {
+            if (isInfectionRuleActiveForTier(rule, tier)) {
                 res.push(rule);
             }
         }
@@ -189,7 +189,7 @@ class Infection extends Process {
         if (rule == null) {
             return false;
         }
-        return rule.isActive && pr.Infection.isInfectionRuleActiveForTier(rule, this.game.data.infectionTier);
+        return rule.isActive && isInfectionRuleActiveForTier(rule, this.game.data.infectionTier);
     }
 
     public function startGracePeriodFrom(mob: en.Mob, overrideTime: Float = -1.0): Void {

@@ -76,6 +76,6 @@ class Merman extends en.mob.Archer {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Merman.__eclids;
+        return __eclids;
     }
 }

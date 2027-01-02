@@ -51,7 +51,7 @@ class ShootingStar extends en.bu.Homing {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.ShootingStar.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onBlock(byEntity: Bool): Void {

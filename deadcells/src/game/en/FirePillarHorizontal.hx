@@ -54,6 +54,6 @@ class FirePillarHorizontal extends en.FirePillar {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.FirePillarHorizontal.__eclids;
+        return __eclids;
     }
 }

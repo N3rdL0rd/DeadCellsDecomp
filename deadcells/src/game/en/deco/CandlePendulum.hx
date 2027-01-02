@@ -79,16 +79,16 @@ class CandlePendulum extends en.deco.Pendulum {
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         super.initTingle(dir, fromHero);
-        if (en.deco.CandlePendulum.tingleSounds == null) {
-            en.deco.CandlePendulum.tingleSounds = [hxd.Res.sfx.env.chain_cage1, hxd.Res.sfx.env.chain_cage2, hxd.Res.sfx.env.chain_cage3, hxd.Res.sfx.env.chain_cage4];
+        if (tingleSounds == null) {
+            tingleSounds = [hxd.Res.sfx.env.chain_cage1, hxd.Res.sfx.env.chain_cage2, hxd.Res.sfx.env.chain_cage3, hxd.Res.sfx.env.chain_cage4];
         }
         if (fromHero && !this.cd.has("tingleSound")) {
-            this._level.lAudio.playEventAt(en.deco.CandlePendulum.tingleSounds[Std.random(en.deco.CandlePendulum.tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
+            this._level.lAudio.playEventAt(tingleSounds[Std.random(tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
             this.cd.setS("tingleSound", 0.2, false);
         }
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.CandlePendulum.__eclids;
+        return __eclids;
     }
 }

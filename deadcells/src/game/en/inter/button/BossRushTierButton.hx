@@ -58,6 +58,6 @@ class BossRushTierButton extends en.inter.button.Button {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.button.BossRushTierButton.__eclids;
+        return __eclids;
     }
 }

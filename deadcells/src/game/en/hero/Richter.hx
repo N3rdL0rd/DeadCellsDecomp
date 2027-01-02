@@ -424,6 +424,6 @@ class Richter extends en.Hero {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.hero.Richter.__eclids;
+        return __eclids;
     }
 }

@@ -36,8 +36,8 @@ class MvWalk extends tool.AutoMove {
 
     public override function init(): Void {
         super.init();
-        if (tool.mv.MvWalk.tmpPath == null) {
-            tool.mv.MvWalk.tmpPath = new tool.Path();
+        if (tmpPath == null) {
+            tmpPath = new tool.Path();
         }
     }
 
@@ -296,7 +296,7 @@ class MvWalk extends tool.AutoMove {
         if (this.curJump != null) {
             return false;
         }
-        var mvWalkTmpPath: tool.Path = tool.mv.MvWalk.tmpPath;
+        var mvWalkTmpPath: tool.Path = tmpPath;
         var data: tool.CPoint;
         if (mvWalkTmpPath.length > 0) {
             data = mvWalkTmpPath.data[((mvWalkTmpPath.length - 1 + mvWalkTmpPath.offset) : Int) % (mvWalkTmpPath.data.length : Int)];

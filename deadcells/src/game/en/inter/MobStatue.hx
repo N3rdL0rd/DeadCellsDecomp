@@ -277,6 +277,6 @@ class MobStatue extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.MobStatue.__eclids;
+        return __eclids;
     }
 }

@@ -347,6 +347,6 @@ class Samurai extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Samurai.__eclids;
+        return __eclids;
     }
 }

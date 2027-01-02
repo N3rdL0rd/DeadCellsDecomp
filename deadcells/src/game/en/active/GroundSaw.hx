@@ -537,6 +537,6 @@ class GroundSaw extends en.Active {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.GroundSaw.__eclids;
+        return __eclids;
     }
 }

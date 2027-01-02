@@ -39,7 +39,7 @@ class RootBomb extends en.gr.GrenadeSkill {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.gr.RootBomb.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onTrigger(): Void {

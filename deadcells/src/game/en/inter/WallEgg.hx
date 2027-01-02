@@ -712,7 +712,7 @@ class WallEgg extends en.Interactive {
             }
             if (flag2) {
                 var cdRecv = e.cd; var cdFps = e.cd;
-                cdRecv.setF("delayedHatch", en.inter.WallEgg.HATCH_DURATION * 2.0 * (0.8 + Math.random() * 0.3999999999999999) * cdFps.baseFps, false);
+                cdRecv.setF("delayedHatch", HATCH_DURATION * 2.0 * (0.8 + Math.random() * 0.3999999999999999) * cdFps.baseFps, false);
             }
         }
         this.setDepth(Const.DP_ROOM_BACK);
@@ -807,7 +807,7 @@ class WallEgg extends en.Interactive {
                 if (tr0Var397_2) {
                     var cd3: tool.Cooldown = this.cd;
                     var cd2: tool.Cooldown = this.cd;
-                    var rand: Float = en.inter.WallEgg.HATCH_DURATION * (0.6 + Math.random() * 0.9);
+                    var rand: Float = HATCH_DURATION * (0.6 + Math.random() * 0.9);
                     var baseFps: Float;
                     baseFps = cd2.baseFps;
                     cd3.setF("delayedHatch", rand * cd2.baseFps, false);
@@ -818,6 +818,6 @@ class WallEgg extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.WallEgg.__eclids;
+        return __eclids;
     }
 }

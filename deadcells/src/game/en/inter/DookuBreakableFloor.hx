@@ -158,6 +158,6 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.DookuBreakableFloor.__eclids;
+        return __eclids;
     }
 }

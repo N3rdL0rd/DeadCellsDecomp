@@ -320,6 +320,6 @@ class Scarecrow extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Scarecrow.__eclids;
+        return __eclids;
     }
 }

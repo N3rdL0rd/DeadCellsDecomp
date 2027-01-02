@@ -100,6 +100,6 @@ class CollectorEnergyBall extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.collector.CollectorEnergyBall.__eclids;
+        return __eclids;
     }
 }

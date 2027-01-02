@@ -156,6 +156,6 @@ class BreakableProp extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.BreakableProp.__eclids;
+        return __eclids;
     }
 }

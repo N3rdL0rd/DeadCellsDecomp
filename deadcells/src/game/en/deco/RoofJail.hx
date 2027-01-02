@@ -74,6 +74,6 @@ class RoofJail extends en.deco.Pendulum {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.RoofJail.__eclids;
+        return __eclids;
     }
 }

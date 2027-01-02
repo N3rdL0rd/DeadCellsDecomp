@@ -33,7 +33,7 @@ class AdeleScythe extends tool.Weapon {
     }
 
     public static function createGhost(mob: en.Mob, item: tool.InventItem): Void {
-    if (!(mob != null && mob._level != null && mob._level.fx != null && mob._level.game != null) || tool.weap.AdeleScythe.isExclude(mob)) {
+    if (!(mob != null && mob._level != null && mob._level.fx != null && mob._level.game != null) || isExclude(mob)) {
         return;
     }
     var lvl: pr.Level = mob._level;
@@ -141,7 +141,7 @@ class AdeleScythe extends tool.Weapon {
 
     public function onOwnerAttackDealt(atk: tool.atk.AttackData, target: Entity): Void {
         if ((atk.sourceWeapon == this || atk.sourceItem == this.item) && Std.is(target, en.Mob) && !Std.is(target, en.mob.Boss) && target.life <= 0 && !atk.hasTag(14)) {
-            tool.weap.AdeleScythe.createGhost((cast target : en.Mob), this.item);
+            createGhost((cast target : en.Mob), this.item);
         }
     }
 

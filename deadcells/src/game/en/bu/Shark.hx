@@ -115,7 +115,7 @@ class Shark extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.Shark.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onBulletHit(e: Entity, a: tool.atk.AttackData): Void {

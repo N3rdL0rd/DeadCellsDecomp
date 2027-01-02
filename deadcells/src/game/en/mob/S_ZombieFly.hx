@@ -416,6 +416,6 @@ class S_ZombieFly extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.S_ZombieFly.__eclids;
+        return __eclids;
     }
 }

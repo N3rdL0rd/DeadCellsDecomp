@@ -112,6 +112,6 @@ class SpeakingFlyingSword extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.SpeakingFlyingSword.__eclids;
+        return __eclids;
     }
 }

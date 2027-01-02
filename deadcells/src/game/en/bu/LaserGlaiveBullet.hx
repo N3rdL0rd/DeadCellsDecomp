@@ -105,6 +105,6 @@ class LaserGlaiveBullet extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.LaserGlaiveBullet.__eclids;
+        return __eclids;
     }
 }

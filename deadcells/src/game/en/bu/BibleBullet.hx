@@ -177,7 +177,7 @@ class BibleBullet extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.BibleBullet.__eclids;
+        return __eclids;
     }
 
     public override dynamic function canHit(e: Entity): Bool {

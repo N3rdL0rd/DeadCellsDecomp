@@ -95,7 +95,7 @@ class StompSkeleton extends en.Mob {
     };
         this.hellStomp.dynOnExecute = function(_arg: Float) {
         this.stopMove();
-        this.consecutiveStompCount = en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS;
+        this.consecutiveStompCount = N_CONSECUTIVE_STOMPS;
         this.cd.setF("hellStomping", 99999.0 * this.cd.baseFps, false);
         this.spr.anim.play("atkLoad", null, null).setSpeed(0.5).chain("atk");
         this.lockAiS(99999.0);
@@ -198,7 +198,7 @@ class StompSkeleton extends en.Mob {
                 }
             } else {
                 if (this.consecutiveStompCount > 0) {
-                    var targetX: Float = this.stompGroundXStart * 24 + en.mob.StompSkeleton.STOMP_LEN * (en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS - this.consecutiveStompCount + 1) * this.dir;
+                    var targetX: Float = this.stompGroundXStart * 24 + STOMP_LEN * (N_CONSECUTIVE_STOMPS - this.consecutiveStompCount + 1) * this.dir;
                     var chargeY: Float = (this.stompGroundY - cast(this.hellStompInf.props.height, Float)) * 24.0;
                     if (targetX < this.stompGroundXMin * 24 || this.stompGroundXMax * 24 < targetX) {
                         this.stopHellStomp();
@@ -315,6 +315,6 @@ class StompSkeleton extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.StompSkeleton.__eclids;
+        return __eclids;
     }
 }

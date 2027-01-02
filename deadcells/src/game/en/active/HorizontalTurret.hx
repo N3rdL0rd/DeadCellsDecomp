@@ -249,6 +249,6 @@ class HorizontalTurret extends en.active.Turret {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.HorizontalTurret.__eclids;
+        return __eclids;
     }
 }

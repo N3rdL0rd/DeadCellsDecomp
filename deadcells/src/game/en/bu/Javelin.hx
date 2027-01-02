@@ -215,6 +215,6 @@ class Javelin extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.Javelin.__eclids;
+        return __eclids;
     }
 }

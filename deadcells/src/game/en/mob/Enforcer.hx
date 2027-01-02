@@ -504,6 +504,6 @@ class Enforcer extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Enforcer.__eclids;
+        return __eclids;
     }
 }

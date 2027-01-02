@@ -276,6 +276,6 @@ class DookuGroundPillar extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.DookuGroundPillar.__eclids;
+        return __eclids;
     }
 }

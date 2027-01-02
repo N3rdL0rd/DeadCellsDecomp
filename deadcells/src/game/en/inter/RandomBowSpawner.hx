@@ -34,6 +34,6 @@ class RandomBowSpawner extends en.inter.RandomWeaponSpawner {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.RandomBowSpawner.__eclids;
+        return __eclids;
     }
 }

@@ -122,6 +122,6 @@ class BlobbySpit extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.BlobbySpit.__eclids;
+        return __eclids;
     }
 }

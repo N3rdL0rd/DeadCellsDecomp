@@ -34,6 +34,6 @@ class RandomActivableSpawner extends en.inter.RandomWeaponSpawner {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.RandomActivableSpawner.__eclids;
+        return __eclids;
     }
 }

@@ -264,6 +264,6 @@ class GenericCell extends en.Loot {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.GenericCell.__eclids;
+        return __eclids;
     }
 }

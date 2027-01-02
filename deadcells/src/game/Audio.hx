@@ -42,11 +42,11 @@ class Audio extends Process {
         this.musicVolumeOverride = 1.0;
         this.keyFrameCineMute = false;
         super(p);
-        Audio.ME = this;
+        ME = this;
         hxd.snd.Manager.get();
-        Audio.a = new GetAudio();
+        a = new GetAudio();
         this.reportedAudioErrors = new haxe.ds.StringMap<Dynamic>();
-        Audio.a.onAudioError = function(path: String) {
+        a.onAudioError = function(path: String) {
         if (!this.reportedAudioErrors.exists(path)) {
             this.reportedAudioErrors.set(path, true);
             tool.ErrorHandler.reportError("MISSING SOUND : " + path, false, false);

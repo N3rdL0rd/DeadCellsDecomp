@@ -261,7 +261,7 @@ class BaseShield extends tool.Weapon {
             return null;
         }
         this.parriedSomething = true;
-        return tool.weap.BaseShield.createCounterBullet(this.owner, this.item, sourceAtk, cBullet);
+        return createCounterBullet(this.owner, this.item, sourceAtk, cBullet);
     }
 
     public function parryInArea(area: tool.Area, fullParry: Bool): Void {

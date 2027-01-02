@@ -61,6 +61,6 @@ class CastleFly extends en.mob.Fly {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.CastleFly.__eclids;
+        return __eclids;
     }
 }

@@ -345,6 +345,6 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.TriggerTrap.__eclids;
+        return __eclids;
     }
 }

@@ -62,7 +62,7 @@ class CarmillaPainting extends en.deco.paintings.LoopPainting {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.paintings.CarmillaPainting.__eclids;
+        return __eclids;
     }
 }
 

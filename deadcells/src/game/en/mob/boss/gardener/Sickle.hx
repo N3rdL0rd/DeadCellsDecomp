@@ -635,7 +635,7 @@ class Sickle extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.gardener.Sickle.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onBlock(byEntity: Bool): Void {

@@ -123,6 +123,6 @@ class TrainingMobPresetBook extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.TrainingMobPresetBook.__eclids;
+        return __eclids;
     }
 }

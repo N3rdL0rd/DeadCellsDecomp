@@ -77,7 +77,7 @@ class Main extends Process {
         this.mainSignals = new tool.signals.MainSignals();
         this.prepareAssets = false;
         super(null);
-        Main.ME = this;
+        ME = this;
         this.pixelScale = 1.0;
         super.createRoot(Boot.ME.s2d);
         this.mask = new h2d.Object(null);
@@ -112,7 +112,7 @@ class Main extends Process {
         if (Api.isOverlayEnabled()) {
             Api.openOverlay(url);
         } else {
-            Main.openUrlInBrowser(url);
+            openUrlInBrowser(url);
         }
     }
 
@@ -152,7 +152,7 @@ class Main extends Process {
         var p: pr.LogoSplashscreen = new pr.LogoSplashscreen(d);
         p.nextProcess = function() {
         var loadSave: LaunchMode;
-        Main.ME.prepareAssets = true;
+        ME.prepareAssets = true;
         if (this.options.debug != null && !cast(this.options.debug.gotoTitleScreen, Bool)) {
             if (cast(this.options.debug.autoLoad, Bool)) {
                 loadSave = LaunchMode.LoadSave;
@@ -161,7 +161,7 @@ class Main extends Process {
             }
             this.launchGame(loadSave, null, null);
         } else {
-            Main.ME.transition(pr.LogoSplashscreen.BG, () -> new TitleScreen(false), true, cast 1, null);
+            ME.transition(pr.LogoSplashscreen.BG, () -> new TitleScreen(false), true, cast 1, null);
         }
     };
         this.curProcess = p;
@@ -192,8 +192,8 @@ class Main extends Process {
         tool.log.LogUtils.logInformation("chroma.release", cast { fileName: "src/Main.hx", lineNumber: 254, className: "Main", methodName: "onDispose" });
         chroma.Api.release();
 #end
-        if (Main.ME == this) {
-            Main.ME = null;
+        if (ME == this) {
+            ME = null;
         }
     }
 
@@ -286,10 +286,10 @@ class Main extends Process {
             var dailyParam = this.dailyParam;
             if (dailyParam.runId == null) {
                 canLaunch = true;
-                showWarning = !Main.saveScoreUnavailableWarningShown;
+                showWarning = !saveScoreUnavailableWarningShown;
             }
             if (showWarning) {
-                Main.saveScoreUnavailableWarningShown = true;
+                saveScoreUnavailableWarningShown = true;
                 this.transition(null, function(): Process {
             var game: pr.Game = this.getGame(mode);
             game.delayer.addS(null, function() {

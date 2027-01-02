@@ -996,7 +996,7 @@ class Lang {
         var strLength: Int = str.length;
         for (i in 0...strLength) {
             var c: Null<Int> = str.charCodeAt(i);
-            var charset: String = Lang.detectCharset(cast(c, Int));
+            var charset: String = detectCharset(cast(c, Int));
             if (charset != null) {
                 return charset;
             }
@@ -1015,14 +1015,14 @@ class Lang {
             }
         }
         if (unsupported) {
-            return Lang.getBestCharset(str);
+            return getBestCharset(str);
         }
-        return Lang.getCurrentCharset();
+        return getCurrentCharset();
     }
 
     public static function getBestCharset(str: String): String {
-        var fonts: Array<h2d.Font> = [for (chars in Lang.CHARS) Assets.getFont(chars, "classic").font12.toFont()];
-        var matchCounts: Array<Int> = [for (i in Lang.CHARS) 0];
+        var fonts: Array<h2d.Font> = [for (chars in CHARS) Assets.getFont(chars, "classic").font12.toFont()];
+        var matchCounts: Array<Int> = [for (i in CHARS) 0];
         for (si in 0...str.length) {
             var c: Null<Int> = str.charCodeAt(si);
             for (i in 0...Lang.CHARS.length) {
@@ -1035,14 +1035,14 @@ class Lang {
         var bestMatchIndex: Int = 0;
         for (i in 0...Lang.CHARS.length) {
             if (matchCounts[i] == str.length) {
-                return Lang.CHARS[i];
+                return CHARS[i];
             }
             if (bestMatch < matchCounts[i]) {
                 bestMatch = matchCounts[i];
                 bestMatchIndex = i;
             }
         }
-        return Lang.CHARS[bestMatchIndex];
+        return CHARS[bestMatchIndex];
     }
 
     public static function detectCharset(c: Int): String {
@@ -1068,7 +1068,7 @@ class Lang {
     }
 
     public static function getItemUpgradeSuffix(up: Int, legend: Bool): String {
-        var s: String = Lang.getRawItemUpgradeSuffix(up, legend);
+        var s: String = getRawItemUpgradeSuffix(up, legend);
         var obj: Dynamic;
         if (legend) {
             obj = "-" + s;
@@ -1138,7 +1138,7 @@ class Lang {
         var t: GetText = new GetText();
         var __get: ((String) -> Void) = null;
         __get = (function(l: String): Void {
-            var inf = Lang.get(l);
+            var inf = get(l);
             var data: haxe.io.Bytes;
             if (inf.mo == null) {
                 data = hxd.Res.load("lang/main." + l + ".mo").entry.getBytes();
@@ -1183,29 +1183,29 @@ class Lang {
 
     public static function set(l: String, forceReload: Bool = false): Void {
         var fontUsed: String = (Main.ME != null ? Main.ME.options.font : "classic");
-        var id: String = Lang.getId(l);
+        var id: String = getId(l);
         if (id == null) {
             id = "en";
         }
-        if (Lang.LANG == id && Lang.FONT_USED == fontUsed && !forceReload) {
+        if (LANG == id && FONT_USED == fontUsed && !forceReload) {
             return;
         }
-        Lang.LANG = id;
-        var lang = Lang.get(Lang.LANG);
-        if (Lang.isFontCompatible(lang.chars, fontUsed)) {
-            Lang.FONT_USED = fontUsed;
+        LANG = id;
+        var lang = get(LANG);
+        if (isFontCompatible(lang.chars, fontUsed)) {
+            FONT_USED = fontUsed;
         } else {
-            Lang.FONT_USED = "classic";
+            FONT_USED = "classic";
         }
         if (h3d.Engine.CURRENT != null) {
-            Assets.initFont(lang.chars, Lang.FONT_USED);
+            Assets.initFont(lang.chars, FONT_USED);
         }
         tool.log.LogUtils.logInformation('Init font with lang id ${lang.id}, chars ${lang.chars} and font ${Lang.FONT_USED}', cast { fileName: "src/Lang.hx", lineNumber: 474, className: "Lang", methodName: "set" });
-        Lang.t = Lang.getTexts(Lang.LANG);
+        Lang.t = getTexts(LANG);
     }
 
     public static function getCompatibleFonts(charset: String): Array<String> {
-        for (compat in Lang.FONTS_COMPATIBILITY) {
+        for (compat in FONTS_COMPATIBILITY) {
             if (compat.chars == charset) {
                 return compat.fonts;
             }
@@ -1214,7 +1214,7 @@ class Lang {
     }
 
     public static function isFontCompatible(charset: String, font: String): Bool {
-        for (compat in Lang.FONTS_COMPATIBILITY) {
+        for (compat in FONTS_COMPATIBILITY) {
             if (compat.chars == charset) {
                 var n: Int = -1;
                 var n2: Int = -1;
@@ -1232,7 +1232,7 @@ class Lang {
     }
 
     public static function getCurrentCharset(): String {
-        return Lang.get(Lang.LANG).chars;
+        return get(LANG).chars;
     }
 
     public static function getDifficultyName(diff: Int): String {
@@ -1240,11 +1240,11 @@ class Lang {
     }
 
     public static function getCurrent(): LangInfo {
-        return Lang.get(Lang.LANG);
+        return get(LANG);
     }
 
     public static function get(id: String): LangInfo {
-        for (lg in Lang.LANGS) {
+        for (lg in LANGS) {
             if (lg.id == id) {
                 return lg;
             }
@@ -1253,7 +1253,7 @@ class Lang {
     }
 
     public static function getId(l: String, level: Int = 0): String {
-        for (lg in Lang.LANGS) {
+        for (lg in LANGS) {
             if (lg.id == l) {
                 return lg.id;
             }
@@ -1261,7 +1261,7 @@ class Lang {
         if (level >= 2) {
             return null;
         }
-        for (lg in Lang.LANGS) {
+        for (lg in LANGS) {
             for (c in lg.codes) {
                 if (c.toLowerCase() == l.toLowerCase()) {
                     return lg.id;
@@ -1271,7 +1271,7 @@ class Lang {
         if (level >= 1) {
             return null;
         }
-        for (lg in Lang.LANGS) {
+        for (lg in LANGS) {
             for (c in lg.codes) {
                 if (c.substr(0, 2).toLowerCase() == l.substr(0, 2).toLowerCase()) {
                     return lg.id;
@@ -1283,13 +1283,13 @@ class Lang {
 
     public static function setDefault(): Void {
         var def: String = "en";
-        var defaults: Array<String> = Lang.listDefaults();
+        var defaults: Array<String> = listDefaults();
         defaults.push("_debug");
         var l: String = null;
         var id: String;
         for (l2 in defaults) {
             l = l2;
-            id = Lang.getId(l, 0);
+            id = getId(l, 0);
             if (id != null) {
                 def = id;
             }
@@ -1297,18 +1297,18 @@ class Lang {
         var l: String = null;
         for (l2 in defaults) {
             l = l2;
-            id = Lang.getId(l, 1);
+            id = getId(l, 1);
             if (id != null) {
                 def = id;
             }
         }
         for (l in defaults) {
-            id = Lang.getId(l, 2);
+            id = getId(l, 2);
             if (id != null) {
                 def = id;
             }
         }
-        Lang.set(def);
+        set(def);
     }
 
     public static function listDefaults(): Array<String> {
@@ -1453,15 +1453,15 @@ class Lang {
             if (langId == "_debug") {
                 langName = langName + " (debug)";
             }
-            for (lg in Lang.LANGS) {
+            for (lg in LANGS) {
                 if (lg.id == langId) {
-                    Lang.LANGS.remove(lg);
+                    LANGS.remove(lg);
                     break;
                 }
             }
-            Lang.LANGS.push({ id: langId, name: langName, src: settings.lang.src, codes: [settings.lang.code], chars: settings.lang.chars, mo: path + "/main.mo", isMod: true });
-            if (Lang.LANG == langId) {
-                Lang.set(Lang.LANG, true);
+            LANGS.push({ id: langId, name: langName, src: settings.lang.src, codes: [settings.lang.code], chars: settings.lang.chars, mo: path + "/main.mo", isMod: true });
+            if (LANG == langId) {
+                set(LANG, true);
             }
             return langId;
         } catch (e: Dynamic) {}
@@ -1493,7 +1493,7 @@ class Lang {
             q2.close();
             return;
         }
-        var defaults = Lang.listDefaults();
+        var defaults = listDefaults();
         var getScore: ((String) -> Int) = function(l: String): Int {
         var d: String;
         var s: Int = -1;
@@ -1531,7 +1531,7 @@ class Lang {
             var bestId: String = (cast (haxe.Int64.toStr((best.id : UID).getInt64())) : String);
             var state: Int = best.getState();
             if (state & 1 == 0) {
-                Lang.waitingInstall = bestId;
+                waitingInstall = bestId;
                 best.subscribe(function(uid: hl.Bytes, err: Bool) {
         if (!err) {
             best.download(true);
@@ -1539,14 +1539,14 @@ class Lang {
         });
             } else {
                 if (state & 4 == 0) {
-                    Lang.waitingInstall = bestId;
+                    waitingInstall = bestId;
                     best.download(true);
                 } else {
-                    Lang.autoConfig(best);
+                    autoConfig(best);
                 }
             }
         } else {
-            Lang.stopAutoInstall(null);
+            stopAutoInstall(null);
         }
         });
     });
@@ -1571,10 +1571,10 @@ class Lang {
         if (inf == null) {
             return;
         }
-        var lgId: String = Lang.readModPath(inf.path, id);
+        var lgId: String = readModPath(inf.path, id);
         if (lgId != null) {
-            Lang.set(lgId);
-            Lang.stopAutoInstall(lgId);
+            set(lgId);
+            stopAutoInstall(lgId);
         }
     }
 
@@ -1582,25 +1582,25 @@ class Lang {
         var inf = item.getInstallInfo();
         if (inf == null) {
             if (retry < 5) {
-                haxe.Timer.delay(() -> Lang.onItemInstalled(item, retry + 1), 4000);
+                haxe.Timer.delay(() -> onItemInstalled(item, retry + 1), 4000);
             }
             return;
         }
         var id: String = (cast (haxe.Int64.toStr((item.id : UID).getInt64())) : String);
-        if (id == Lang.waitingInstall) {
-            Lang.autoConfig(item);
-            Lang.waitingInstall = null;
+        if (id == waitingInstall) {
+            autoConfig(item);
+            waitingInstall = null;
         } else {
-            Lang.readModPath(inf.path, id);
+            readModPath(inf.path, id);
         }
     }
 
     public static function init(): Void {
-        Lang.sanitize();
-        Lang.check();
-        if (!Lang.initDone) {
-            Lang.initDone = true;
-            Item.init(Lang.onItemDownloaded, (it) -> Lang.onItemInstalled(it, 0));
+        sanitize();
+        check();
+        if (!initDone) {
+            initDone = true;
+            Item.init(onItemDownloaded, (it) -> onItemInstalled(it, 0));
         }
         var mods: Array<Item> = #if deadcells_no_mods null #else Item.listSubscribed() #end;
         if (mods != null) {
@@ -1612,7 +1612,7 @@ class Lang {
                     if (mod.getState() & 8 != 0) {
                         mod.download(true);
                     }
-                    Lang.readModPath(inf.path, (cast (haxe.Int64.toStr((mod.id : UID).getInt64())) : String));
+                    readModPath(inf.path, (cast (haxe.Int64.toStr((mod.id : UID).getInt64())) : String));
                 }
             }
         }
@@ -1635,7 +1635,7 @@ class Lang {
                         }
                     }
                     if (dat.category == "language") {
-                        Lang.readModPath(p, "_debug");
+                        readModPath(p, "_debug");
                     }
                 } catch (e:Dynamic) {
                     Sys.println("[Workshop] Error: " + Std.string(e));
@@ -1645,14 +1645,14 @@ class Lang {
     }
 
     public static function check(): Void {
-        if (Lang.checkDone) {
+        if (checkDone) {
             return;
         }
-        Lang.checkDone = true;
+        checkDone = true;
     }
 
     public static function sanitize(): Void {
-        var langs: Array<LangInfo> = cast Lang.LANGS;
+        var langs: Array<LangInfo> = cast LANGS;
         var fn: ((Dynamic, Dynamic) -> Int) = function(a: LangInfo, b: LangInfo): Int {
             var toLowerCase: String = a.id.toLowerCase();
             if (b.id.toLowerCase() < toLowerCase) {

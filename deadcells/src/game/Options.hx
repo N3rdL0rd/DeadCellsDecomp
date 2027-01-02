@@ -308,9 +308,9 @@ class Options {
         this.jumpDownBind = 0;
         this.diveAttackBind = 0;
         this.longActivateBind = 0;
-        this.triggerDeadzone = Options.defaultTriggerDeadzone;
-        this.rightStickDeadzone = Options.defaultRightStickDeadzone;
-        this.leftStickDeadzone = Options.defaultLeftStickDeadzone;
+        this.triggerDeadzone = defaultTriggerDeadzone;
+        this.rightStickDeadzone = defaultRightStickDeadzone;
+        this.leftStickDeadzone = defaultLeftStickDeadzone;
         this.isEditingCustomBindings = false;
         this.gamepadRumble = true;
     }
@@ -510,10 +510,10 @@ class Options {
     }
 
     public static function convKey(azertyKey: Int): Int {
-        if (Options.keyLayout == null) {
-            Options.keyLayout = sdl.Sdl.detectKeyboardLayout();
+        if (keyLayout == null) {
+            keyLayout = sdl.Sdl.detectKeyboardLayout();
         }
-        var optionsKeyLayout: String = Options.keyLayout;
+        var optionsKeyLayout: String = keyLayout;
         switch (optionsKeyLayout) {
             case "azerty":
                 return azertyKey;
@@ -644,14 +644,14 @@ class Options {
 
     public static function reset(): Void {
         if (Main.ME.options != null) {
-            Options._keepUniqId = Main.ME.options.uniqId;
+            _keepUniqId = Main.ME.options.uniqId;
         }
-        tool.File.delete(Options.FILE);
-        Main.ME.options = Options.loadAndApply();
+        tool.File.delete(FILE);
+        Main.ME.options = loadAndApply();
     }
 
     public static function loadAndApply(ignoreLang: Bool = false): Options {
-        var o: Options = Options.load();
+        var o: Options = load();
         o.apply(ignoreLang);
         return o;
     }
@@ -720,17 +720,17 @@ class Options {
                 o.save();
             }
         };
-        if (tool.File.exists(Options.FILE)) {
-            readFile(Options.FILE);
-            if (tool.File.exists(Options.LEGACY_FILE)) {
-                tool.File.delete(Options.LEGACY_FILE);
+        if (tool.File.exists(FILE)) {
+            readFile(FILE);
+            if (tool.File.exists(LEGACY_FILE)) {
+                tool.File.delete(LEGACY_FILE);
             }
         } else {
-            if (tool.File.exists(Options.LEGACY_FILE)) {
-                readFile(Options.LEGACY_FILE);
+            if (tool.File.exists(LEGACY_FILE)) {
+                readFile(LEGACY_FILE);
                 o.configController(true);
                 o.save();
-                tool.File.delete(Options.LEGACY_FILE);
+                tool.File.delete(LEGACY_FILE);
             } else {
                 o.genUniqId();
                 o.save();
@@ -878,15 +878,15 @@ class Options {
         }
         var oLeftStickDeadzone: Dynamic = o.leftStickDeadzone;
         if (oLeftStickDeadzone == null) {
-            o.leftStickDeadzone = Options.defaultLeftStickDeadzone;
+            o.leftStickDeadzone = defaultLeftStickDeadzone;
         }
         var oRightStickDeadzone: Dynamic = o.rightStickDeadzone;
         if (oRightStickDeadzone == null) {
-            o.rightStickDeadzone = Options.defaultRightStickDeadzone;
+            o.rightStickDeadzone = defaultRightStickDeadzone;
         }
         var oTriggerDeadzone: Dynamic = o.triggerDeadzone;
         if (oTriggerDeadzone == null) {
-            o.triggerDeadzone = Options.defaultTriggerDeadzone;
+            o.triggerDeadzone = defaultTriggerDeadzone;
         }
         var oDisplayMode: Dynamic = o.displayMode;
         if (oDisplayMode == null) {
@@ -1275,7 +1275,7 @@ class Options {
         if (this.uniqId != null) {
             return false;
         }
-        if (Options._keepUniqId == null) {
+        if (_keepUniqId == null) {
             var o: haxe.io.BytesOutput = new haxe.io.BytesOutput();
             o.writeFloat(Date.now().getTime());
             o.writeByte(Std.random(256));
@@ -1296,7 +1296,7 @@ class Options {
             o.writeByte(Std.random(256));
             this.uniqId = haxe.crypto.Base64.encode(o.getBytes(), false);
         } else {
-            this.uniqId = Options._keepUniqId;
+            this.uniqId = _keepUniqId;
         }
         return true;
     }
@@ -1363,7 +1363,7 @@ class Options {
         this.version = GitVersion.BUILD_DATE;
         var json: String = haxe.format.JsonPrinter.print(this, null, "\t");
         var bytes: haxe.io.Bytes = haxe.io.Bytes.ofString(json, null);
-        tool.File.saveBytes(Options.FILE, bytes);
+        tool.File.saveBytes(FILE, bytes);
     }
 
     public function setPadMapping(act: Int, key: Int): Void {
@@ -1418,7 +1418,7 @@ class Options {
         if (!this.isEditingCustomBindings) {
             var n: Int = -1;
             var n2: Int = -1;
-            for (item in Options.inGameAction) {
+            for (item in inGameAction) {
                 n2++;
                 if (item == act) {
                     n = n2;
@@ -1443,7 +1443,7 @@ class Options {
         if (this.gamepad == null) {
             this.gamepad = {};
         }
-        for (action in Options.inGameAction) {
+        for (action in inGameAction) {
             var field: String = (switch (action) {
                 case GameAction.JUMP: "JUMP";
                 case GameAction.DODGE: "DODGE";
@@ -1657,7 +1657,7 @@ class Options {
         if (!this.isEditingCustomBindings) {
             var n: Int = -1;
             var n2: Int = -1;
-            for (item in Options.keyboardRestrainedMultibindActions) {
+            for (item in keyboardRestrainedMultibindActions) {
                 n2++;
                 if (item == act) {
                     n = n2;
@@ -1732,7 +1732,7 @@ class Options {
         if (this.keyboard == null) {
             this.keyboard = {};
         }
-        for (action in Options.keyboardRestrainedMultibindActions) {
+        for (action in keyboardRestrainedMultibindActions) {
             var str: String = switch (action) {
                 case GameAction.JUMP: "JUMP";
                 case GameAction.DODGE: "DODGE";
@@ -1793,9 +1793,9 @@ class Options {
 
     public function resetPadMapping(): Void {
         this.gamepad = null;
-        this.setDeadZoneLeftJoystick(Options.defaultLeftStickDeadzone);
-        this.setDeadZoneRightJoystick(Options.defaultRightStickDeadzone);
-        this.setTriggerDeadZone(Options.defaultTriggerDeadzone);
+        this.setDeadZoneLeftJoystick(defaultLeftStickDeadzone);
+        this.setDeadZoneRightJoystick(defaultRightStickDeadzone);
+        this.setTriggerDeadZone(defaultTriggerDeadzone);
     }
 
     public function resetSticksMapping(): Void {
@@ -1823,50 +1823,50 @@ class Options {
         var cameraBinds0: Array<Null<Int>> = (this.lstickFunction == 1 && !cast(resetSticksAndDpad, Bool) ? [21, 17, 20, 18] : [29, 29, 29, 29]);
         var cameraBinds1: Array<Null<Int>> = (this.rstickFunction == 1 && !cast(resetSticksAndDpad, Bool) ? [27, 23, 26, 24] : [29, 29, 29, 29]);
         var cameraBinds2: Array<Null<Int>> = (this.dpadFunction == 1 && !cast(resetSticksAndDpad, Bool) ? [12, 14, 13, 15] : [29, 29, 29, 29]);
-        this.ctrlBind(GameAction.JUMP, 0, null, null, 32, Options.convKey(90), 38);
+        this.ctrlBind(GameAction.JUMP, 0, null, null, 32, convKey(90), 38);
         this.ctrlBind(GameAction.DODGE, 1, null, null, 16, 17, null);
         this.ctrlBind(GameAction.MAIN_WEAPON, 2, null, null, 0, 49, null);
         this.ctrlBind(GameAction.SIDE_WEAPON, 3, null, null, 1, 50, null);
-        this.ctrlBind(GameAction.HOMUNCULUS, 11, null, null, Options.convKey(86), 2, null);
-        this.ctrlBind(GameAction.RIGHT_SKILL, 7, null, null, Options.convKey(69), 4, 51);
-        this.ctrlBind(GameAction.LEFT_SKILL, 6, null, null, Options.convKey(65), 3, 52);
-        this.ctrlBind(GameAction.ACTIVATE, 9, null, null, Options.convKey(82), null, null);
-        this.ctrlBind(GameAction.HEAL, 8, null, null, Options.convKey(70), Options.convKey(72), 2);
+        this.ctrlBind(GameAction.HOMUNCULUS, 11, null, null, convKey(86), 2, null);
+        this.ctrlBind(GameAction.RIGHT_SKILL, 7, null, null, convKey(69), 4, 51);
+        this.ctrlBind(GameAction.LEFT_SKILL, 6, null, null, convKey(65), 3, 52);
+        this.ctrlBind(GameAction.ACTIVATE, 9, null, null, convKey(82), null, null);
+        this.ctrlBind(GameAction.HEAL, 8, null, null, convKey(70), convKey(72), 2);
         this.ctrlBind(GameAction.MENU, 5, null, null, 27, null, null);
         this.ctrlBind(GameAction.MAP, 4, null, null, 9, null, null);
-        this.ctrlBind(GameAction.UP, directionBinds0[0], directionBinds1[0], directionBinds2[0], Options.convKey(90), 38, null);
-        this.ctrlBind(GameAction.LEFT, directionBinds0[1], directionBinds1[1], directionBinds2[1], Options.convKey(81), 37, null);
-        this.ctrlBind(GameAction.DOWN, directionBinds0[2], directionBinds1[2], directionBinds2[2], Options.convKey(83), 40, null);
-        this.ctrlBind(GameAction.RIGHT, directionBinds0[3], directionBinds1[3], directionBinds2[3], Options.convKey(68), 39, null);
-        this.ctrlBind(GameAction.CAM_UP, cameraBinds0[0], cameraBinds1[0], cameraBinds2[0], Options.convKey(73), null, null);
-        this.ctrlBind(GameAction.CAM_LEFT, cameraBinds0[1], cameraBinds1[1], cameraBinds2[1], Options.convKey(74), null, null);
-        this.ctrlBind(GameAction.CAM_DOWN, cameraBinds0[2], cameraBinds1[2], cameraBinds2[2], Options.convKey(75), null, null);
-        this.ctrlBind(GameAction.CAM_RIGHT, cameraBinds0[3], cameraBinds1[3], cameraBinds2[3], Options.convKey(76), null, null);
-        this.ctrlBind(GameAction.MENU_SECONDARY, 2, null, null, 9, Options.convKey(65), null);
+        this.ctrlBind(GameAction.UP, directionBinds0[0], directionBinds1[0], directionBinds2[0], convKey(90), 38, null);
+        this.ctrlBind(GameAction.LEFT, directionBinds0[1], directionBinds1[1], directionBinds2[1], convKey(81), 37, null);
+        this.ctrlBind(GameAction.DOWN, directionBinds0[2], directionBinds1[2], directionBinds2[2], convKey(83), 40, null);
+        this.ctrlBind(GameAction.RIGHT, directionBinds0[3], directionBinds1[3], directionBinds2[3], convKey(68), 39, null);
+        this.ctrlBind(GameAction.CAM_UP, cameraBinds0[0], cameraBinds1[0], cameraBinds2[0], convKey(73), null, null);
+        this.ctrlBind(GameAction.CAM_LEFT, cameraBinds0[1], cameraBinds1[1], cameraBinds2[1], convKey(74), null, null);
+        this.ctrlBind(GameAction.CAM_DOWN, cameraBinds0[2], cameraBinds1[2], cameraBinds2[2], convKey(75), null, null);
+        this.ctrlBind(GameAction.CAM_RIGHT, cameraBinds0[3], cameraBinds1[3], cameraBinds2[3], convKey(76), null, null);
+        this.ctrlBind(GameAction.MENU_SECONDARY, 2, null, null, 9, convKey(65), null);
         this.ctrlBind(GameAction.VALIDATE, 0, null, null, 32, 13, null);
         this.ctrlBind(GameAction.CANCEL, 1, null, null, 27, null, null);
-        this.ctrlBind(GameAction.MAP_ZOOM_IN, 7, null, null, Options.convKey(79), 107, null);
-        this.ctrlBind(GameAction.MAP_ZOOM_OUT, 6, null, null, Options.convKey(85), 109, null);
-        this.ctrlBind(GameAction.MAP_FOCUS, 11, null, null, Options.convKey(72), 96, null);
-        this.ctrlBind(GameAction.MAP_UP, cameraBinds0[0], cameraBinds1[0], cameraBinds2[0], Options.convKey(73), 104, null);
-        this.ctrlBind(GameAction.MAP_LEFT, cameraBinds0[1], cameraBinds1[1], cameraBinds2[1], Options.convKey(74), 100, null);
-        this.ctrlBind(GameAction.MAP_DOWN, cameraBinds0[2], cameraBinds1[2], cameraBinds2[2], Options.convKey(75), 98, null);
-        this.ctrlBind(GameAction.MAP_RIGHT, cameraBinds0[3], cameraBinds1[3], cameraBinds2[3], Options.convKey(76), 102, null);
-        this.ctrlBind(GameAction.MAP_SWITCH, 2, null, null, Options.convKey(65), null, null);
-        this.ctrlBind(GameAction.UI_SWAP, 2, null, null, Options.convKey(88), null, null);
-        this.ctrlBind(GameAction.UI_SWAP_ALT, 3, null, null, Options.convKey(89), null, null);
-        this.ctrlBind(GameAction.UI_PREV, 6, 8, null, Options.convKey(65), 33, null);
-        this.ctrlBind(GameAction.UI_NEXT, 7, 9, null, Options.convKey(69), 34, null);
-        this.ctrlBind(GameAction.UI_SWAP_BP, 9, null, null, Options.convKey(82), null, null);
+        this.ctrlBind(GameAction.MAP_ZOOM_IN, 7, null, null, convKey(79), 107, null);
+        this.ctrlBind(GameAction.MAP_ZOOM_OUT, 6, null, null, convKey(85), 109, null);
+        this.ctrlBind(GameAction.MAP_FOCUS, 11, null, null, convKey(72), 96, null);
+        this.ctrlBind(GameAction.MAP_UP, cameraBinds0[0], cameraBinds1[0], cameraBinds2[0], convKey(73), 104, null);
+        this.ctrlBind(GameAction.MAP_LEFT, cameraBinds0[1], cameraBinds1[1], cameraBinds2[1], convKey(74), 100, null);
+        this.ctrlBind(GameAction.MAP_DOWN, cameraBinds0[2], cameraBinds1[2], cameraBinds2[2], convKey(75), 98, null);
+        this.ctrlBind(GameAction.MAP_RIGHT, cameraBinds0[3], cameraBinds1[3], cameraBinds2[3], convKey(76), 102, null);
+        this.ctrlBind(GameAction.MAP_SWITCH, 2, null, null, convKey(65), null, null);
+        this.ctrlBind(GameAction.UI_SWAP, 2, null, null, convKey(88), null, null);
+        this.ctrlBind(GameAction.UI_SWAP_ALT, 3, null, null, convKey(89), null, null);
+        this.ctrlBind(GameAction.UI_PREV, 6, 8, null, convKey(65), 33, null);
+        this.ctrlBind(GameAction.UI_NEXT, 7, 9, null, convKey(69), 34, null);
+        this.ctrlBind(GameAction.UI_SWAP_BP, 9, null, null, convKey(82), null, null);
         this.ctrlBind(GameAction.LONG_ACTIVATE, 28, null, null, null, null, null);
         this.ctrlBind(GameAction.DIVE_ATTACK, 28, null, null, null, null, null);
         this.ctrlBind(GameAction.JUMP_DOWN, 28, null, null, null, null, null);
         this.keyboard_normal = {};
         this.gamepad_normal = {};
-        Options.dumpControllerConfig(this.gamepad_normal, this.keyboard_normal, true);
+        dumpControllerConfig(this.gamepad_normal, this.keyboard_normal, true);
         this.keyboard_custom = {};
         this.gamepad_custom = {};
-        Options.dumpControllerConfig(this.gamepad_custom, this.keyboard_custom, false);
+        dumpControllerConfig(this.gamepad_custom, this.keyboard_custom, false);
     }
 
     public function ctrlBind(act: Int, padKeyA: Null<Int>, padKeyB: Null<Int>, padKeyC: Null<Int>, keyA: Null<Int>, keyB: Null<Int>, keyC: Null<Int>): Void {

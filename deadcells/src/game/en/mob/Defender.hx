@@ -1732,6 +1732,6 @@ class Defender extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Defender.__eclids;
+        return __eclids;
     }
 }

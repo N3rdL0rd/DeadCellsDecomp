@@ -65,7 +65,7 @@ class ServerApi {
         return;
 #end
         if (tool.ServerApi.pfId != null) {
-            onResult(tool.ServerApi.pfId, tool.ServerApi.pfName);
+            onResult(tool.ServerApi.pfId, pfName);
             return;
         }
         var ticket: HexEncodable = null;
@@ -74,7 +74,7 @@ class ServerApi {
                 var toHex2: String = ticket.toHex();
                 tool.ServerApi.pfId = toHex2;
                 var name: String = Api.getUser().name;
-                tool.ServerApi.pfName = name;
+                pfName = name;
                 onResult(toHex2, name);
             } else {
                 onResult(null, null);
@@ -90,10 +90,10 @@ class ServerApi {
             haxe.Timer.delay(() -> onData(tool.Result.Error("Missing uniqId")), 1);
             return;
         }
-        var h = new AsyncHttp(tool.ServerApi.HOST + url);
+        var h = new AsyncHttp(HOST + url);
             h.setTimeout(20.0);
             h.setIdleTimeout(10.0);
-            h.setParameter("platform", Std.string(Type.enumIndex(tool.ServerApi.getPlatform())));
+            h.setParameter("platform", Std.string(Type.enumIndex(getPlatform())));
             h.setParameter("debug", "0");
             h.setParameter("version", GitVersion.HASH + ":" + GitVersion.BUILD_DATE);
             h.setParameter("uniqId", Main.ME.options.uniqId);
@@ -130,7 +130,7 @@ class ServerApi {
             h.setParameter("pfId", "");
             h.request(true);
         } else {
-            tool.ServerApi.getPfUser(function(pfId: String, name: String): Void {
+            getPfUser(function(pfId: String, name: String): Void {
                 if (pfId == null && cast(userRequired, Bool)) {
                     haxe.Timer.delay(() -> onData(tool.Result.Error("Unable to retrieve userId")), 1);
                     return;
@@ -165,12 +165,12 @@ class ServerApi {
     }
 
     public static function getDailySeed(onData: ((tool.Result) -> Void)): Void {
-        var userRequired: Bool = tool.ServerApi.canSaveScore();
-        tool.ServerApi.request("/daily/seed", null, userRequired, onData);
+        var userRequired: Bool = canSaveScore();
+        request("/daily/seed", null, userRequired, onData);
     }
 
     public static function getNews(onData: ((tool.Result) -> Void)): Void {
-        tool.ServerApi.request("/lastNews", null, false, onData);
+        request("/lastNews", null, false, onData);
     }
 
     public static function saveScore(daily: DailyRunParams, score: Int, hasBug: Bool, time_s: Int, state: Int, onData: ((tool.Result) -> Void)): Void {
@@ -182,7 +182,7 @@ class ServerApi {
         if (hasBug) {
             state = state | 16;
         }
-        var payload: String = GitVersion.HASH + ":" + cdbHash + ":" + tool.ServerApi.SECRET + ":" + score + ":" + time_s + ":" + state;
+        var payload: String = GitVersion.HASH + ":" + cdbHash + ":" + SECRET + ":" + score + ":" + time_s + ":" + state;
         var stringMap: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         stringMap.set("seed", Std.string(daily.seed));
         stringMap.set("date", daily.date);
@@ -191,13 +191,13 @@ class ServerApi {
         stringMap.set("state", Std.string(state));
         stringMap.set("score", Std.string(score));
         stringMap.set("key_payload", payload);
-        tool.ServerApi.request("/daily/save", stringMap, true, onData);
+        request("/daily/save", stringMap, true, onData);
     }
 
     public static function getLeaderboard(rewindDays: Int, onData: ((tool.Result) -> Void)): Void {
         var stringMap: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         stringMap.set("rewindDays", Std.string(rewindDays));
-        tool.ServerApi.request("/daily/leaderboard", stringMap, null, onData);
+        request("/daily/leaderboard", stringMap, null, onData);
     }
 
     public static var SUPPORTED_STREAM_SERVICES: String = ["twitch"].join(",");
@@ -207,7 +207,7 @@ class ServerApi {
         haxe.Timer.delay(() -> onData(tool.Result.Error("Twitch is disabled")), 1);
         return;
 #end
-        tool.ServerApi.request("/streamer/token?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
+        request("/streamer/token?services=" + SUPPORTED_STREAM_SERVICES, null, true, onData);
     }
 
     public static function getStreamStatus(onData: ((tool.Result) -> Void)): Void {
@@ -215,7 +215,7 @@ class ServerApi {
         haxe.Timer.delay(() -> onData(tool.Result.Error("Twitch is disabled")), 1);
         return;
 #end
-        tool.ServerApi.request("/streamer/status?services=" + tool.ServerApi.SUPPORTED_STREAM_SERVICES, null, true, onData);
+        request("/streamer/status?services=" + SUPPORTED_STREAM_SERVICES, null, true, onData);
     }
 
     public static function sendStats(u: User, runStats: RunStatsReport): Void {
@@ -249,6 +249,6 @@ class ServerApi {
             Sys.println(haxe.format.JsonPrinter.print(runStats, null, "\t"));
             params.set("runStats", haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(haxe.format.JsonPrinter.print(runStats, null, null), null)));
         }
-        tool.ServerApi.request("/stats/collect", params, false, (d) -> {});
+        request("/stats/collect", params, false, (d) -> {});
     }
 }

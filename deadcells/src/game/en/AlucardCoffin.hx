@@ -95,6 +95,6 @@ class AlucardCoffin extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.AlucardCoffin.__eclids;
+        return __eclids;
     }
 }

@@ -16,7 +16,7 @@ class MerchantPan extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        if (!this._level.game.hero.hasBlueprint(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasUnlockedItem(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasRevealedItem(en.inter.MerchantPan.k)) {
+        if (!this._level.game.hero.hasBlueprint(k) && !this._level.game.user.itemMeta.hasUnlockedItem(k) && !this._level.game.user.itemMeta.hasRevealedItem(k)) {
             return super.canBeActivated(by);
         }
         return false;
@@ -28,8 +28,8 @@ class MerchantPan extends en.Interactive {
         }
         this.hasGiven = true;
         haxe.Timer.delay(function() {
-        var i: tool.InventItem = tool.InventItem.fromItem(en.inter.MerchantPan.k, null).clone(false, null);
-        this._level.game.user.itemMeta.unlockItem(en.inter.MerchantPan.k);
+        var i: tool.InventItem = tool.InventItem.fromItem(k, null).clone(false, null);
+        this._level.game.user.itemMeta.unlockItem(k);
         en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, i, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.chest_open1, this.getFootX(), this.getFootY(), null, null, null);
     }, 1000);
@@ -37,7 +37,7 @@ class MerchantPan extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this._level.game.hero.hasBlueprint(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasUnlockedItem(en.inter.MerchantPan.k) && !this._level.game.user.itemMeta.hasRevealedItem(en.inter.MerchantPan.k)) {
+        if (!this._level.game.hero.hasBlueprint(k) && !this._level.game.user.itemMeta.hasUnlockedItem(k) && !this._level.game.user.itemMeta.hasRevealedItem(k)) {
             if (!this.cd.hasSetS("shine", 0.1, false)) {
                 this._level.fx.blueprintShine(this.getFootX() - Math.round(3.5999999999999996), this.getCenterY(), 16740352);
             }
@@ -47,6 +47,6 @@ class MerchantPan extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.MerchantPan.__eclids;
+        return __eclids;
     }
 }

@@ -122,7 +122,7 @@ class BatVolleyBullet extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.BatVolleyBullet.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onBlock(byEntity: Bool): Void {

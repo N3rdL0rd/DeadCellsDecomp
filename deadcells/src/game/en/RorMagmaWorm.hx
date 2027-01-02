@@ -365,6 +365,6 @@ class RorMagmaWorm extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.RorMagmaWorm.__eclids;
+        return __eclids;
     }
 }

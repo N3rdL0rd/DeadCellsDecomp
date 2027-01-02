@@ -582,6 +582,6 @@ class Hammer extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Hammer.__eclids;
+        return __eclids;
     }
 }

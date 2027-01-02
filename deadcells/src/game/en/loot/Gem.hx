@@ -90,6 +90,6 @@ class Gem extends en.Loot {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.Gem.__eclids;
+        return __eclids;
     }
 }

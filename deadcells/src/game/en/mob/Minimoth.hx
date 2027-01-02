@@ -401,6 +401,6 @@ class Minimoth extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Minimoth.__eclids;
+        return __eclids;
     }
 }

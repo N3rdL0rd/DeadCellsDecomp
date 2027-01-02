@@ -21,7 +21,7 @@ class ShaderTool {
         for (instance in r.spec.instances) {
             shaderInstancesData.push({ bits: instance.bits, shader: instance.shader });
         }
-        return tool.ShaderTool.getShaderCacheErrorData(shaderInstancesData);
+        return getShaderCacheErrorData(shaderInstancesData);
     }
 
     public static function getErrorDataFromShaderList(shaderList: hxsl.ShaderList): ShaderErrorData {
@@ -35,7 +35,7 @@ class ShaderTool {
         for (shader2 in shaders) {
             shaderInstancesData.push({ bits: shader2.constBits, shader: shader2.shader });
         }
-        return tool.ShaderTool.getShaderCacheErrorData(shaderInstancesData);
+        return getShaderCacheErrorData(shaderInstancesData);
     }
 
     public static function createBase2dShader(): Base2d {
@@ -47,7 +47,7 @@ class ShaderTool {
     }
 
     public static function createFallbackShaderList(shaderLinker: hxsl.Shader): hxsl.ShaderList {
-        var baseShader: Base2d = tool.ShaderTool.createBase2dShader();
+        var baseShader: Base2d = createBase2dShader();
         baseShader.isRelative = true;
         baseShader.updateConstants(null);
         var baseShaderList: hxsl.ShaderList = new hxsl.ShaderList(baseShader, null);
@@ -86,7 +86,7 @@ class ShaderTool {
                     while (currentShaderConst != null) {
                         var currentShaderConstV: hxsl.Ast.TVar;
                         currentShaderConstV = currentShaderConst.v;
-                        missingCombinationStringBuf.add("" + currentShaderConst.v.name + "=" + tool.ShaderTool.getShaderValueLiteral(bitsArray, currentShaderConst));
+                        missingCombinationStringBuf.add("" + currentShaderConst.v.name + "=" + getShaderValueLiteral(bitsArray, currentShaderConst));
                         var currentShaderConstNext: hxsl.SharedShader.ShaderConst;
                         currentShaderConstNext = currentShaderConst.next;
                         currentShaderConst = currentShaderConst.next;

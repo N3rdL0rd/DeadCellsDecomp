@@ -228,6 +228,6 @@ class GlitchedKnight extends en.inter.Npc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.GlitchedKnight.__eclids;
+        return __eclids;
     }
 }

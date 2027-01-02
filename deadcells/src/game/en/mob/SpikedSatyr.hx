@@ -689,6 +689,6 @@ class SpikedSatyr extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.SpikedSatyr.__eclids;
+        return __eclids;
     }
 }

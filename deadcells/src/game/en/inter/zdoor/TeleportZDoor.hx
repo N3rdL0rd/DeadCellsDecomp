@@ -191,6 +191,6 @@ class TeleportZDoor extends en.inter.ZDoor {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.zdoor.TeleportZDoor.__eclids;
+        return __eclids;
     }
 }

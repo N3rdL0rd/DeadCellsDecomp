@@ -449,6 +449,6 @@ class Active extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Active.__eclids;
+        return __eclids;
     }
 }

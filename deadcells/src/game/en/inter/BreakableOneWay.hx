@@ -253,6 +253,6 @@ class BreakableOneWay extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.BreakableOneWay.__eclids;
+        return __eclids;
     }
 }

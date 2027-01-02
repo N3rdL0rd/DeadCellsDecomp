@@ -1223,6 +1223,6 @@ class Bomber extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Bomber.__eclids;
+        return __eclids;
     }
 }

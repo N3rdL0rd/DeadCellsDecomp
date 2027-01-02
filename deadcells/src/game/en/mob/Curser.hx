@@ -234,6 +234,6 @@ class Curser extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Curser.__eclids;
+        return __eclids;
     }
 }

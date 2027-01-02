@@ -94,54 +94,54 @@ class Assets {
     public static var PRELOAD_SUB_MUSICS: Array<String> = ["shop_loop_food", "shop_loop_forge", "shop_loop1", "dc_eliteloops"];
 
     public static function preInit(): Void {
-        Assets.loading = Atlas.load("atlas/loading.atlas", null, null, null);
+        loading = Atlas.load("atlas/loading.atlas", null, null, null);
         Lang.init();
         Main.ME.options.applyLang();
         new ui.Console();
     }
 
     public static function init(): Bool {
-        if (Assets.initDone) {
+        if (initDone) {
             return true;
         }
-        Assets.initDone = true;
-        Assets.animationTracks = new haxe.ds.StringMap<haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>>();
+        initDone = true;
+        animationTracks = new haxe.ds.StringMap<haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>>();
         Boot.tryRender();
         Data.loadFrom(Const.CDB_PATH, false);
         Boot.tryRender();
         Boot.tryRender();
         Boot.tryRender();
         Assets.lib = new AssetsLibManager();
-        Assets.initDynamicAtlasByAtlasId();
-        Assets.ui = Atlas.load("atlas/ui.atlas", null, null, null);
-        Assets.achievements = Atlas.load("atlas/achievements.atlas", null, null, null);
-        Assets.fx = Atlas.load("atlas/fxCommon.atlas", null, null, null);
-        Assets.fxEnemy = Atlas.load("atlas/fxEnemy.atlas", null, null, null);
-        Assets.fxWeapon = Atlas.load("atlas/fxWeapon.atlas", null, null, null);
-        Assets.fxDisplace = Atlas.load("atlas/fxDisplace.atlas", null, null, null);
-        Assets.gameElements = Atlas.load("atlas/gameElements.atlas", null, null, null);
-        Assets.fxTile = new tool.FxTileCache(Assets.fx);
-        Assets.truelleIcons = hxd.Res.cardIcons.toTile();
+        initDynamicAtlasByAtlasId();
+        ui = Atlas.load("atlas/ui.atlas", null, null, null);
+        achievements = Atlas.load("atlas/achievements.atlas", null, null, null);
+        fx = Atlas.load("atlas/fxCommon.atlas", null, null, null);
+        fxEnemy = Atlas.load("atlas/fxEnemy.atlas", null, null, null);
+        fxWeapon = Atlas.load("atlas/fxWeapon.atlas", null, null, null);
+        fxDisplace = Atlas.load("atlas/fxDisplace.atlas", null, null, null);
+        gameElements = Atlas.load("atlas/gameElements.atlas", null, null, null);
+        fxTile = new tool.FxTileCache(fx);
+        truelleIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
-        Assets.itemIcons = hxd.Res.cardIcons.toTile();
+        itemIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
-        Assets.passiveIcons = hxd.Res.cardIcons.toTile();
+        passiveIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
-        Assets.skillIcons = hxd.Res.cardIcons.toTile();
+        skillIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
-        Assets.mobIcons = hxd.Res.mobIcons.toTile();
+        mobIcons = hxd.Res.mobIcons.toTile();
         Boot.tryRender();
-        Assets.infectionIcons = hxd.Res.cardIcons.toTile();
+        infectionIcons = hxd.Res.cardIcons.toTile();
         Boot.tryRender();
-        Assets.levelLogos = new LevelLogos();
+        levelLogos = new LevelLogos();
         Boot.tryRender();
-        Assets.preloadSfx();
-        Assets.preloadSubMusics();
-        while (Assets.shaderQueue != null) {
-            if (Assets.shaderQueue.length <= 0) {
+        preloadSfx();
+        preloadSubMusics();
+        while (shaderQueue != null) {
+            if (shaderQueue.length <= 0) {
                 break;
             }
-            var shader: hxsl.RuntimeShader = Assets.shaderQueue.shift();
+            var shader: hxsl.RuntimeShader = shaderQueue.shift();
             h3d.Engine.CURRENT.driver.selectShader(shader);
             Boot.tryRender();
         }
@@ -175,7 +175,7 @@ class Assets {
         enumValueMap.set(DynamicLoadAtlas.FxTick, null);
         enumValueMap.set(DynamicLoadAtlas.FxTimeKeeper, null);
         enumValueMap.set(DynamicLoadAtlas.FxLibrarian, null);
-        Assets.dynamicAtlasByAtlasId = enumValueMap;
+        dynamicAtlasByAtlasId = enumValueMap;
     }
 
     public static function getAtlasPath(atlas: DynamicLoadAtlas): String {
@@ -298,25 +298,25 @@ class Assets {
     }
 
     public static function loadAtlas(atlas: DynamicLoadAtlas): Void {
-        if (Assets.dynamicAtlasByAtlasId.get(atlas) != null && !(Assets.dynamicAtlasByAtlasId.get(atlas) : SpriteLib).isDestroyed()) {
+        if (dynamicAtlasByAtlasId.get(atlas) != null && !(dynamicAtlasByAtlasId.get(atlas) : SpriteLib).isDestroyed()) {
             return;
         }
-        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
+        if (!dynamicAtlasByAtlasId.exists(atlas)) {
             tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 358, className: "Assets", methodName: "loadAtlas" });
             return;
         }
         tool.log.LogUtils.logTrace("Load atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 362, className: "Assets", methodName: "loadAtlas" });
-        var assetsDynamicAtlasByAtlasId: haxe.Constraints.IMap<Dynamic, Dynamic> = Assets.dynamicAtlasByAtlasId;
-        var load: SpriteLib = Atlas.load(Assets.getAtlasPath(atlas), null, null, null);
+        var assetsDynamicAtlasByAtlasId: haxe.Constraints.IMap<Dynamic, Dynamic> = dynamicAtlasByAtlasId;
+        var load: SpriteLib = Atlas.load(getAtlasPath(atlas), null, null, null);
         (cast assetsDynamicAtlasByAtlasId : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(atlas, load);
     }
 
     public static function disposeAtlas(atlas: DynamicLoadAtlas): Void {
-        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
+        if (!dynamicAtlasByAtlasId.exists(atlas)) {
             tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 368, className: "Assets", methodName: "disposeAtlas" });
             return;
         }
-        var atlasLoaded: SpriteLib = Assets.dynamicAtlasByAtlasId.get(atlas);
+        var atlasLoaded: SpriteLib = dynamicAtlasByAtlasId.get(atlas);
         if (atlasLoaded != null && !atlasLoaded.isDestroyed()) {
             tool.log.LogUtils.logTrace("Dispose atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 374, className: "Assets", methodName: "disposeAtlas" });
             atlasLoaded.destroy();
@@ -324,21 +324,21 @@ class Assets {
     }
 
     public static function tryGetAtlas(atlas: DynamicLoadAtlas): SpriteLib {
-        if (!Assets.dynamicAtlasByAtlasId.exists(atlas)) {
+        if (!dynamicAtlasByAtlasId.exists(atlas)) {
             tool.log.LogUtils.logError("Could not find atlas " + Std.string(atlas), cast { fileName: "src/Assets.hx", lineNumber: 381, className: "Assets", methodName: "tryGetAtlas" });
             return null;
         }
-        Assets.loadAtlas(atlas);
-        return Assets.dynamicAtlasByAtlasId.get(atlas);
+        loadAtlas(atlas);
+        return dynamicAtlasByAtlasId.get(atlas);
     }
 
     public static function replaceLevelCommonAtlas(atlas: Int): Void {
-        if (Assets.currentLevelCommonLoaded == null || Assets.currentLevelCommonLoaded != atlas) {
-            if (Assets.common != null) {
-                Assets.common.destroy();
+        if (currentLevelCommonLoaded == null || currentLevelCommonLoaded != atlas) {
+            if (common != null) {
+                common.destroy();
             }
-            Assets.common = Atlas.load(Assets.getLevelCommonAtlasPath(atlas), null, null, null);
-            Assets.currentLevelCommonLoaded = atlas;
+            common = Atlas.load(getLevelCommonAtlasPath(atlas), null, null, null);
+            currentLevelCommonLoaded = atlas;
         }
     }
 
@@ -364,7 +364,7 @@ class Assets {
     }
 
     public static function getHeroColorMap(skin: Data.Skin): h3d.mat.Texture {
-        return Assets.getColorMap(skin.model, skin.colorMap);
+        return getColorMap(skin.model, skin.colorMap);
     }
 
     public static function getColorMap(model: String, colorMap: String): h3d.mat.Texture {
@@ -382,29 +382,29 @@ class Assets {
             return;
         }
         if ((hxd.Timer.frameCount : Int) % 3000 == 0) {
-            var loadedAtlas = Assets.dynamicAtlasByAtlasId.iterator();
+            var loadedAtlas = dynamicAtlasByAtlasId.iterator();
             while (loadedAtlas.hasNext()) {
                 var loadedAtlas2: SpriteLib = loadedAtlas.next();
                 if (loadedAtlas2 != null) {
                     loadedAtlas2.preventAutoDispose();
                 }
             }
-            if (Assets.common != null) {
-                Assets.common.preventAutoDispose();
+            if (common != null) {
+                common.preventAutoDispose();
             }
-            Assets.ui.preventAutoDispose();
-            Assets.fx.preventAutoDispose();
-            Assets.fxEnemy.preventAutoDispose();
-            Assets.fxWeapon.preventAutoDispose();
-            Assets.fxDisplace.preventAutoDispose();
-            Assets.gameElements.preventAutoDispose();
-            Assets.skillIcons.innerTex.preventAutoDispose();
-            Assets.truelleIcons.innerTex.preventAutoDispose();
-            Assets.itemIcons.innerTex.preventAutoDispose();
-            Assets.passiveIcons.innerTex.preventAutoDispose();
-            Assets.mobIcons.innerTex.preventAutoDispose();
-            Assets.infectionIcons.innerTex.preventAutoDispose();
-            Assets.levelLogos.preventAutoDispose();
+            ui.preventAutoDispose();
+            fx.preventAutoDispose();
+            fxEnemy.preventAutoDispose();
+            fxWeapon.preventAutoDispose();
+            fxDisplace.preventAutoDispose();
+            gameElements.preventAutoDispose();
+            skillIcons.innerTex.preventAutoDispose();
+            truelleIcons.innerTex.preventAutoDispose();
+            itemIcons.innerTex.preventAutoDispose();
+            passiveIcons.innerTex.preventAutoDispose();
+            mobIcons.innerTex.preventAutoDispose();
+            infectionIcons.innerTex.preventAutoDispose();
+            levelLogos.preventAutoDispose();
             Assets.lib.preventAutoDispose();
         }
     }
@@ -430,7 +430,7 @@ class Assets {
     }
 
     public static function preloadSubMusics(): Void {
-        for (e in Assets.PRELOAD_SUB_MUSICS) {
+        for (e in PRELOAD_SUB_MUSICS) {
             tool.MusicManager.preload(e);
             Boot.tryRender();
         }
@@ -451,16 +451,16 @@ class Assets {
         var c: hxsl.CacheFile = new hxsl.CacheFile(allowCompile, recompileRT);
         c.onNewShader = function(r: hxsl.RuntimeShader): Void {
             var errorData = tool.ShaderTool.getErrorDataFromRuntimeShader(r);
-            Assets.onShaderCacheError('Shader compiled at runtime: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
+            onShaderCacheError('Shader compiled at runtime: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
         };
         c.onMissingShader = function(shaders: hxsl.ShaderList): hxsl.RuntimeShader {
         var errorData = tool.ShaderTool.getErrorDataFromShaderList(shaders);
-        Assets.onShaderCacheError('Shader missing from cache: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
+        onShaderCacheError('Shader missing from cache: ${errorData.shaderLinker} - ${errorData.missingCombinationLiteral}');
         var shaderLinker: hxsl.Shader = c.getLinkShader(([hxsl.Output.Value("output.color", null)] : Array<hxsl.Output>));
         return c.link(tool.ShaderTool.createFallbackShaderList(shaderLinker));
     };
         hxsl.Cache.set(c);
-        Assets.shaderQueue = c.runtimeShaders.copy();
+        shaderQueue = c.runtimeShaders.copy();
     }
 
     public static var fontConf: FontConfig;
@@ -470,8 +470,8 @@ class Assets {
     public static var koreanCharset: hxd.Charset.KoreanCharset = new hxd.Charset.KoreanCharset();
 
     public static function initFont(chars: String, font: String): Void {
-        Assets.fontConf = Assets.getFont(chars, font);
-        Assets.font12 = Assets.fontConf.font12.toFont();
+        fontConf = getFont(chars, font);
+        Assets.font12 = fontConf.font12.toFont();
         var assetsFont12: h2d.Font = Assets.font12;
         var glyph: h2d.Font.FontChar = assetsFont12.glyphs.get(65533);
         if (glyph == null) {
@@ -482,8 +482,8 @@ class Assets {
             }
         }
         Assets.font12.defaultChar = glyph;
-        Assets.font12.charset = Assets.fontConf.charset;
-        Assets.font18 = Assets.fontConf.font18.toFont();
+        Assets.font12.charset = fontConf.charset;
+        Assets.font18 = fontConf.font18.toFont();
         var assetsFont18: h2d.Font = Assets.font18;
         var glyph2: h2d.Font.FontChar = assetsFont18.glyphs.get(65533);
         if (glyph2 == null) {
@@ -494,8 +494,8 @@ class Assets {
             }
         }
         Assets.font18.defaultChar = glyph2;
-        Assets.font18.charset = Assets.fontConf.charset;
-        Assets.font27 = Assets.fontConf.font27.toFont();
+        Assets.font18.charset = fontConf.charset;
+        Assets.font27 = fontConf.font27.toFont();
         var assetsFont27: h2d.Font = Assets.font27;
         var glyph3: h2d.Font.FontChar = assetsFont27.glyphs.get(65533);
         if (glyph3 == null) {
@@ -506,9 +506,9 @@ class Assets {
             }
         }
         Assets.font27.defaultChar = glyph3;
-        Assets.font27.charset = Assets.fontConf.charset;
-        Assets.fontOnlyNum16 = hxd.Res.fonts.nova_flat_book_16.toFont();
-        Assets.buttonFont = Assets.fontConf.buttonFont.toFont();
+        Assets.font27.charset = fontConf.charset;
+        fontOnlyNum16 = hxd.Res.fonts.nova_flat_book_16.toFont();
+        Assets.buttonFont = fontConf.buttonFont.toFont();
     }
 
     public static function setFontConfFonts(fConf: FontConfig, chars: String, font: String): Void {
@@ -638,7 +638,7 @@ class Assets {
         if (!has) {
             font = "classic";
         }
-        var fConf = Assets.defaultFontConf();
+        var fConf = defaultFontConf();
         switch (chars) {
             case "cyrillic", "greek":
                 fConf.legacyFontCompatible = true;
@@ -647,11 +647,11 @@ class Assets {
             case "japanese":
                 fConf.legacyFontCompatible = true;
                 fConf.useLegacyFont = font == "legacy";
-                fConf.charset = Assets.japaneseCharset;
+                fConf.charset = japaneseCharset;
             case "korean":
                 fConf.legacyFontCompatible = true;
                 fConf.useLegacyFont = font == "legacy";
-                fConf.charset = Assets.koreanCharset;
+                fConf.charset = koreanCharset;
             case "langs":
                 fConf.legacyFontCompatible = false;
                 fConf.useLegacyFont = false;
@@ -667,11 +667,11 @@ class Assets {
             case "schinese":
                 fConf.legacyFontCompatible = true;
                 fConf.useLegacyFont = font == "legacy";
-                fConf.charset = Assets.schineseCharset;
+                fConf.charset = schineseCharset;
             case "tchinese":
                 fConf.legacyFontCompatible = true;
                 fConf.useLegacyFont = font == "legacy";
-                fConf.charset = Assets.tchineseCharset;
+                fConf.charset = tchineseCharset;
             case "thai":
                 fConf.legacyFontCompatible = true;
                 fConf.useLegacyFont = font == "legacy";
@@ -679,7 +679,7 @@ class Assets {
             default:
                 throw "Unknown font category: " + chars;
         }
-        Assets.setFontConfFonts(fConf, chars, font);
+        setFontConfFonts(fConf, chars, font);
         return fConf;
     }
 
@@ -700,8 +700,8 @@ class Assets {
     }
 
     public static function getAnimationTracks(res: hxd.res.Resource): haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> {
-        if (Assets.animationTracks.exists(res.entry.path)) {
-            return Assets.animationTracks.get(res.entry.path);
+        if (animationTracks.exists(res.entry.path)) {
+            return animationTracks.get(res.entry.path);
         }
         var animTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> = new haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>();
         var dat: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(res.entry.getBytes().toString())).doParse());
@@ -714,7 +714,7 @@ class Assets {
             }
             animTracks.set(anim, tmap);
         }
-        Assets.animationTracks.set(res.entry.path, animTracks);
+        animationTracks.set(res.entry.path, animTracks);
         return animTracks;
     }
 
@@ -722,59 +722,59 @@ class Assets {
         switch (d) {
             case 0:
                 var truelleData = Data.truelle.byId.get("Diff");
-                return Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
+                return truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
             case 1:
                 var truelleData2 = Data.truelle.byId.get("Diff1");
-                return Assets.truelleIcons.sub(truelleData2.tile.x * truelleData2.tile.size, truelleData2.tile.y * truelleData2.tile.size, truelleData2.tile.size, truelleData2.tile.size);
+                return truelleIcons.sub(truelleData2.tile.x * truelleData2.tile.size, truelleData2.tile.y * truelleData2.tile.size, truelleData2.tile.size, truelleData2.tile.size);
             case 2:
                 var truelleData3 = Data.truelle.byId.get("Diff2");
-                return Assets.truelleIcons.sub(truelleData3.tile.x * truelleData3.tile.size, truelleData3.tile.y * truelleData3.tile.size, truelleData3.tile.size, truelleData3.tile.size);
+                return truelleIcons.sub(truelleData3.tile.x * truelleData3.tile.size, truelleData3.tile.y * truelleData3.tile.size, truelleData3.tile.size, truelleData3.tile.size);
             case 3:
                 var truelleData4 = Data.truelle.byId.get("Diff3");
-                return Assets.truelleIcons.sub(truelleData4.tile.x * truelleData4.tile.size, truelleData4.tile.y * truelleData4.tile.size, truelleData4.tile.size, truelleData4.tile.size);
+                return truelleIcons.sub(truelleData4.tile.x * truelleData4.tile.size, truelleData4.tile.y * truelleData4.tile.size, truelleData4.tile.size, truelleData4.tile.size);
             case 4:
                 var truelleData5 = Data.truelle.byId.get("Diff4");
-                return Assets.truelleIcons.sub(truelleData5.tile.x * truelleData5.tile.size, truelleData5.tile.y * truelleData5.tile.size, truelleData5.tile.size, truelleData5.tile.size);
+                return truelleIcons.sub(truelleData5.tile.x * truelleData5.tile.size, truelleData5.tile.y * truelleData5.tile.size, truelleData5.tile.size, truelleData5.tile.size);
             case 5:
                 var truelleData6 = Data.truelle.byId.get("Diff5");
-                return Assets.truelleIcons.sub(truelleData6.tile.x * truelleData6.tile.size, truelleData6.tile.y * truelleData6.tile.size, truelleData6.tile.size, truelleData6.tile.size);
+                return truelleIcons.sub(truelleData6.tile.x * truelleData6.tile.size, truelleData6.tile.y * truelleData6.tile.size, truelleData6.tile.size, truelleData6.tile.size);
             default:
                 var truelleData7 = Data.truelle.byId.get("Diff");
-                return Assets.truelleIcons.sub(truelleData7.tile.x * truelleData7.tile.size, truelleData7.tile.y * truelleData7.tile.size, truelleData7.tile.size, truelleData7.tile.size);
+                return truelleIcons.sub(truelleData7.tile.x * truelleData7.tile.size, truelleData7.tile.y * truelleData7.tile.size, truelleData7.tile.size, truelleData7.tile.size);
         }
     }
 
     public static function getItem(i: String): h2d.Tile {
-        if (Assets.itemIcons == null) {
+        if (itemIcons == null) {
             return null;
         }
         var inf = Data.item.byId.get(i);
         if (inf == null) {
-            return Assets.itemIcons.sub(0, 0, 0, 0);
+            return itemIcons.sub(0, 0, 0, 0);
         }
-        return Assets.itemIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
+        return itemIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
     }
 
     public static function getMob(k: String): h2d.Tile {
-        if (Assets.mobIcons == null) {
+        if (mobIcons == null) {
             return null;
         }
         var inf = Data.mob.byId.get(k);
         if (inf == null) {
             throw "unknown mob " + k;
         }
-        return Assets.mobIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
+        return mobIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
     }
 
     public static function getInfectionRule(k: String): h2d.Tile {
-        if (Assets.infectionIcons == null) {
+        if (infectionIcons == null) {
             return null;
         }
         var inf = Data.infectionRule.byId.get(k);
         if (inf == null) {
             throw "unknown mob " + k;
         }
-        return Assets.infectionIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
+        return infectionIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
     }
 
     public static function getLevelBanner(level: Data.Level): h2d.Tile {
@@ -1046,13 +1046,13 @@ class Assets {
                 spr = hSprite9;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.axeKnight_n);
             case "BatDasher":
-                var hSprite10: HSprite = Assets.gameElements.h_get("brigitte", 0.5, 0);
+                var hSprite10: HSprite = gameElements.h_get("brigitte", 0.5, 0);
                 spr = hSprite10;
             case "BatDasherPurple":
-                var hSprite11: HSprite = Assets.gameElements.h_get("brigittePurple", 0.5, 0);
+                var hSprite11: HSprite = gameElements.h_get("brigittePurple", 0.5, 0);
                 spr = hSprite11;
             case "BatKamikaze":
-                var hSprite12: HSprite = Assets.gameElements.h_get("doorBreaker", 0.5, 0);
+                var hSprite12: HSprite = gameElements.h_get("doorBreaker", 0.5, 0);
                 spr = hSprite12;
             case "Behemoth":
                 var lib10: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
@@ -1221,7 +1221,7 @@ class Assets {
             case "Beholder", "BeholderTtcl", "GenericEliteInfos", "SewerTtcl":
             case "Giant":
             case "GoldenBatKamikaze":
-                var hSprite46: HSprite = Assets.gameElements.h_get("doorBreakerGolden", 0.5, 0);
+                var hSprite46: HSprite = gameElements.h_get("doorBreakerGolden", 0.5, 0);
                 spr = hSprite46;
             case "Golem":
                 var lib43: SpriteLib = Assets.lib.get("atlas/golem.atlas");
@@ -1399,10 +1399,10 @@ class Assets {
                 spr = hSprite77;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Hardypet0_n);
             case "S_WallEggWorm":
-                var hSprite78: HSprite = Assets.gameElements.h_get("redWorm", 0.5, 0);
+                var hSprite78: HSprite = gameElements.h_get("redWorm", 0.5, 0);
                 spr = hSprite78;
             case "S_Worm":
-                var hSprite79: HSprite = Assets.gameElements.h_get("worm", 0.5, 0);
+                var hSprite79: HSprite = gameElements.h_get("worm", 0.5, 0);
                 spr = hSprite79;
             case "S_ZombieFly":
                 var lib74: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
@@ -1435,7 +1435,7 @@ class Assets {
                 spr = hSprite81;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Samurai0_n);
             case "Scarecrow":
-                var hSprite82: HSprite = Assets.gameElements.h_get("scareCrow", 0.5, 0);
+                var hSprite82: HSprite = gameElements.h_get("scareCrow", 0.5, 0);
                 spr = hSprite82;
             case "Scorpio":
                 var lib76: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
@@ -1448,7 +1448,7 @@ class Assets {
                 spr = hSprite84;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombieShield_n);
             case "Shielder":
-                var hSprite85: HSprite = Assets.gameElements.h_get("shielder", 0.5, 0);
+                var hSprite85: HSprite = gameElements.h_get("shielder", 0.5, 0);
                 spr = hSprite85;
             case "Shocker":
                 var lib78: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
@@ -1466,7 +1466,7 @@ class Assets {
                 spr = hSprite88;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.soreLooser0_n);
             case "Spawner":
-                var hSprite89: HSprite = Assets.gameElements.h_get("spawnerCenter", 0.5, 0);
+                var hSprite89: HSprite = gameElements.h_get("spawnerCenter", 0.5, 0);
                 spr = hSprite89;
             case "Spawnling":
                 var lib81: SpriteLib = Assets.lib.get("atlas/limon.atlas");
@@ -1594,7 +1594,7 @@ class Assets {
     public static var backFramesCache: haxe.ds.StringMap<Dynamic>;
 
     public static function initBackFramesCache(): Void {
-        Assets.backFramesCache = new haxe.ds.StringMap<Dynamic>();
+        backFramesCache = new haxe.ds.StringMap<Dynamic>();
         var all:Array<Data.BackFrames> = Data.backFrames.all;
         var i = 0;
         while (i < all.length) {
@@ -1612,15 +1612,15 @@ class Assets {
                     modesList.set(mode.mode.toInt(), windows);
                 }
             }
-            Assets.backFramesCache.set(e.animId, modesList);
+            backFramesCache.set(e.animId, modesList);
         }
     }
 
     public static function checkBackFrames(spr: HSprite, mode: Int): Bool {
-        if (Assets.backFramesCache == null) {
-            Assets.initBackFramesCache();
+        if (backFramesCache == null) {
+            initBackFramesCache();
         }
-        var windowsInfoByModeId: DynamicMap = Assets.backFramesCache.get(spr.groupName);
+        var windowsInfoByModeId: DynamicMap = backFramesCache.get(spr.groupName);
         if (windowsInfoByModeId == null) {
             return false;
         }

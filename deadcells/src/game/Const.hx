@@ -25,36 +25,36 @@ class Const {
     public static var INFINITEf: Float = 99999.0;
     public static var VORONOI_EPSILON: Float = 0.1;
     public static var _uniq: Int = 0;
-    public static var DP_BACKGROUND: Int = Const._uniq++;
-    public static var DP_ROOM_WALLS_BG: Int = Const._uniq++;
-    public static var DP_ROOM_WALLS: Int = Const._uniq++;
-    public static var DP_ROOM_WALLS_FX: Int = Const._uniq++;
-    public static var DP_ROOM_BACK_DECO: Int = Const._uniq++;
-    public static var DP_ROOM_BACK: Int = Const._uniq++;
-    public static var DP_ROOM_BACK_FX: Int = Const._uniq++;
-    public static var DP_ROOM_MAIN_BACK: Int = Const._uniq++;
-    public static var DP_ROOM_MAIN: Int = Const._uniq++;
-    public static var DP_ROOM_MAIN_HERO: Int = Const._uniq++;
-    public static var DP_ROOM_FRONT_HERO: Int = Const._uniq++;
-    public static var DP_ROOM_MAIN_FX: Int = Const._uniq++;
-    public static var DP_ROOM_FRONT: Int = Const._uniq++;
-    public static var DP_ROOM_SMOKE: Int = Const._uniq++;
-    public static var DP_FOREGROUND_BG: Int = Const._uniq++;
-    public static var DP_FOREGROUND: Int = Const._uniq++;
-    public static var DP_FOREGROUND_FX: Int = Const._uniq++;
-    public static var DP_CTX_UI: Int = Const._uniq++;
-    public static var DP_DEBUG: Int = Const._uniq++;
-    public static var DP_MAX: Int = Const._uniq;
+    public static var DP_BACKGROUND: Int = _uniq++;
+    public static var DP_ROOM_WALLS_BG: Int = _uniq++;
+    public static var DP_ROOM_WALLS: Int = _uniq++;
+    public static var DP_ROOM_WALLS_FX: Int = _uniq++;
+    public static var DP_ROOM_BACK_DECO: Int = _uniq++;
+    public static var DP_ROOM_BACK: Int = _uniq++;
+    public static var DP_ROOM_BACK_FX: Int = _uniq++;
+    public static var DP_ROOM_MAIN_BACK: Int = _uniq++;
+    public static var DP_ROOM_MAIN: Int = _uniq++;
+    public static var DP_ROOM_MAIN_HERO: Int = _uniq++;
+    public static var DP_ROOM_FRONT_HERO: Int = _uniq++;
+    public static var DP_ROOM_MAIN_FX: Int = _uniq++;
+    public static var DP_ROOM_FRONT: Int = _uniq++;
+    public static var DP_ROOM_SMOKE: Int = _uniq++;
+    public static var DP_FOREGROUND_BG: Int = _uniq++;
+    public static var DP_FOREGROUND: Int = _uniq++;
+    public static var DP_FOREGROUND_FX: Int = _uniq++;
+    public static var DP_CTX_UI: Int = _uniq++;
+    public static var DP_DEBUG: Int = _uniq++;
+    public static var DP_MAX: Int = _uniq;
     public static var _uniq2: Int = 0;
-    public static var ROOT_DP_MAIN: Int = Const._uniq2++;
-    public static var ROOT_DP_MASK: Int = Const._uniq2++;
-    public static var ROOT_DP_CTX_UI: Int = Const._uniq2++;
-    public static var ROOT_DP_MENU: Int = Const._uniq2++;
-    public static var ROOT_DP_HUD: Int = Const._uniq2++;
-    public static var ROOT_DP_CINE_BARS: Int = Const._uniq2++;
-    public static var ROOT_DP_DEBUG: Int = Const._uniq2++;
-    public static var ROOT_DP_TWITCHVOTES: Int = Const._uniq2++;
-    public static var ROOT_DP_MAX: Int = Const._uniq2++;
+    public static var ROOT_DP_MAIN: Int = _uniq2++;
+    public static var ROOT_DP_MASK: Int = _uniq2++;
+    public static var ROOT_DP_CTX_UI: Int = _uniq2++;
+    public static var ROOT_DP_MENU: Int = _uniq2++;
+    public static var ROOT_DP_HUD: Int = _uniq2++;
+    public static var ROOT_DP_CINE_BARS: Int = _uniq2++;
+    public static var ROOT_DP_DEBUG: Int = _uniq2++;
+    public static var ROOT_DP_TWITCHVOTES: Int = _uniq2++;
+    public static var ROOT_DP_MAX: Int = _uniq2++;
     public static var ROOT_DP_MAIN_MASK: Int = 100;
     public static var ROOT_DP_PAD_UI: Int = 101;
 
@@ -454,14 +454,14 @@ class Const {
 
     public static function initCache(): Void {
         var n: Int = Std.int(75);
-        Const.SCALE_FACTORS_CACHES = new haxe.ds.StringMap<Dynamic>();
+        SCALE_FACTORS_CACHES = new haxe.ds.StringMap<Dynamic>();
         var idx: Int = 0;
         for (tid in ["Brutality", "Tactic", "Survival"]) {
             var values: Array<Float> = ([] : Array<Float>);
             if (n > 0) {
                 values[n - 1] = cast(null, Float);
             }
-            Const.SCALE_FACTORS_CACHES.set(tid, values);
+            SCALE_FACTORS_CACHES.set(tid, values);
             var values2: Array<Float> = ([] : Array<Float>);
             if (n > 0) {
                 values2[n - 1] = cast(null, Float);
@@ -488,37 +488,37 @@ class Const {
                     lifeBonuses[t] = value;
                 }
             }
-            (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[0] = 1.0;
-            (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[1] = 1.0;
+            (SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[0] = 1.0;
+            (SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[1] = 1.0;
             for (t in 2...n) {
-                (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t] = (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t - 1] + lifeBonuses[t];
+                (SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t] = (SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t - 1] + lifeBonuses[t];
             }
             idx++;
         }
     }
 
     public static inline function invalidateCache(): Void {
-        Const.SCALE_FACTORS_CACHES = null;
+        SCALE_FACTORS_CACHES = null;
     }
 
     public static function getLifeScalingFromTier(tid: String, t: Int): Float {
-        if (Const.SCALE_FACTORS_CACHES == null) {
-            Const.initCache();
+        if (SCALE_FACTORS_CACHES == null) {
+            initCache();
         }
-        if (t >= (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>).length) {
-            return (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[(Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>).length - 1];
+        if (t >= (SCALE_FACTORS_CACHES.get(tid) : Array<Float>).length) {
+            return (SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[(SCALE_FACTORS_CACHES.get(tid) : Array<Float>).length - 1];
         }
-        return (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t];
+        return (SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t];
     }
 
     public static function hasLifeUpgradeAtTier(tid: String, t: Int): Bool {
-        if (Const.SCALE_FACTORS_CACHES == null) {
-            Const.initCache();
+        if (SCALE_FACTORS_CACHES == null) {
+            initCache();
         }
         if (t <= 1) {
             return true;
         }
-        return (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t] - (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t - 1] > 0.0;
+        return (SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t] - (SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t - 1] > 0.0;
     }
 
     public static function scaleHeroLifeToTier(base: Float, inventory: tool.Inventory, brutalityTier: Int, tacticTier: Int, survivalTier: Int): Int {
@@ -536,12 +536,12 @@ class Const {
                 case Tactic:
                     t = tacticTier;
             }
-            var scaleValueToTier: Float = Const.scaleValueToTier(inf.props.prct, t, cast(inf.commonProps.customScaling, Float));
+            var scaleValueToTier: Float = scaleValueToTier(inf.props.prct, t, cast(inf.commonProps.customScaling, Float));
             var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
             scaleValueToTier3 = (scaleValueToTier < commonPropsScaledValueCap ? scaleValueToTier : commonPropsScaledValueCap);
             scaledHealthBonus = scaleValueToTier3;
         }
-        var value2: Float = base * Const.getLifeScalingFromTier("Brutality", brutalityTier) * Const.getLifeScalingFromTier("Tactic", tacticTier) * Const.getLifeScalingFromTier("Survival", survivalTier);
+        var value2: Float = base * getLifeScalingFromTier("Brutality", brutalityTier) * getLifeScalingFromTier("Tactic", tacticTier) * getLifeScalingFromTier("Survival", survivalTier);
         value = (inventory != null && inventory.hasItem("P_Health") ? 1.0 + cast(Data.item.byId.get("P_Health").props.prct, Float) : 1.0);
         var value3: Float = value2 * value * (1.0 + scaledHealthBonus);
         return Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
@@ -551,7 +551,7 @@ class Const {
         var value: Float = price + 100.0 * (tier - 1);
         var p: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
         if (cast(pretty, Bool)) {
-            return Const.prettifyPrice(p);
+            return prettifyPrice(p);
         }
         return p;
     }
@@ -609,7 +609,7 @@ class Const {
                     cast(value, Bool) == true ? 1.0 : 0.0;
                 case TClass(Array):
                     var arr: Array<Float> = cast value;
-                    Const.rollTier(arr, tierRng, tierDet);
+                    rollTier(arr, tierRng, tierDet);
                 case TClass(String):
                     cast(Std.parseInt("0x" + (value == null ? null : Std.string(value)).substr(1, 999)), Int);
                 default:

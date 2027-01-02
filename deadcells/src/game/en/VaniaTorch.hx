@@ -390,6 +390,6 @@ class VaniaTorch extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.VaniaTorch.__eclids;
+        return __eclids;
     }
 }

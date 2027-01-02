@@ -436,6 +436,6 @@ class FatZombie extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.FatZombie.__eclids;
+        return __eclids;
     }
 }

@@ -61,13 +61,13 @@ class CrowManager extends Entity {
         var xCrow: Float;
         if (Std.random(2) == 0) {
             var viewport2: Viewport = this._level.viewport;
-            xCrow = viewport2.realX - viewport2.wid * 0.5 - en.CrowManager.xSpawnPadding;
+            xCrow = viewport2.realX - viewport2.wid * 0.5 - xSpawnPadding;
         } else {
             var viewport3: Viewport = this._level.viewport;
-            xCrow = viewport3.realX + viewport3.wid * 0.5 + en.CrowManager.xSpawnPadding;
+            xCrow = viewport3.realX + viewport3.wid * 0.5 + xSpawnPadding;
             dxCrow *= -1.0;
         }
-        var crowManagerYSpawnPadding: Int = en.CrowManager.ySpawnPadding;
+        var crowManagerYSpawnPadding: Int = ySpawnPadding;
         var yCrow: Float = this.hero.getCenterY() + Math.random() * crowManagerYSpawnPadding * (Std.random(2) * 2 - 1);
         var cyCrow: Int = Std.int(yCrow / 24.0);
         if (!this.collideRoomPlatforms(cyCrow) && !this.collideHeroPos(cyCrow)) {
@@ -107,6 +107,6 @@ class CrowManager extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.CrowManager.__eclids;
+        return __eclids;
     }
 }

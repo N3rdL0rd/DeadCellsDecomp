@@ -255,6 +255,6 @@ class KingSkin extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.KingSkin.__eclids;
+        return __eclids;
     }
 }

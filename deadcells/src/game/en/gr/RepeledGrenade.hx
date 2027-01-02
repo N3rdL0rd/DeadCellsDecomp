@@ -44,7 +44,7 @@ class RepeledGrenade extends en.Grenade {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.gr.RepeledGrenade.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onTrigger(): Void {

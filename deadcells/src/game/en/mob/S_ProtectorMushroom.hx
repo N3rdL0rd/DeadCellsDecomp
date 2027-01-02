@@ -936,6 +936,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.S_ProtectorMushroom.__eclids;
+        return __eclids;
     }
 }

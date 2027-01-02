@@ -478,6 +478,6 @@ class BatDasher extends en.mob.Bat {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.BatDasher.__eclids;
+        return __eclids;
     }
 }

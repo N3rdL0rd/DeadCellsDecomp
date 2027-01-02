@@ -228,6 +228,6 @@ class UnstableGround extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.UnstableGround.__eclids;
+        return __eclids;
     }
 }

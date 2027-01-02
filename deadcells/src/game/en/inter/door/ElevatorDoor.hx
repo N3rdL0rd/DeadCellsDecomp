@@ -88,6 +88,6 @@ class ElevatorDoor extends en.inter.Door {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.door.ElevatorDoor.__eclids;
+        return __eclids;
     }
 }

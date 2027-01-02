@@ -446,6 +446,6 @@ class Beheaded extends en.Hero {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.hero.Beheaded.__eclids;
+        return __eclids;
     }
 }

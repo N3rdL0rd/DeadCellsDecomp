@@ -251,6 +251,6 @@ class Bull extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Bull.__eclids;
+        return __eclids;
     }
 }

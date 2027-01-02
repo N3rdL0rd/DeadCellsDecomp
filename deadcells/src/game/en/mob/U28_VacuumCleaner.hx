@@ -181,7 +181,7 @@ class U28_VacuumCleaner extends en.Mob {
             this.spr.anim.registerTransition("AtkSpikes", "Idle", "AtkSpikesIdle", cast 1, null, null);
         }
         this.spr.anim.registerTransition("Land", "Idle", "Rise", 1.3, null, null);
-        en.mob.U28_VacuumCleaner.preloadGfx();
+        preloadGfx();
     }
 
     public override function setElite(disableEliteSkill: Bool): Void {
@@ -1347,6 +1347,6 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.U28_VacuumCleaner.__eclids;
+        return __eclids;
     }
 }

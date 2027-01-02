@@ -78,6 +78,6 @@ class Turret extends en.Active {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.Turret.__eclids;
+        return __eclids;
     }
 }

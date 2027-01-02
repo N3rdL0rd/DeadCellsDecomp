@@ -148,6 +148,6 @@ class RedTeleporter extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.RedTeleporter.__eclids;
+        return __eclids;
     }
 }

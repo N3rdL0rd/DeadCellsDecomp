@@ -12,10 +12,10 @@ import libs.misc.Tweenie.Tween;
 
 class CellFlask extends en.deco.Pendulum {
     public static var num: Int = 0;
-    public static var DP_ITEM: Int = en.deco.CellFlask.num++;
-    public static var DP_LIQU: Int = en.deco.CellFlask.num++;
-    public static var DP_FLASK: Int = en.deco.CellFlask.num++;
-    public static var DP_GLOW: Int = en.deco.CellFlask.num++;
+    public static var DP_ITEM: Int = num++;
+    public static var DP_LIQU: Int = num++;
+    public static var DP_FLASK: Int = num++;
+    public static var DP_GLOW: Int = num++;
     public static var tingleSounds: Array<hxd.res.Sound>;
     @:generated public static var __eclids: Array<Int> = [8566, 23585, 56110, 38538];
 
@@ -70,7 +70,7 @@ class CellFlask extends en.deco.Pendulum {
             var hSprite2: HSprite = this._level.slib.h_get(this.nameFlask, 0.5, 0.5);
             this.flask = hSprite2;
         }
-        this.cont.addChildAt(this.flask, en.deco.CellFlask.DP_FLASK);
+        this.cont.addChildAt(this.flask, DP_FLASK);
         if (this.invItem != null) {
             this.setItem(this.invItem);
         }
@@ -128,7 +128,7 @@ class CellFlask extends en.deco.Pendulum {
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(0.5 * t.height);
         this.item = new h2d.Bitmap(t, null);
-        this.cont.addChildAt(this.item, en.deco.CellFlask.DP_ITEM);
+        this.cont.addChildAt(this.item, DP_ITEM);
         var colorLiquid: String = "";
         var flip: Bool = false;
         var tier12: String = ii.getItemData().tier1Id.toString();
@@ -196,7 +196,7 @@ class CellFlask extends en.deco.Pendulum {
             var liquid: HSprite = this.liquid;
             liquid.scaleX = -1.0;
         }
-        this.cont.addChildAt(this.liquid, en.deco.CellFlask.DP_LIQU);
+        this.cont.addChildAt(this.liquid, DP_LIQU);
         var hSprite2: HSprite = Assets.fx.h_get("fioleGlow" + colorLiquid, 0.5, 0.5);
         this.glow = hSprite2;
         this.glow.blendMode = h2d.BlendMode.Add;
@@ -205,7 +205,7 @@ class CellFlask extends en.deco.Pendulum {
         var glow: HSprite = this.glow;
         var rotation: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
         glow.rotation = rotation;
-        this.cont.addChildAt(this.glow, en.deco.CellFlask.DP_GLOW);
+        this.cont.addChildAt(this.glow, DP_GLOW);
         this.isFree = false;
         this.dVItem = 15.0 + Math.random() * 15.0;
         this.dItem = 1.0 + Math.random();
@@ -249,11 +249,11 @@ class CellFlask extends en.deco.Pendulum {
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         super.initTingle(dir, fromHero);
-        if (en.deco.CellFlask.tingleSounds == null) {
-            en.deco.CellFlask.tingleSounds = [hxd.Res.sfx.env.chain_bottle1, hxd.Res.sfx.env.chain_bottle2, hxd.Res.sfx.env.chain_bottle3, hxd.Res.sfx.env.chain_bottle4];
+        if (tingleSounds == null) {
+            tingleSounds = [hxd.Res.sfx.env.chain_bottle1, hxd.Res.sfx.env.chain_bottle2, hxd.Res.sfx.env.chain_bottle3, hxd.Res.sfx.env.chain_bottle4];
         }
         if (fromHero) {
-            this._level.lAudio.playEventAt(en.deco.CellFlask.tingleSounds[Std.random(en.deco.CellFlask.tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
+            this._level.lAudio.playEventAt(tingleSounds[Std.random(tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
         }
     }
 
@@ -269,6 +269,6 @@ class CellFlask extends en.deco.Pendulum {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.CellFlask.__eclids;
+        return __eclids;
     }
 }

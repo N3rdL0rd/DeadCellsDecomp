@@ -34,18 +34,18 @@ class RandomWeaponSpawner extends Entity {
         this.tier = tier;
         this.baseSeed = seed;
         this.spawnDelayF = delayF;
-        if (en.inter.RandomWeaponSpawner.lootGen == null || this._level.map.infos.id.toString() != en.inter.RandomWeaponSpawner.lootGen.getLevelInfos().id.toString() || this._level.game.user != en.inter.RandomWeaponSpawner.lootGen.user) {
-            en.inter.RandomWeaponSpawner.lootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
+        if (lootGen == null || this._level.map.infos.id.toString() != lootGen.getLevelInfos().id.toString() || this._level.game.user != lootGen.user) {
+            lootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
         }
         this.allowSameItemKind = true;
-        var qualityLevelCount: Int = en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT;
+        var qualityLevelCount: Int = QUALITY_LEVEL_COUNT;
         var qualityProbabilities: Array<Float> = ([] : Array<Float>);
         if (qualityLevelCount > 0) {
             qualityProbabilities[qualityLevelCount - 1] = cast(null, Float);
         }
         this.qualityProbabilities = qualityProbabilities;
         var i2: Int = 0;
-        var qc: Int = en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT;
+        var qc: Int = QUALITY_LEVEL_COUNT;
         while (i2 < qc) {
             var i: Int = i2;
             i2++;
@@ -58,7 +58,7 @@ class RandomWeaponSpawner extends Entity {
     }
 
     public function setQualityProbabilities(probabilities: Array<Float>): Void {
-        if (en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT < probabilities.length) {
+        if (QUALITY_LEVEL_COUNT < probabilities.length) {
             tool.log.LogUtils.logError('Trying to set ${probabilities.length} quality probabilities instead of ${en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT}', cast { fileName: "src/en/inter/RandomWeaponSpawner.hx", lineNumber: 49, className: "en.inter.RandomWeaponSpawner", methodName: "setQualityProbabilities" });
             return;
         }
@@ -97,7 +97,7 @@ class RandomWeaponSpawner extends Entity {
         });
         var itemToSpawn: tool.InventItem = decisionHelper.getBest();
         if (itemToSpawn != null) {
-            en.inter.RandomWeaponSpawner.lootGen.finalizeItem(itemToSpawn, null, (null : level.Room), null);
+            lootGen.finalizeItem(itemToSpawn, null, (null : level.Room), null);
             this.applyQualities(itemToSpawn);
             var spawnedItem: en.inter.ItemDrop = en.inter.ItemDrop.spawn(this._level, this.cx, this.cy, itemToSpawn, true, inArmory);
             spawnedItem.setPosCase(spawnedItem.cx, spawnedItem.cy, this.xr, this.yr);
@@ -136,7 +136,7 @@ class RandomWeaponSpawner extends Entity {
                 newQual++;
             }
         }
-        en.inter.RandomWeaponSpawner.lootGen.upgradeAndRerollItem(item, newQual);
+        lootGen.upgradeAndRerollItem(item, newQual);
     }
 
     public function getTargetTier(tier: String): Dynamic {
@@ -190,6 +190,6 @@ class RandomWeaponSpawner extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.RandomWeaponSpawner.__eclids;
+        return __eclids;
     }
 }

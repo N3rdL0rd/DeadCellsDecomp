@@ -50,6 +50,6 @@ class BrBlueprint extends en.loot.Blueprint {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.BrBlueprint.__eclids;
+        return __eclids;
     }
 }

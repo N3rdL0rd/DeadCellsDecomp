@@ -51,6 +51,6 @@ class Rod extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Rod.__eclids;
+        return __eclids;
     }
 }

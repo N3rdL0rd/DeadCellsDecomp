@@ -325,7 +325,7 @@ class MobsGen {
         if (n == null) {
             n = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: "Max mobs per rooms:", icon: null, c: cast(n, Int) });
+        LAST_LOG.push({ str: "Max mobs per rooms:", icon: null, c: cast(n, Int) });
         for (map in this.maps) {
             for (r in (cast map.rooms : Array<Room>)) {
                 if (this.lInfos.id == Data.LevelKind.AncientTemple && !this.inStone && r.hasParents("ATInterRoom", false)) {
@@ -341,8 +341,8 @@ class MobsGen {
                     nRooms++;
                     var roomPfSize: Int = 0;
                     var roomPlatforms: Int = 0;
-                    for (p in level.MobsGen.parsePlatforms(map, r)) {
-                        if (p.wid < level.MobsGen.MIN_PLATFORM_WIDTH) {
+                    for (p in parsePlatforms(map, r)) {
+                        if (p.wid < MIN_PLATFORM_WIDTH) {
                             continue;
                         }
                         var genFlag: Null<Int> = null;
@@ -399,7 +399,7 @@ class MobsGen {
                     if (n6 == null) {
                         n6 = 16777215;
                     }
-                    level.MobsGen.LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n6, Int) });
+                    LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n6, Int) });
                     this.roomMaxMobs.set(r, Std.int((maxMobs > 0.0 ? maxMobs + 0.5 : (maxMobs < 0.0 ? maxMobs - 0.5 : 0.0))));
                 }
                 this.ltick();
@@ -430,7 +430,7 @@ class MobsGen {
             var totalMobCount3: Float = (minMobs < totalMobCount ? totalMobCount : minMobs);
             this.totalMobCount = totalMobCount3;
         }
-        level.MobsGen.LAST_MIN = Std.int(this.minMobs);
+        LAST_MIN = Std.int(this.minMobs);
         if (this.bonusTotalMobCount > 0) {
             this.totalMobCount += this.bonusTotalMobCount;
             var str3: String = libs.MLib.round(this.bonusTotalMobCount) + " max mobs bonus added to total";
@@ -438,9 +438,9 @@ class MobsGen {
             if (n8 == null) {
                 n8 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: Std.string(str3), icon: null, c: cast(n8, Int) });
+            LAST_LOG.push({ str: Std.string(str3), icon: null, c: cast(n8, Int) });
         }
-        level.MobsGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
         var str4: String = 'Platforms=${this.platforms.length} totalMobs=${libs.MLib.round(this.totalMobCount)} density=';
         var value3: Float = density * 100.0;
         var value4: Float;
@@ -455,20 +455,20 @@ class MobsGen {
         if (n9 == null) {
             n9 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: Std.string(str4 + value4 + "%"), icon: null, c: cast(n9, Int) });
+        LAST_LOG.push({ str: Std.string(str4 + value4 + "%"), icon: null, c: cast(n9, Int) });
         if (this.user.br_hasInfection()) {
             var n10: Null<Int> = 16742462;
             if (n10 == null) {
                 n10 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: "Mobs are infected in this level", icon: null, c: cast(n10, Int) });
+            LAST_LOG.push({ str: "Mobs are infected in this level", icon: null, c: cast(n10, Int) });
         }
-        level.MobsGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
         var n11: Null<Int> = 14527197;
         if (n11 == null) {
             n11 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: "Level path :", icon: null, c: cast(n11, Int) });
+        LAST_LOG.push({ str: "Level path :", icon: null, c: cast(n11, Int) });
     }
 
     public function filterAvailableMobs(m: Data.Level_mobs): Bool {
@@ -578,7 +578,7 @@ class MobsGen {
             if (n2 == null) {
                 n2 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: Std.string("ERROR: couldn't place single room mob " + m.mobId), icon: null, c: cast(n2, Int) });
+            LAST_LOG.push({ str: Std.string("ERROR: couldn't place single room mob " + m.mobId), icon: null, c: cast(n2, Int) });
             return false;
         }
         singleRoomsUsed.set(r.id, true);
@@ -587,7 +587,7 @@ class MobsGen {
         if (n3 == null) {
             n3 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n3, Int) });
+        LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n3, Int) });
         var value: Float = cast(this.roomMaxMobs.get(r), Int) * 0.66;
         var singleRoomRatio: Float = (m.singleRoomRatio < 0.0 ? 1.0 : m.singleRoomRatio);
         var value2: Float = value * singleRoomRatio;
@@ -613,7 +613,7 @@ class MobsGen {
         if (n4 == null) {
             n4 = 16777215;
         }
-        var lastLog: Array<LootLogLine> = cast level.MobsGen.LAST_LOG;
+        var lastLog: Array<LootLogLine> = cast LAST_LOG;
         lastLog.push({ str: Std.string(str3 + ((placed < n ? " (WARNING: " + (n - placed) + " missing)" : ""))), icon: mob, c: cast(n4, Int) });
         return true;
     }
@@ -714,7 +714,7 @@ class MobsGen {
         if (n3 == null) {
             n3 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: Std.string(logText), icon: mob, c: cast(n3, Int) });
+        LAST_LOG.push({ str: Std.string(logText), icon: mob, c: cast(n3, Int) });
         return true;
     }
 
@@ -738,7 +738,7 @@ class MobsGen {
             } else {
                 this.placeClassicMobs(m, quantitySum);
             }
-            level.MobsGen.LAST_LOG.push({ str: "", icon: null, c: 16777215 });
+            LAST_LOG.push({ str: "", icon: null, c: 16777215 });
         }
     }
 
@@ -756,7 +756,7 @@ class MobsGen {
 
     public function fillPlacementData(placedMobs: Array<MobPlacement>, levelMaxDist: Int): Int {
 	var realPlacedCount: Int = 0;
-	level.MobsGen.LAST_LOG.push({ str: Std.string(this.platforms.length + " platforms"), icon: null, c: 16777215 });
+	LAST_LOG.push({ str: Std.string(this.platforms.length + " platforms"), icon: null, c: 16777215 });
 	for (pf in this.platforms) {
 		Lib.shuffleArray((cast pf.mobs : Array<Dynamic>), this.rseed.random);
 		var idx: Int = 0;
@@ -869,9 +869,9 @@ class MobsGen {
         if (n2 == null) {
             n2 = 16777215;
         }
-        level.MobsGen.LAST_LOG.push({ str: Std.string("Required elites: " + n), icon: null, c: cast(n2, Int) });
+        LAST_LOG.push({ str: Std.string("Required elites: " + n), icon: null, c: cast(n2, Int) });
         var eliteSpots: Array<tool.CPoint> = new Array();
-        level.MobsGen.LAST_ELITES = 0;
+        LAST_ELITES = 0;
         while (n > 0) {
             var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast placedMobs : Array<Dynamic>));
             var m: MobPlacement;
@@ -968,10 +968,10 @@ class MobsGen {
                 if (n3 == null) {
                     n3 = 16777215;
                 }
-                level.MobsGen.LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n3, Int) });
+                LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n3, Int) });
                 m.m.elite = true;
                 eliteSpots.push(new tool.CPoint(m.m.cx, m.m.cy));
-                level.MobsGen.LAST_ELITES++;
+                LAST_ELITES++;
             }
             n--;
         }
@@ -1023,9 +1023,9 @@ class MobsGen {
                     if (n == null) {
                         n = 16777215;
                     }
-                    level.MobsGen.LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n, Int) });
+                    LAST_LOG.push({ str: Std.string(str2), icon: null, c: cast(n, Int) });
                     m.m.elite = true;
-                    level.MobsGen.LAST_ELITES++;
+                    LAST_ELITES++;
                 }
             }
         }
@@ -1088,12 +1088,12 @@ class MobsGen {
                                     mob.loots.push(LootType.InvItem(tool.InventItem.fromItem(m.itemId, null)));
                                 }
                                 r.mobs.push(mob);
-                                level.MobsGen.LAST_ELITES++;
+                                LAST_ELITES++;
                                 n = 12935935;
                                 if (n == null) {
                                     n = 16777215;
                                 }
-                                level.MobsGen.LAST_LOG.push({ str: Std.string('Elite Jail $id at $cx,$cy'), icon: null, c: cast(n, Int) });
+                                LAST_LOG.push({ str: Std.string('Elite Jail $id at $cx,$cy'), icon: null, c: cast(n, Int) });
                             case "ForcedMob":
                                 id = m.mobId;
                                 if (id == null) {
@@ -1110,7 +1110,7 @@ class MobsGen {
                                 }
                                 r.mobs.push(mob2);
                                 if (mob2.elite) {
-                                    level.MobsGen.LAST_ELITES++;
+                                    LAST_ELITES++;
                                 }
                                 if (m.dir != 0) {
                                     mob2.dir = m.dir;
@@ -1119,7 +1119,7 @@ class MobsGen {
                                 if (n2 == null) {
                                     n2 = 16777215;
                                 }
-                                level.MobsGen.LAST_LOG.push({ str: Std.string('Forced mob $id at $cx,$cy'), icon: null, c: cast(n2, Int) });
+                                LAST_LOG.push({ str: Std.string('Forced mob $id at $cx,$cy'), icon: null, c: cast(n2, Int) });
                             default:
                                 continue;
                         }
@@ -1136,16 +1136,16 @@ class MobsGen {
             if (n == null) {
                 n = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: "CHALLENGE MODE", icon: null, c: cast(n, Int) });
+            LAST_LOG.push({ str: "CHALLENGE MODE", icon: null, c: cast(n, Int) });
         }
         if (this.lInfos.group == Data.Level_group.Scoring) {
             var n2: Null<Int> = 65484;
             if (n2 == null) {
                 n2 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: "SCORING MODE", icon: null, c: cast(n2, Int) });
+            LAST_LOG.push({ str: "SCORING MODE", icon: null, c: cast(n2, Int) });
         }
-        level.MobsGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
         var avMobs: Array<MobGenInfos> = cast this.getAvailableMobs(extraMobs);
         this.placeMobsOnPlatforms(avMobs);
         var levelMaxDist: Int = this.getLevelMaxDist();
@@ -1173,7 +1173,7 @@ class MobsGen {
             if (n3 == null) {
                 n3 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: Std.string(str3), icon: null, c: cast(n3, Int) });
+            LAST_LOG.push({ str: Std.string(str3), icon: null, c: cast(n3, Int) });
         } else {
             var totalMobCount4: Float = this.totalMobCount;
             var str4: String = 'Placed=$realPlacedCount/${Std.int((totalMobCount4 > 0.0 ? totalMobCount4 + 0.5 : (totalMobCount4 < 0.0 ? totalMobCount4 - 0.5 : 0.0)))} (';
@@ -1193,10 +1193,10 @@ class MobsGen {
             if (n4 == null) {
                 n4 = 16777215;
             }
-            level.MobsGen.LAST_LOG.push({ str: Std.string(str5), icon: null, c: cast(n4, Int) });
+            LAST_LOG.push({ str: Std.string(str5), icon: null, c: cast(n4, Int) });
         }
-        level.MobsGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
-        level.MobsGen.LAST_TOTAL = realPlacedCount;
+        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+        LAST_TOTAL = realPlacedCount;
         this.eliteTransform(placedMobs, isChallenge);
         this.addElites(placedMobs);
         this.processRoomMarkers(levelMaxDist);

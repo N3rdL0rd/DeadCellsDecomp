@@ -147,7 +147,7 @@ class Magnet extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.Magnet.__eclids;
+        return __eclids;
     }
 
     public dynamic function onExplode(): Void {

@@ -19,7 +19,7 @@ class InternMerchant extends en.inter.Npc {
 
     public override function initGfx(): Void {
         super.initGfx();
-        if (en.inter.npc.InternMerchant.alter) {
+        if (alter) {
             super.initSprite(Assets.lib.get("atlas/merchantSmall.atlas"), "MerchantSmallIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
             this.spr.anim.registerStateAnim("MerchantSmallIdleFlip", 1, 0.2, () -> this.headFlip);
             this.spr.anim.registerStateAnim("MerchantSmallIdle", 0, 0.2, null);
@@ -28,8 +28,8 @@ class InternMerchant extends en.inter.Npc {
             this.spr.anim.registerStateAnim("MerchantSmall2IdleFlip", 1, 0.2, () -> this.headFlip);
             this.spr.anim.registerStateAnim("MerchantSmall2Idle", 0, 0.2, null);
         }
-        var internMerchantAlter: Bool = en.inter.npc.InternMerchant.alter;
-        en.inter.npc.InternMerchant.alter = !internMerchantAlter;
+        var internMerchantAlter: Bool = alter;
+        alter = !internMerchantAlter;
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -67,6 +67,6 @@ class InternMerchant extends en.inter.Npc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.InternMerchant.__eclids;
+        return __eclids;
     }
 }

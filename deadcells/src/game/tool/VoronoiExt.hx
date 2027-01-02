@@ -24,7 +24,7 @@ class VoronoiExt {
 
     public static function cellCentroid(c: h2d.col.Voronoi.Cell): h2d.col.Point {
         var pr: h2d.col.Point = new h2d.col.Point();
-        var area: Float = tool.VoronoiExt.cellArea(c);
+        var area: Float = cellArea(c);
         if (area == 0.0) {
             pr.x = c.point.x;
             pr.y = c.point.y;
@@ -78,7 +78,7 @@ class VoronoiExt {
                 point.x = x;
                 point.y = y;
             }
-            valid = tool.VoronoiExt.checkMinDist(points, epsilon);
+            valid = checkMinDist(points, epsilon);
         }
         if (!valid) {
             throw "could not generate a valid set of points";

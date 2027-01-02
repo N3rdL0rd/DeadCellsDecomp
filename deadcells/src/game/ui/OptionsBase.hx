@@ -1235,7 +1235,7 @@ class OptionsBase extends Process {
                     }
                 }
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                if (((controller2.isPressed(GameAction.CANCEL)) : Bool)) {
+                if ((controller2.isPressed(GameAction.CANCEL))) {
                     var cd3 = this.cd;
                     cd3.setF("waitingForMapping", 5.0, true, null);
                     subs[this.curSubKeyboard].icon.alpha = 1.0;

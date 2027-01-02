@@ -61,6 +61,6 @@ class SuspendedLight extends en.deco.SuspendedCage {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.SuspendedLight.__eclids;
+        return __eclids;
     }
 }

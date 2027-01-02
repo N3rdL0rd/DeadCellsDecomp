@@ -17,7 +17,7 @@ class AttackUtils {
     }
 
     public static function createFromDot(target: Entity, baseDmg: Dynamic, type: DamageType): tool.atk.AttackData {
-        var a: tool.atk.AttackData = (target._team != target._level.teamHero ? tool.atk.AttackUtils.createFromHero(pr.Game.ME.hero, baseDmg, 1) : tool.atk.AttackData._create(null, baseDmg, null));
+        var a: tool.atk.AttackData = (target._team != target._level.teamHero ? createFromHero(pr.Game.ME.hero, baseDmg, 1) : tool.atk.AttackData._create(null, baseDmg, null));
         a.addTag(7);
         a.addTag(8);
         a.addTag(9);
@@ -32,7 +32,7 @@ class AttackUtils {
     public static function createFromCollector(source: en.mob.boss.Collector, baseDmg: Dynamic, tier: Null<Int>): tool.atk.AttackData {
         var baseDmg2: Float = Const.toFloat(baseDmg);
         baseDmg = Const.scaleCollectorBossDamage(baseDmg2);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(source, baseDmg, tier);
+        var a: tool.atk.AttackData = createFromMob(source, baseDmg, tier);
         if (source != null && source._level.game.isTraining()) {
             a.dmgMultiplier /= Const.scaleMobValueToTier(1, 26);
         }
@@ -52,7 +52,7 @@ class AttackUtils {
     }
 
     public static function createFromHeroItem(source: Entity, item: tool.InventItem, baseDmg: Dynamic): tool.atk.AttackData {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(source, baseDmg, source.getRelevantTierFor(item));
+        var a: tool.atk.AttackData = createFromHero(source, baseDmg, source.getRelevantTierFor(item));
         a.useItemAffixes(item);
         a.dmgMultiplier += item.getDamageBonus();
         a.sourceItem = item;
@@ -61,7 +61,7 @@ class AttackUtils {
 
     public static function createFromHeroWeapon(w: tool.Weapon, forcedSkillInf: Data.Weapon_strikeChain): tool.atk.AttackData {
         var skillInf: Data.Weapon_strikeChain = (forcedSkillInf == null ? w.curSkillInf : forcedSkillInf);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(w.owner, skillInf.power, w.owner.getRelevantTierFor(w.item));
+        var a: tool.atk.AttackData = createFromHero(w.owner, skillInf.power, w.owner.getRelevantTierFor(w.item));
         a.breachBonus = skillInf.breachBonus;
         var lockCtrlAfter: Float = (skillInf.dynamicCharge == Data.Weapon_strikeChain_dynamicCharge.None ? skillInf.lockCtrlAfter : 0.0);
         a.targetFreezeCast = lockCtrlAfter;
@@ -87,7 +87,7 @@ class AttackUtils {
     }
 
     public static function createFromHeroActive(source: en.Active, baseDmg: Dynamic): tool.atk.AttackData {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(source, baseDmg, Std.int((source.brutalityTier + source.survivalTier + source.tacticTier) / 3.0));
+        var a: tool.atk.AttackData = createFromHero(source, baseDmg, Std.int((source.brutalityTier + source.survivalTier + source.tacticTier) / 3.0));
         a.setTag(14, source.item.hasTag("Ranged"));
         a.useItemAffixes(source.item);
         a.dmgMultiplier += source.item.getDamageBonus();
@@ -95,7 +95,7 @@ class AttackUtils {
     }
 
     public static function createFromHeroGrenade(source: en.gr.GrenadeSkill, baseDmg: Dynamic): tool.atk.AttackData {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(source, baseDmg, Std.int((source.brutalityTier + source.survivalTier + source.tacticTier) / 3.0));
+        var a: tool.atk.AttackData = createFromHero(source, baseDmg, Std.int((source.brutalityTier + source.survivalTier + source.tacticTier) / 3.0));
         a.setTag(14, source.item.hasTag("Ranged"));
         a.setTag(24, true);
         a.useItemAffixes(source.item);
@@ -111,32 +111,32 @@ class AttackUtils {
     }
 
     public static function createFromHeroAndHit(source: Entity, baseDmg: Dynamic, tier: Null<Int>, target: Entity): tool.atk.AttackData {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(source, baseDmg, tier);
-        tool.atk.AttackUtils.hit(a, target);
+        var a: tool.atk.AttackData = createFromHero(source, baseDmg, tier);
+        hit(a, target);
         return a;
     }
 
     public static function createFromMobAndHit(source: Entity, baseDmg: Dynamic, tier: Null<Int>, target: Entity): tool.atk.AttackData {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(source, baseDmg, tier);
-        tool.atk.AttackUtils.hit(a, target);
+        var a: tool.atk.AttackData = createFromMob(source, baseDmg, tier);
+        hit(a, target);
         return a;
     }
 
     public static function hit(atk: tool.atk.AttackData, target: Entity): Void {
-        tool.atk.AttackUtils.hitInit(atk, target);
+        hitInit(atk, target);
         var atkTarget: tool.atk.AttackTarget = target.attackTarget;
         if (atkTarget.shouldMissEarly(atk)) {
             atk.hitResult = HitResult.Miss;
             target.onAttackMissedEarly(atk);
             return;
         }
-        tool.atk.AttackUtils.preAttack(atk, target);
-        tool.atk.AttackUtils.updateAffixes(atk, target);
-        tool.atk.AttackUtils.updateHitResult(atk, target);
-        tool.atk.AttackUtils.updateDamages(atk, target);
-        tool.atk.AttackUtils.preHitResultUpdate(atk, target);
-        tool.atk.AttackUtils.applyHitResult(atk, target);
-        tool.atk.AttackUtils.postHitResultUpdate(atk, target);
+        preAttack(atk, target);
+        updateAffixes(atk, target);
+        updateHitResult(atk, target);
+        updateDamages(atk, target);
+        preHitResultUpdate(atk, target);
+        applyHitResult(atk, target);
+        postHitResultUpdate(atk, target);
     }
 
     public static function hitInit(atk: tool.atk.AttackData, target: Entity): Void {
@@ -225,9 +225,9 @@ class AttackUtils {
         }
         atk.dmgBonusMul = dmgBonusMul;
         atk.dmgScaledAdd = dmgScaledAdd;
-        atk.finalDmg = tool.atk.AttackUtils.computeFinalDmg(atk, dmg, finalDmgCap);
+        atk.finalDmg = computeFinalDmg(atk, dmg, finalDmgCap);
         atk.finalDmg -= Math.ceil(atkTarget.computeDamageNegation(atk));
-        atk.finalMissedDmg = tool.atk.AttackUtils.computeFinalDmg(atk, missedDmg, finalDmgCap);
+        atk.finalMissedDmg = computeFinalDmg(atk, missedDmg, finalDmgCap);
     }
 
     public static function computeFinalDmg(atk: tool.atk.AttackData, dmg: Float, dmgCap: Float): Int {

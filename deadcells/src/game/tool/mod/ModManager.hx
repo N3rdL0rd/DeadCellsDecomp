@@ -15,14 +15,14 @@ class ModManager {
     public var workshopTest: Bool;
 
     public function new(_originalPak: hxd.fmt.pak.FileSystem) {
-        if (tool.mod.ModManager.instance != null) {
+        if (instance != null) {
             throw "Only one instance of the pak file system should be created";
         }
         if (_originalPak == null) {
             throw "Cannot initialize the mod manager with a null pak";
         }
         this.originalPak = _originalPak;
-        tool.mod.ModManager.instance = this;
+        instance = this;
         this.modStates = new Array();
         this.workshopTest = false;
         hxd.res.Resource.LIVE_UPDATE = true;

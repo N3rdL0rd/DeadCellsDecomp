@@ -94,6 +94,6 @@ class CollectorAddDoor extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.CollectorAddDoor.__eclids;
+        return __eclids;
     }
 }

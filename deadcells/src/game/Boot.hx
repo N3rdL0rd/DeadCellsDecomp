@@ -38,16 +38,16 @@ class Boot extends hxd.App {
 
     public static function tryRender(): Void {
         var d: Float = Sys.time() - hxd.Timer.lastTimeStamp;
-        if (Boot.ME != null && d > 0.04) {
-            Boot.ME.forceRender();
-            Boot.prevDelta = Math.NaN;
+        if (ME != null && d > 0.04) {
+            ME.forceRender();
+            prevDelta = Math.NaN;
         } else {
-            Boot.prevDelta = d;
+            prevDelta = d;
         }
     }
 
     public static function exit(): Bool {
-        var shouldExit: Bool = Boot.ME.onExit();
+        var shouldExit: Bool = ME.onExit();
         if (!shouldExit) {
             return false;
         }
@@ -56,8 +56,8 @@ class Boot extends hxd.App {
     }
 
     public static function onLoadingEnd(): Void {
-        if (Boot.returnToMainMenuAfterLoading && Boot.ME != null) {
-            Boot.returnToMainMenuAfterLoadingNextFrame = true;
+        if (returnToMainMenuAfterLoading && ME != null) {
+            returnToMainMenuAfterLoadingNextFrame = true;
         }
     }
 
@@ -144,9 +144,9 @@ class Boot extends hxd.App {
 
     public static function main(): Void {
         tool.DLC.installMaskCacheDirty = true;
-        Boot.initLogSystem();
-        Boot.initRes();
-        Boot.initXboxGdk();
+        initLogSystem();
+        initRes();
+        initXboxGdk();
         tool.ErrorHandler.init();
         hxd.System.allowTimeout = true;
         var args: Array<String> = Sys.args();
@@ -156,7 +156,7 @@ class Boot extends hxd.App {
                 hasCustomArg = true;
             }
         }
-        Boot.initPlatform(args);
+        initPlatform(args);
         Achievements.init();
         if (args[0] != "--workshop" && args[1] != "--workshop") {
             if (args[0] == "--workshop-test" || args[1] == "--workshop-test") {
@@ -180,7 +180,7 @@ class Boot extends hxd.App {
         this.initSound();
         hxd.Window.getInstance().onClose = this.onExit;
         hxd.Window.getInstance().window.title = "Dead Cells";
-        Boot.ME = this;
+        ME = this;
         this.controller = new tool.Controller(this.s2d);
         this.controller.onPadDisabled = this.onPadDisabled;
         this.controller.onChange = this.onControllerChange;
@@ -197,7 +197,7 @@ class Boot extends hxd.App {
         haxe.Timer.delay(this.endInit, 0);
         this.frameProfiler = new tool.FrameProfiler();
         haxe.MainLoop.add(this.frameProfiler.afterPresent, 16777215);
-        Boot.logClientInfos();
+        logClientInfos();
     }
 
     public function initConsoles(): Void {
@@ -299,10 +299,10 @@ class Boot extends hxd.App {
     }
 
     public override function update(dt: Float): Void {
-        if (Boot.returnToMainMenuAfterLoadingNextFrame) {
-            Boot.ME.returnToMainMenu();
-            Boot.returnToMainMenuAfterLoading = false;
-            Boot.returnToMainMenuAfterLoadingNextFrame = false;
+        if (returnToMainMenuAfterLoadingNextFrame) {
+            ME.returnToMainMenu();
+            returnToMainMenuAfterLoading = false;
+            returnToMainMenuAfterLoadingNextFrame = false;
         }
         var tmod: Float = hxd.Timer.dt * hxd.Timer.wantedFPS;
         this.delayer.update(tmod);
@@ -332,7 +332,7 @@ class Boot extends hxd.App {
         if (bufferedOutput != null) {
             bufferedOutput.saveLogs();
         }
-        if (Boot.isInForceRender) {
+        if (isInForceRender) {
             return false;
         }
         if (Main.ME != null && !Main.ME.onExit()) {
@@ -343,7 +343,7 @@ class Boot extends hxd.App {
     }
 
     public function forceRender(): Void {
-        Boot.isInForceRender = true;
+        isInForceRender = true;
         hxd.Timer.update();
         this.s2d.setElapsedTime(hxd.Timer.dt);
         h3d.Engine.CURRENT.render(this);
@@ -351,6 +351,6 @@ class Boot extends hxd.App {
         hxd.System.setLoop(null);
         hxd.System.mainLoop();
         hxd.System.setLoop(realLoop);
-        Boot.isInForceRender = false;
+        isInForceRender = false;
     }
 }

@@ -49,10 +49,10 @@ class CDBManager {
 
     public function new(_originalPak: hxd.fmt.pak.FileSystem) {
         this.linesIgnored = ([] : Array<String>);
-        if (tool.mod.CDBManager.instance != null) {
+        if (instance != null) {
             throw "Nope : Singleton";
         }
-        tool.mod.CDBManager.instance = this;
+        instance = this;
         this.originalPak = _originalPak;
     }
 

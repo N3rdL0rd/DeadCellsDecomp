@@ -1705,6 +1705,6 @@ class Owl extends en.Pet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.pet.Owl.__eclids;
+        return __eclids;
     }
 }

@@ -969,6 +969,6 @@ class TimedItem extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.TimedItem.__eclids;
+        return __eclids;
     }
 }

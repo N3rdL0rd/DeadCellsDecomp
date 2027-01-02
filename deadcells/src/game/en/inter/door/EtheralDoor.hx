@@ -607,6 +607,6 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.door.EtheralDoor.__eclids;
+        return __eclids;
     }
 }

@@ -68,6 +68,6 @@ class PrisonBatCine extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.PrisonBatCine.__eclids;
+        return __eclids;
     }
 }

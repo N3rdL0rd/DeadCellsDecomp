@@ -73,6 +73,6 @@ class ScoringLimit extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.ScoringLimit.__eclids;
+        return __eclids;
     }
 }

@@ -32,8 +32,8 @@ class TrainingWeaponSpawner extends en.Interactive {
         this.color = Main.ME.options.getTierColor(tier);
         this.hei = 31.200000000000003;
         this.isActivated = false;
-        if (en.inter.TrainingWeaponSpawner.lootGen == null) {
-            en.inter.TrainingWeaponSpawner.lootGen = new level.LootGen(lvl.game.user, [lvl.map], lvl.map.seed, lvl.game.data.tierDistribution, lvl.game.hero, false, true);
+        if (lootGen == null) {
+            lootGen = new level.LootGen(lvl.game.user, [lvl.map], lvl.map.seed, lvl.game.data.tierDistribution, lvl.game.hero, false, true);
         }
     }
 
@@ -140,9 +140,9 @@ class TrainingWeaponSpawner extends en.Interactive {
         var inventItem: tool.InventItem = tool.InventItem.fromItem(item, null);
         if (inventItem != null) {
             if (this.weaponLegendary) {
-                en.inter.TrainingWeaponSpawner.lootGen.finalizeLegendaryItem(inventItem, this.weaponLevel, true, null, null);
+                lootGen.finalizeLegendaryItem(inventItem, this.weaponLevel, true, null, null);
             } else {
-                en.inter.TrainingWeaponSpawner.lootGen.finalizeItem(inventItem, this.weaponLevel, true, null, null);
+                lootGen.finalizeItem(inventItem, this.weaponLevel, true, null, null);
             }
             var i: Int = 0;
             var weaponQuality: Int = this.weaponQuality;
@@ -171,6 +171,6 @@ class TrainingWeaponSpawner extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.TrainingWeaponSpawner.__eclids;
+        return __eclids;
     }
 }

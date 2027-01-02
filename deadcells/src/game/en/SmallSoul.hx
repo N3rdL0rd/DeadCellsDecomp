@@ -271,6 +271,6 @@ class SmallSoul extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.SmallSoul.__eclids;
+        return __eclids;
     }
 }

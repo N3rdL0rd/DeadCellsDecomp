@@ -22,6 +22,6 @@ class DookuRockBig extends en.bu.DookuRock {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.DookuRockBig.__eclids;
+        return __eclids;
     }
 }

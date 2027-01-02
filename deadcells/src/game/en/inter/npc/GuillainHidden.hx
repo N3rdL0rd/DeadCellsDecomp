@@ -50,6 +50,6 @@ class GuillainHidden extends en.inter.Npc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.GuillainHidden.__eclids;
+        return __eclids;
     }
 }

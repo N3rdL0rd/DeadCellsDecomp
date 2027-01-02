@@ -753,6 +753,6 @@ class AnathemaProjectile extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.AnathemaProjectile.__eclids;
+        return __eclids;
     }
 }

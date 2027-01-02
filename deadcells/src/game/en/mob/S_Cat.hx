@@ -62,7 +62,7 @@ class S_Cat extends en.pet.PetMob {
         }
         super.init();
         this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_spawn, null, null, null);
-        en.mob.S_Cat.heroHasCatAttached = this.attached;
+        heroHasCatAttached = this.attached;
     }
 
     public override function initGfx(): Void {
@@ -528,10 +528,10 @@ class S_Cat extends en.pet.PetMob {
         } else {
             flag = true;
         }
-        if (!flag && this.canAttach() && !en.mob.S_Cat.heroHasCatAttached) {
+        if (!flag && this.canAttach() && !heroHasCatAttached) {
             this._level.lAudio.playEvent(hxd.Res.sfx.weapon.purpleDLC_cat_onShoulders, null, null, null);
             this.attached = true;
-            en.mob.S_Cat.heroHasCatAttached = true;
+            heroHasCatAttached = true;
             this.trackParent();
             this._level.fx.teleportArrival(this.getFootX(), this.getCenterY(), 0.5, 11270835);
             return;
@@ -540,7 +540,7 @@ class S_Cat extends en.pet.PetMob {
 
     public function detach(): Void {
         this.attached = false;
-        en.mob.S_Cat.heroHasCatAttached = false;
+        heroHasCatAttached = false;
     }
 
     public function trackParent(): Void {
@@ -1765,6 +1765,6 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.S_Cat.__eclids;
+        return __eclids;
     }
 }

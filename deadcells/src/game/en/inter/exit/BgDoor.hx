@@ -443,6 +443,6 @@ class BgDoor extends en.inter.Exit {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.exit.BgDoor.__eclids;
+        return __eclids;
     }
 }

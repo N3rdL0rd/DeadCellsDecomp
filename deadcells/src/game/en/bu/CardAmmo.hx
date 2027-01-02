@@ -24,7 +24,7 @@ class CardAmmo extends en.loot.Ammo {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.CardAmmo.__eclids;
+        return __eclids;
     }
 
     public override dynamic function doCustomUpdate(): Void {

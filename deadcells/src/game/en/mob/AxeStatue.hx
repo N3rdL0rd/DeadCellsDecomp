@@ -449,6 +449,6 @@ class AxeStatue extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.AxeStatue.__eclids;
+        return __eclids;
     }
 }

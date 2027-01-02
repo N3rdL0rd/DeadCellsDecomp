@@ -730,7 +730,7 @@ class ReplaceItemWithDual extends Process {
             }
             if (flag7) {
                 var niDesc2: NewItemDesc = this.niDesc;
-                if ((((niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height)) : Bool)) {
+                if (((niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height))) {
                     var scrollableContent2: h2d.Layers = niDesc2.scrollableContent;
                     var y: Float = scrollableContent2.y - Std.int(niDesc2.pixelScale * 5.0);
                     scrollableContent2.y = y;
@@ -745,7 +745,7 @@ class ReplaceItemWithDual extends Process {
                     }
                 }
                 var niBisDesc2: NewItemDesc = this.niBisDesc;
-                if ((((niBisDesc2.scrollableMask == null ? false : niBisDesc2.scrollableContentHeight > niBisDesc2.scrollableMask.height)) : Bool)) {
+                if (((niBisDesc2.scrollableMask == null ? false : niBisDesc2.scrollableContentHeight > niBisDesc2.scrollableMask.height))) {
                     var scrollableContent5: h2d.Layers = niBisDesc2.scrollableContent;
                     var y2: Float = scrollableContent5.y - Std.int(niBisDesc2.pixelScale * 5.0);
                     scrollableContent5.y = y2;
@@ -760,7 +760,7 @@ class ReplaceItemWithDual extends Process {
                     }
                 }
                 var liDesc2: NewItemDesc = this.liDesc;
-                if ((((liDesc2.scrollableMask == null ? false : liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height)) : Bool)) {
+                if (((liDesc2.scrollableMask == null ? false : liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height))) {
                     var scrollableContent8: h2d.Layers = liDesc2.scrollableContent;
                     var y3: Float = scrollableContent8.y - Std.int(liDesc2.pixelScale * 5.0);
                     scrollableContent8.y = y3;
@@ -775,7 +775,7 @@ class ReplaceItemWithDual extends Process {
                     }
                 }
                 var riDesc2: NewItemDesc = this.riDesc;
-                if ((((riDesc2.scrollableMask == null ? false : riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height)) : Bool)) {
+                if (((riDesc2.scrollableMask == null ? false : riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height))) {
                     var scrollableContent11: h2d.Layers = riDesc2.scrollableContent;
                     var y4: Float = scrollableContent11.y - Std.int(riDesc2.pixelScale * 5.0);
                     scrollableContent11.y = y4;
@@ -806,7 +806,7 @@ class ReplaceItemWithDual extends Process {
             }
             if (flag8) {
                 var niDesc3: NewItemDesc = this.niDesc;
-                if ((((niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height)) : Bool)) {
+                if (((niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height))) {
                     var scrollableContent14: h2d.Layers = niDesc3.scrollableContent;
                     var y5: Float = scrollableContent14.y + Std.int(niDesc3.pixelScale * 5.0);
                     scrollableContent14.y = y5;
@@ -821,7 +821,7 @@ class ReplaceItemWithDual extends Process {
                     }
                 }
                 var niBisDesc3: NewItemDesc = this.niBisDesc;
-                if ((((niBisDesc3.scrollableMask == null ? false : niBisDesc3.scrollableContentHeight > niBisDesc3.scrollableMask.height)) : Bool)) {
+                if (((niBisDesc3.scrollableMask == null ? false : niBisDesc3.scrollableContentHeight > niBisDesc3.scrollableMask.height))) {
                     var scrollableContent17: h2d.Layers = niBisDesc3.scrollableContent;
                     var y6: Float = scrollableContent17.y + Std.int(niBisDesc3.pixelScale * 5.0);
                     scrollableContent17.y = y6;
@@ -836,7 +836,7 @@ class ReplaceItemWithDual extends Process {
                     }
                 }
                 var liDesc3: NewItemDesc = this.liDesc;
-                if ((((liDesc3.scrollableMask == null ? false : liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height)) : Bool)) {
+                if (((liDesc3.scrollableMask == null ? false : liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height))) {
                     var scrollableContent20: h2d.Layers = liDesc3.scrollableContent;
                     var y7: Float = scrollableContent20.y + Std.int(liDesc3.pixelScale * 5.0);
                     scrollableContent20.y = y7;
@@ -851,7 +851,7 @@ class ReplaceItemWithDual extends Process {
                     }
                 }
                 var riDesc3: NewItemDesc = this.riDesc;
-                if ((((riDesc3.scrollableMask == null ? false : riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height)) : Bool)) {
+                if (((riDesc3.scrollableMask == null ? false : riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height))) {
                     var scrollableContent23: h2d.Layers = riDesc3.scrollableContent;
                     var y8: Float = scrollableContent23.y + Std.int(riDesc3.pixelScale * 5.0);
                     scrollableContent23.y = y8;
@@ -873,7 +873,7 @@ class ReplaceItemWithDual extends Process {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
                 if (this.curDesc == null) {
                     var controller12: tool.Controller.ControllerAccess = this.controller;
-                    var liDesc: NewItemDesc = (((controller12.isPressedDir(GameAction.LEFT)) : Bool) ? this.liDesc : this.riDesc);
+                    var liDesc: NewItemDesc = ((controller12.isPressedDir(GameAction.LEFT)) ? this.liDesc : this.riDesc);
                     this.select(liDesc, false);
                 } else {
                     var isPressedDir3: Bool = this.curDesc == this.liDesc && this.controller.isPressedDir(GameAction.RIGHT);
@@ -919,11 +919,11 @@ class ReplaceItemWithDual extends Process {
                     var item: tool.InventItem = this.item;
                     itemData = (item.getItemData());
                     var n9: Int = (itemData.group != Data.Item_group.Melee && itemData.group != Data.Item_group.Ranged && itemData.group != Data.Item_group.Shield ? 21 : 20);
-                    if (((controller5.isPressed(n9)) : Bool)) {
+                    if ((controller5.isPressed(n9))) {
                         this.onSwap();
                     } else {
                         var controller6: tool.Controller.ControllerAccess = this.controller;
-                        if (((controller6.isPressed(GameAction.CANCEL)) : Bool)) {
+                        if ((controller6.isPressed(GameAction.CANCEL))) {
                             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                             SynergyUIHandler.resetIncludedAndExcluded();
                             this.closing = true;

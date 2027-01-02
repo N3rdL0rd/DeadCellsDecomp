@@ -56,23 +56,23 @@ class Save {
     }
 
     public static function copy(slotFrom: Int, slotTo: Int): Void {
-        var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(slotFrom));
+        var bytes: haxe.io.Bytes = tool.File.getBytes(fileName(slotFrom));
         if (bytes != null) {
-            tool.File.saveBytes(tool.Save.fileName(slotTo), bytes);
+            tool.File.saveBytes(fileName(slotTo), bytes);
         }
     }
 
     public static function save(u: User, onlyGameData: Bool): Void {
-        tool.File.saveBytes(tool.Save.fileName(null), tool.Save.genSave(u, onlyGameData));
+        tool.File.saveBytes(fileName(null), genSave(u, onlyGameData));
     }
 
     public static function tryLoad(): User {
         hxbit.Serializer.resetCounters();
-        var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
+        var bytes: haxe.io.Bytes = tool.File.getBytes(fileName(null));
         if (bytes == null) {
             return null;
         }
-        var s: User = tool.Save.readSave(bytes);
+        var s: User = readSave(bytes);
         if (s == null) {
             return null;
         }
@@ -146,26 +146,26 @@ class Save {
     }
 
     public static function canUseCurrent(): Bool {
-        if (!tool.File.exists(tool.Save.fileName(null))) {
+        if (!tool.File.exists(fileName(null))) {
             return true;
         }
-        var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
-        var h: SaveHeader = (bytes == null ? null : tool.Save.readHeader(bytes));
-        return tool.Save.canUseSave(bytes, h);
+        var bytes: haxe.io.Bytes = tool.File.getBytes(fileName(null));
+        var h: SaveHeader = (bytes == null ? null : readHeader(bytes));
+        return canUseSave(bytes, h);
     }
 
     public static function gameExists(): Bool {
-        if (!tool.File.exists(tool.Save.fileName(null))) {
+        if (!tool.File.exists(fileName(null))) {
             return false;
         }
-        var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
+        var bytes: haxe.io.Bytes = tool.File.getBytes(fileName(null));
         if (bytes != null) {
-            var h = tool.Save.readHeader(bytes);
+            var h = readHeader(bytes);
             if (h != null) {
-                if (h.flags & 2 != 0 && tool.Save.shouldLoadGame(h)) {
+                if (h.flags & 2 != 0 && shouldLoadGame(h)) {
                     return true;
                 }
-                return h.flags & 4 != 0 && tool.Save.shouldLoadGameData(h);
+                return h.flags & 4 != 0 && shouldLoadGameData(h);
             }
             return false;
         }
@@ -173,12 +173,12 @@ class Save {
     }
 
     public static function getSavedBuildDate(): String {
-        if (!tool.File.exists(tool.Save.fileName(null))) {
+        if (!tool.File.exists(fileName(null))) {
             return null;
         }
-        var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
+        var bytes: haxe.io.Bytes = tool.File.getBytes(fileName(null));
         if (bytes != null) {
-            var h = tool.Save.readHeader(bytes);
+            var h = readHeader(bytes);
             if (h != null) {
                 return h.buildDate;
             }
@@ -188,31 +188,31 @@ class Save {
     }
 
     public static function hasHomunculus(): Null<Bool> {
-        if (tool.Save.HAS_SLOT_WITH_HOMUNCULUS == null) {
-            tool.Save.HAS_SLOT_WITH_HOMUNCULUS = false;
-            var slots = tool.Save.listSlots(true);
+        if (HAS_SLOT_WITH_HOMUNCULUS == null) {
+            HAS_SLOT_WITH_HOMUNCULUS = false;
+            var slots = listSlots(true);
             for (s in slots) {
                 if (s != null && s.user != null && s.user.itemMeta != null && s.user.itemMeta.hasPermanentItem("HomKey")) {
-                    tool.Save.HAS_SLOT_WITH_HOMUNCULUS = true;
+                    HAS_SLOT_WITH_HOMUNCULUS = true;
                     break;
                 }
             }
         }
-        return tool.Save.HAS_SLOT_WITH_HOMUNCULUS;
+        return HAS_SLOT_WITH_HOMUNCULUS;
     }
 
     public static function listSlots(includeUser: Bool = false): Array<SaveSlot> {
     var slots: Array<SaveSlot> = [];
     var startIndex: Int = 0;
     for (i in startIndex...tool.Save.NUM_SLOTS) {
-        var f: String = tool.Save.fileName(i < 0 ? null : i);
+        var f: String = fileName(i < 0 ? null : i);
         var exists: Bool = tool.File.exists(f);
         var bytes: haxe.io.Bytes = exists ? tool.File.getBytes(f) : null;
-        var h: SaveHeader = bytes == null ? null : tool.Save.readHeader(bytes);
+        var h: SaveHeader = bytes == null ? null : readHeader(bytes);
         var newSlot: SaveSlot = {
             index: i,
             exists: bytes != null,
-            usable: tool.Save.canUseSave(bytes, h),
+            usable: canUseSave(bytes, h),
             header: h,
             lastChange: null,
             versionNumber: null,
@@ -227,25 +227,25 @@ class Save {
             }
             var data: haxe.io.Bytes = haxe.zip.Uncompress.run(bytes.sub(h.hsize, bytes.length - h.hsize), null);
             if (h.flags & 8 != 0) {
-                var chunkPos: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_Date);
+                var chunkPos: Int = getPosition(data, h, tool.SaveContent.S_Date);
                 var timestamp: Float = data.getDouble(chunkPos);
                 newSlot.lastChange = Date.fromTime(timestamp * 1000.0);
             }
             if (h.flags & 128 != 0) {
-                var chunkPos: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_VersionNumber);
+                var chunkPos: Int = getPosition(data, h, tool.SaveContent.S_VersionNumber);
                 newSlot.versionNumber = data.getFloat(chunkPos);
             }
             if (newSlot.versionNumber == null) {
-                newSlot.versionNumber = tool.Save.guessVersionNumber(h);
+                newSlot.versionNumber = guessVersionNumber(h);
             }
             if (h.flags & 256 != 0) {
-                var chunkPos: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_DLCMask);
+                var chunkPos: Int = getPosition(data, h, tool.SaveContent.S_DLCMask);
                 newSlot.dlcMask = data.getInt32(chunkPos);
             }
-            if (includeUser && h.flags & 1 != 0 && tool.Save.shouldLoadUser(h)) {
+            if (includeUser && h.flags & 1 != 0 && shouldLoadUser(h)) {
                 var s: hxbit.Serializer = new hxbit.Serializer();
                 s.refs = new haxe.ds.IntMap<Dynamic>();
-                s.beginLoad(data, tool.Save.getPosition(data, h, tool.SaveContent.S_User));
+                s.beginLoad(data, getPosition(data, h, tool.SaveContent.S_User));
                 newSlot.user = cast(s.getKnownRef(User));
                 if (newSlot.user != null) {
                     newSlot.user.onReload();
@@ -260,7 +260,7 @@ class Save {
 }
 
     public static function delete(slot: Null<Int>): Void {
-        tool.File.delete(tool.Save.fileName(slot));
+        tool.File.delete(fileName(slot));
     }
 
     public static function syncGameData(user: User, data: tool.GameData, game: pr.Game): Void {
@@ -283,12 +283,12 @@ class Save {
         s.addKnownRef(user.mainGameData);
         s.addKnownRef(user.mainGameData.sUser);
         user.prepareSave();
-        tool.Save.save(user, true);
+        save(user, true);
     }
 
     public static function genSave(user: User, onlyGameData: Bool): haxe.io.Bytes {
         if (user != null && user.itemMeta != null && user.itemMeta.hasPermanentItem("HomKey")) {
-            tool.Save.HAS_SLOT_WITH_HOMUNCULUS = true;
+            HAS_SLOT_WITH_HOMUNCULUS = true;
         }
         var chunks: haxe.ds.EnumValueMap<Dynamic,haxe.io.Bytes> = new haxe.ds.EnumValueMap<Dynamic,haxe.io.Bytes>();
         var s: hxbit.Serializer = new hxbit.Serializer();
@@ -378,7 +378,7 @@ class Save {
             }
             var flags2: Int = flags | 1 << Type.enumIndex(chunkID);
             flags = flags2;
-            if (!tool.Save.isDataChunk(chunkID)) {
+            if (!isDataChunk(chunkID)) {
                 throw "not a data chunk: " + Std.string(chunkID);
             }
             var length: Int;
@@ -392,20 +392,20 @@ class Save {
             (@:privateAccess payload.__add((@:privateAccess chunk.b), 0, chunk.length));
         }
         var header: SaveHeader = { version: GitVersion.HASH, buildDate: GitVersion.BUILD_DATE, flags: flags, hsize: 0 };
-        return tool.Save.packData(payload.getBytes(), header);
+        return packData(payload.getBytes(), header);
     }
 
     public static function packData(data: haxe.io.Bytes, header: SaveHeader): haxe.io.Bytes {
         var hsign: Int = 9;
         var dataz: haxe.io.Bytes = haxe.zip.Compress.run(data, hsign);
         var b: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
-        hsign = tool.Save.HSIGN;
+        hsign = HSIGN;
         if ((@:privateAccess b.size) < (@:privateAccess b.pos) + 4) {
             (@:privateAccess b.__expand(0));
         }
         (@:privateAccess b.b).setI32((@:privateAccess b.pos), hsign);
         @:privateAccess b.pos += 4;
-        hsign = tool.Save.CURRENT_FORMAT;
+        hsign = CURRENT_FORMAT;
         if ((@:privateAccess b.pos) == (@:privateAccess b.size)) {
             (@:privateAccess b.__expand(0));
         }
@@ -445,18 +445,18 @@ class Save {
     }
 
     public static function shouldLoadUser(header: SaveHeader): Bool {
-        return header.buildDate >= tool.Save.MIN_BUILD_DATE_COMPAT && header.buildDate <= GitVersion.BUILD_DATE;
+        return header.buildDate >= MIN_BUILD_DATE_COMPAT && header.buildDate <= GitVersion.BUILD_DATE;
     }
 
     public static function shouldLoadGame(header: SaveHeader): Bool {
-        if (tool.Save.dbgNeverLoad()) {
+        if (dbgNeverLoad()) {
             return false;
         }
-        return header.version == GitVersion.HASH || tool.Save.dbgForceLoad();
+        return header.version == GitVersion.HASH || dbgForceLoad();
     }
 
     public static function shouldLoadGameData(header: SaveHeader): Bool {
-        if (header.buildDate >= tool.Save.GAMEDATA_MIN_BUILD_DATE_COMPAT && GitVersion.BUILD_DATE >= header.buildDate) {
+        if (header.buildDate >= GAMEDATA_MIN_BUILD_DATE_COMPAT && GitVersion.BUILD_DATE >= header.buildDate) {
             return header.flags & 32 == 0 || header.version == GitVersion.HASH;
         }
         return false;
@@ -478,13 +478,13 @@ class Save {
 
     public static function readHeader(bytes: haxe.io.Bytes): SaveHeader {
         var p: Int = 0;
-        if (bytes.getInt32(p) != tool.Save.HSIGN) {
+        if (bytes.getInt32(p) != HSIGN) {
             return null;
         }
         p += 4;
         var format_: Int = bytes.get(p);
         p++;
-        if (format_ != tool.Save.CURRENT_FORMAT) {
+        if (format_ != CURRENT_FORMAT) {
             return null;
         }
         var sha1: haxe.io.Bytes = bytes.sub(p, 20);
@@ -510,7 +510,7 @@ class Save {
         var enumIndex: Int = Type.enumIndex(part);
         for (i in 0...enumIndex) {
             var p: tool.SaveContent = Type.createEnumIndex(tool.SaveContent, i, null);
-            if (!tool.Save.isDataChunk(p) || header.flags & 1 << Type.enumIndex(p) == 0) {
+            if (!isDataChunk(p) || header.flags & 1 << Type.enumIndex(p) == 0) {
                 continue;
             }
             var int: Int = bytes.getInt32(pos);
@@ -520,33 +520,33 @@ class Save {
     }
 
     public static function readSave(bytes: haxe.io.Bytes): User {
-        var header = tool.Save.readHeader(bytes);
+        var header = readHeader(bytes);
         if (header == null) {
             return null;
         }
-        if (!tool.Save.canUseSave(bytes, header)) {
+        if (!canUseSave(bytes, header)) {
             return null;
         }
         var data: haxe.io.Bytes = haxe.zip.Uncompress.run(bytes.sub(header.hsize, bytes.length - header.hsize), null);
-        if (!tool.Save.shouldLoadUser(header)) {
+        if (!shouldLoadUser(header)) {
             return null;
         }
         var user: User = null;
         var readUser: (Void -> Void) = () -> {
         var s: hxbit.Serializer = new hxbit.Serializer();
         s.refs = new haxe.ds.IntMap<Dynamic>();
-        var position: Int = tool.Save.getPosition(data, header, tool.SaveContent.S_User);
+        var position: Int = getPosition(data, header, tool.SaveContent.S_User);
         s.beginLoad(data, position);
         var ref: User = s.getKnownRef(User);
         user = ref;
         s.endLoad();
         return;
     };
-        if (header.flags & 2 != 0 && tool.Save.shouldLoadGame(header)) {
+        if (header.flags & 2 != 0 && shouldLoadGame(header)) {
             readUser();
             var s: hxbit.Serializer = new hxbit.Serializer();
             s.refs = new haxe.ds.IntMap<Dynamic>();
-            s.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_Game));
+            s.beginLoad(data, getPosition(data, header, tool.SaveContent.S_Game));
             var c1: Class<Dynamic> = pr.Game;
             var ref2: pr.Game = s.getKnownRef(c1);
             user.mainGame = ref2;
@@ -554,10 +554,10 @@ class Save {
             if (user.mainGame != null) {
                 user.mainGame.user = user;
             }
-            if (header.flags & 4 != 0 && tool.Save.shouldLoadGameData(header)) {
+            if (header.flags & 4 != 0 && shouldLoadGameData(header)) {
                 var s: hxbit.Serializer = new hxbit.Serializer();
                 s.refs = new haxe.ds.IntMap<Dynamic>();
-                s.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_UserAndGameData));
+                s.beginLoad(data, getPosition(data, header, tool.SaveContent.S_UserAndGameData));
                 var c2: Class<Dynamic> = User;
                 var u2: User = s.getKnownRef(c2);
                 var c3: Class<Dynamic> = tool.GameData;
@@ -569,11 +569,11 @@ class Save {
             user.onReload();
             return user;
         }
-        if (header.flags & 4 != 0 && tool.Save.shouldLoadGameData(header)) {
+        if (header.flags & 4 != 0 && shouldLoadGameData(header)) {
             try {
                 var s: hxbit.Serializer = new hxbit.Serializer();
                 s.refs = new haxe.ds.IntMap<Dynamic>();
-                s.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_UserAndGameData));
+                s.beginLoad(data, getPosition(data, header, tool.SaveContent.S_UserAndGameData));
                 var c4: Class<Dynamic> = User;
                 var loaded: User = s.getKnownRef(c4);
                 user = loaded;
@@ -607,9 +607,9 @@ class Save {
         shortBHash = shortBHash | bhash.get(1) << 16;
         shortBHash = shortBHash | bhash.get(2) << 8;
         shortBHash = shortBHash | bhash.get(3);
-        var oldVersionTableLength: Int = tool.Save.oldVersionTable.length;
+        var oldVersionTableLength: Int = oldVersionTable.length;
         for (i in 0...oldVersionTableLength) {
-            for (oldVersionHash in (cast tool.Save.oldVersionTable[i] : Array<Int>)) {
+            for (oldVersionHash in (cast oldVersionTable[i] : Array<Int>)) {
                 if (oldVersionHash == shortBHash) {
                     return (i : Float);
                 }

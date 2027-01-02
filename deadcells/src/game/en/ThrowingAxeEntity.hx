@@ -388,6 +388,6 @@ class ThrowingAxeEntity extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ThrowingAxeEntity.__eclids;
+        return __eclids;
     }
 }

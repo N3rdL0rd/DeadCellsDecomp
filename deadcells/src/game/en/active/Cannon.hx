@@ -216,6 +216,6 @@ class Cannon extends en.active.Turret {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.Cannon.__eclids;
+        return __eclids;
     }
 }

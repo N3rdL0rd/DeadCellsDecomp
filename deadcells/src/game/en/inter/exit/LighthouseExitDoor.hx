@@ -62,6 +62,6 @@ class LighthouseExitDoor extends en.inter.exit.RockDoor {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.exit.LighthouseExitDoor.__eclids;
+        return __eclids;
     }
 }

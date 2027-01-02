@@ -67,6 +67,6 @@ class PulleyAttachPoint extends en.inter.PressurePlate {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.PulleyAttachPoint.__eclids;
+        return __eclids;
     }
 }

@@ -150,6 +150,6 @@ class Gift extends en.Interactive {
 	}
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.Gift.__eclids;
+        return __eclids;
     }
 }

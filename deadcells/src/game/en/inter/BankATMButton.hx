@@ -126,6 +126,6 @@ class BankATMButton extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.BankATMButton.__eclids;
+        return __eclids;
     }
 }

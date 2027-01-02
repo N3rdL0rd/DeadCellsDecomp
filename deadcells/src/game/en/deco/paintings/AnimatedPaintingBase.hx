@@ -26,6 +26,6 @@ class AnimatedPaintingBase extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.paintings.AnimatedPaintingBase.__eclids;
+        return __eclids;
     }
 }

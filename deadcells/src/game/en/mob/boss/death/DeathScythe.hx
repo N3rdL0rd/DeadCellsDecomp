@@ -306,7 +306,7 @@ class DeathScythe extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.death.DeathScythe.__eclids;
+        return __eclids;
     }
 
     public dynamic function onHit(e: Entity, a: tool.atk.AttackData): Void {

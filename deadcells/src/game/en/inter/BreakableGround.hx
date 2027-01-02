@@ -389,6 +389,6 @@ class BreakableGround extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.BreakableGround.__eclids;
+        return __eclids;
     }
 }

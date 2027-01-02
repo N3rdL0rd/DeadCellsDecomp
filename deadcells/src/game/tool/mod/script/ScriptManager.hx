@@ -6,10 +6,10 @@ import level.struct.ModedLevel;
 class ScriptManager {
     public static var instance(get, never): tool.mod.script.ScriptManager;
     public static function get_instance(): tool.mod.script.ScriptManager {
-        if (tool.mod.script.ScriptManager.privateInstance == null) {
-            tool.mod.script.ScriptManager.privateInstance = new tool.mod.script.ScriptManager();
+        if (privateInstance == null) {
+            privateInstance = new tool.mod.script.ScriptManager();
         }
-        return tool.mod.script.ScriptManager.privateInstance;
+        return privateInstance;
     }
 
     public var struct: tool.mod.script.StructInterpreter;

@@ -17,14 +17,14 @@ class ModEventManager extends Process {
         this.onHeroDies = new tool.mod.Event();
         this.onHeroEnteredExitRoom = new tool.mod.Event();
         super(null);
-        pr.ModEventManager.instance = this;
+        instance = this;
     }
 
     public static function get_instance(): pr.ModEventManager {
-        if (pr.ModEventManager.p_Instance == null) {
-            pr.ModEventManager.p_Instance = new pr.ModEventManager();
+        if (p_Instance == null) {
+            p_Instance = new pr.ModEventManager();
         }
-        return pr.ModEventManager.p_Instance;
+        return p_Instance;
     }
 
     public static var p_Instance: pr.ModEventManager;

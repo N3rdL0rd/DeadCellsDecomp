@@ -97,25 +97,25 @@ class SlicePart extends Entity {
     }
 
     public function generateSliceMask(): h3d.mat.Texture {
-        var p: hxd.Pixels = hxd.Pixels.alloc(en.SlicePart.SLICE_MASK_WID, en.SlicePart.SLICE_MASK_HEI, hxd.PixelFormat.BGRA);
+        var p: hxd.Pixels = hxd.Pixels.alloc(SLICE_MASK_WID, SLICE_MASK_HEI, hxd.PixelFormat.BGRA);
         if (this.isUnderSliceLine == null) {
             this.isUnderSliceLine = (y, x) -> y >= x;
         }
-        var wid: Int = en.SlicePart.SLICE_MASK_WID;
+        var wid: Int = SLICE_MASK_WID;
         var i: Int = 0;
         while (i < wid) {
             var x: Int = i;
             i++;
             var i: Int = 0;
-            var hei: Int = en.SlicePart.SLICE_MASK_HEI;
+            var hei: Int = SLICE_MASK_HEI;
             while (i < hei) {
                 var y: Int = i;
                 i++;
                 var isUnderSliceLine: Bool = (this.inverted ? !this.isUnderSliceLine(y, x) : this.isUnderSliceLine(y, x));
                 if (isUnderSliceLine) {
-                    p.setPixel(x, y, en.SlicePart.VISIBLE_COLOR);
+                    p.setPixel(x, y, VISIBLE_COLOR);
                 } else {
-                    p.setPixel(x, y, en.SlicePart.HIDE_COLOR);
+                    p.setPixel(x, y, HIDE_COLOR);
                 }
             }
         }
@@ -159,6 +159,6 @@ class SlicePart extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.SlicePart.__eclids;
+        return __eclids;
     }
 }

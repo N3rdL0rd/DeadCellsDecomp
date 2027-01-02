@@ -191,6 +191,6 @@ class ConditionalZDoor extends en.inter.ZDoor {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.zdoor.ConditionalZDoor.__eclids;
+        return __eclids;
     }
 }

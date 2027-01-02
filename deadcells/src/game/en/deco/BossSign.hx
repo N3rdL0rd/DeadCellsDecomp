@@ -47,6 +47,6 @@ class BossSign extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.BossSign.__eclids;
+        return __eclids;
     }
 }

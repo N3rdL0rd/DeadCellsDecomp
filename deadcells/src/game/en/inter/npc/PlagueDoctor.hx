@@ -109,6 +109,6 @@ class PlagueDoctor extends en.inter.Npc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.PlagueDoctor.__eclids;
+        return __eclids;
     }
 }

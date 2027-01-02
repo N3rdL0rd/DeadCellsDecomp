@@ -145,7 +145,7 @@ class FlyingCrow extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this.dy = Math.cos((pr.Game.ME.ftime + this.syncGroup) * en.mob.FlyingCrow.flyingSpeedFactor) * en.mob.FlyingCrow.flyingMagnitude;
+        this.dy = Math.cos((pr.Game.ME.ftime + this.syncGroup) * flyingSpeedFactor) * flyingMagnitude;
     }
 
     public override function onDie(): Void {
@@ -167,6 +167,6 @@ class FlyingCrow extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.FlyingCrow.__eclids;
+        return __eclids;
     }
 }

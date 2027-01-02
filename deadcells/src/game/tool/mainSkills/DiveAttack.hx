@@ -21,7 +21,7 @@ class DiveAttack extends tool.HeroMainSkill {
 
     public override function init(): Void {
         super.init();
-        this.heightIgnored = tool.mainSkills.DiveAttack.DEFAULT_HEIGHT_IGNORED;
+        this.heightIgnored = DEFAULT_HEIGHT_IGNORED;
         this.hero.heroSignals.touchSignal.add(this.onOwnerTouch, null, null, null);
         this.hero.heroSignals.landSignal.add(this.onOwnerLand, null, null, null);
     }
@@ -525,14 +525,14 @@ class DiveAttack extends tool.HeroMainSkill {
 
     public override function onEnd(): Void {
         super.onEnd();
-        this.heightIgnored = tool.mainSkills.DiveAttack.DEFAULT_HEIGHT_IGNORED;
+        this.heightIgnored = DEFAULT_HEIGHT_IGNORED;
         this.hero.removeAllAffects(11);
         this.hero.ignoreGround = null;
     }
 
     public override function onCancel(): Void {
         super.onCancel();
-        this.heightIgnored = tool.mainSkills.DiveAttack.DEFAULT_HEIGHT_IGNORED;
+        this.heightIgnored = DEFAULT_HEIGHT_IGNORED;
         this.hero.removeAllAffects(11);
         this.hero.ignoreGround = null;
         this.hero.heroSignals.diveCanceledSignal.dispatch();

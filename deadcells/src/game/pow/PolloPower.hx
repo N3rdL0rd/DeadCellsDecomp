@@ -649,6 +649,6 @@ class PolloPower extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return pow.PolloPower.__eclids;
+        return __eclids;
     }
 }

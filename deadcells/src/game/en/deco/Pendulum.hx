@@ -212,6 +212,6 @@ class Pendulum extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.Pendulum.__eclids;
+        return __eclids;
     }
 }

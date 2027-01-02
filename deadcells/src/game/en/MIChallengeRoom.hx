@@ -223,6 +223,6 @@ class MIChallengeRoom extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.MIChallengeRoom.__eclids;
+        return __eclids;
     }
 }

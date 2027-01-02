@@ -242,6 +242,6 @@ class TriggeredPF extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.TriggeredPF.__eclids;
+        return __eclids;
     }
 }

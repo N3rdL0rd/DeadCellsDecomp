@@ -271,6 +271,6 @@ class CureMachine extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.CureMachine.__eclids;
+        return __eclids;
     }
 }

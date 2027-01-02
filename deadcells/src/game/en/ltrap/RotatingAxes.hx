@@ -526,6 +526,6 @@ class RotatingAxes extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.RotatingAxes.__eclids;
+        return __eclids;
     }
 }

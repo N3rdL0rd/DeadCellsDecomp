@@ -555,6 +555,6 @@ class NecromantForceField extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.NecromantForceField.__eclids;
+        return __eclids;
     }
 }

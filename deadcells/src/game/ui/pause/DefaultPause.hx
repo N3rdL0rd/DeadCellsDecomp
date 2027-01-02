@@ -2901,7 +2901,7 @@ class DefaultPause extends Pause {
         }
         if (!this.cd.has("lock") && this.controller != null) {
             var isPressedDir: Bool;
-            isPressedDir = this.curOptionId < this.options.length - 1 ? ((this.controller.isDownDir(GameAction.RIGHT)) : Bool)
+            isPressedDir = this.curOptionId < this.options.length - 1 ? (this.controller.isDownDir(GameAction.RIGHT))
                 && !this.cd.has("moveLock") : this.controller.isPressedDir(GameAction.RIGHT);
             if (isPressedDir) {
                 {
@@ -2937,7 +2937,7 @@ class DefaultPause extends Pause {
                 var cd3: Cooldown = this.cd;
                 cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
-            var isPressedDir2: Bool = this.curOptionId > 0 ? ((this.controller.isDownDir(GameAction.LEFT)) : Bool)
+            var isPressedDir2: Bool = this.curOptionId > 0 ? (this.controller.isDownDir(GameAction.LEFT))
                 && !this.cd.has("moveLock") : this.controller.isPressedDir(GameAction.LEFT);
             if (isPressedDir2) {
                 {
@@ -2975,7 +2975,7 @@ class DefaultPause extends Pause {
             }
             var controller16: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller16.isDownDir(GameAction.DOWN);
-            var notIsDownDir: Bool = !isDownDir && !((this.controller.isDownDir(GameAction.UP)) : Bool);
+            var notIsDownDir: Bool = !isDownDir && !(this.controller.isDownDir(GameAction.UP));
             if (notIsDownDir) {
                 this.cd.unset("fast");
             }
@@ -2993,7 +2993,7 @@ class DefaultPause extends Pause {
             }
             if (flag2) {
                 var weaLeft2: NewItemDesc = this.weaLeft;
-                if ((((weaLeft2.scrollableMask == null ? false : weaLeft2.scrollableContentHeight > weaLeft2.scrollableMask.height)) : Bool)) {
+                if (((weaLeft2.scrollableMask == null ? false : weaLeft2.scrollableContentHeight > weaLeft2.scrollableMask.height))) {
                     var scrollableContent2: h2d.Layers = weaLeft2.scrollableContent;
                     var y3: Float = scrollableContent2.y - Std.int(weaLeft2.pixelScale * 5.0);
                     scrollableContent2.y = y3;
@@ -3008,7 +3008,7 @@ class DefaultPause extends Pause {
                     }
                 }
                 var weaRight2: NewItemDesc = this.weaRight;
-                if ((((weaRight2.scrollableMask == null ? false : weaRight2.scrollableContentHeight > weaRight2.scrollableMask.height)) : Bool)) {
+                if (((weaRight2.scrollableMask == null ? false : weaRight2.scrollableContentHeight > weaRight2.scrollableMask.height))) {
                     var scrollableContent5: h2d.Layers = weaRight2.scrollableContent;
                     var y4: Float = scrollableContent5.y - Std.int(weaRight2.pixelScale * 5.0);
                     scrollableContent5.y = y4;
@@ -3023,7 +3023,7 @@ class DefaultPause extends Pause {
                     }
                 }
                 var skillLeft2: NewItemDesc = this.skillLeft;
-                if ((((skillLeft2.scrollableMask == null ? false : skillLeft2.scrollableContentHeight > skillLeft2.scrollableMask.height)) : Bool)) {
+                if (((skillLeft2.scrollableMask == null ? false : skillLeft2.scrollableContentHeight > skillLeft2.scrollableMask.height))) {
                     var scrollableContent8: h2d.Layers = skillLeft2.scrollableContent;
                     var y5: Float = scrollableContent8.y - Std.int(skillLeft2.pixelScale * 5.0);
                     scrollableContent8.y = y5;
@@ -3038,7 +3038,7 @@ class DefaultPause extends Pause {
                     }
                 }
                 var skillRight2: NewItemDesc = this.skillRight;
-                if ((((skillRight2.scrollableMask == null ? false : skillRight2.scrollableContentHeight > skillRight2.scrollableMask.height)) : Bool)) {
+                if (((skillRight2.scrollableMask == null ? false : skillRight2.scrollableContentHeight > skillRight2.scrollableMask.height))) {
                     var scrollableContent11: h2d.Layers = skillRight2.scrollableContent;
                     var y6: Float = scrollableContent11.y - Std.int(skillRight2.pixelScale * 5.0);
                     scrollableContent11.y = y6;
@@ -3053,7 +3053,7 @@ class DefaultPause extends Pause {
                     }
                 }
                 var amulet2: NewItemDesc = this.amulet;
-                if ((((amulet2.scrollableMask == null ? false : amulet2.scrollableContentHeight > amulet2.scrollableMask.height)) : Bool)) {
+                if (((amulet2.scrollableMask == null ? false : amulet2.scrollableContentHeight > amulet2.scrollableMask.height))) {
                     var scrollableContent14: h2d.Layers = amulet2.scrollableContent;
                     var y7: Float = scrollableContent14.y - Std.int(amulet2.pixelScale * 5.0);
                     scrollableContent14.y = y7;
@@ -3082,7 +3082,7 @@ class DefaultPause extends Pause {
             }
             if (flag3) {
                 var weaLeft3: NewItemDesc = this.weaLeft;
-                if ((((weaLeft3.scrollableMask == null ? false : weaLeft3.scrollableContentHeight > weaLeft3.scrollableMask.height)) : Bool)) {
+                if (((weaLeft3.scrollableMask == null ? false : weaLeft3.scrollableContentHeight > weaLeft3.scrollableMask.height))) {
                     var scrollableContent17: h2d.Layers = weaLeft3.scrollableContent;
                     var y8: Float = scrollableContent17.y + Std.int(weaLeft3.pixelScale * 5.0);
                     scrollableContent17.y = y8;
@@ -3097,7 +3097,7 @@ class DefaultPause extends Pause {
                     }
                 }
                 var weaRight3: NewItemDesc = this.weaRight;
-                if ((((weaRight3.scrollableMask == null ? false : weaRight3.scrollableContentHeight > weaRight3.scrollableMask.height)) : Bool)) {
+                if (((weaRight3.scrollableMask == null ? false : weaRight3.scrollableContentHeight > weaRight3.scrollableMask.height))) {
                     var scrollableContent20: h2d.Layers = weaRight3.scrollableContent;
                     var y9: Float = scrollableContent20.y + Std.int(weaRight3.pixelScale * 5.0);
                     scrollableContent20.y = y9;
@@ -3112,7 +3112,7 @@ class DefaultPause extends Pause {
                     }
                 }
                 var skillLeft3: NewItemDesc = this.skillLeft;
-                if ((((skillLeft3.scrollableMask == null ? false : skillLeft3.scrollableContentHeight > skillLeft3.scrollableMask.height)) : Bool)) {
+                if (((skillLeft3.scrollableMask == null ? false : skillLeft3.scrollableContentHeight > skillLeft3.scrollableMask.height))) {
                     var scrollableContent23: h2d.Layers = skillLeft3.scrollableContent;
                     var y10: Float = scrollableContent23.y + Std.int(skillLeft3.pixelScale * 5.0);
                     scrollableContent23.y = y10;
@@ -3127,7 +3127,7 @@ class DefaultPause extends Pause {
                     }
                 }
                 var skillRight3: NewItemDesc = this.skillRight;
-                if ((((skillRight3.scrollableMask == null ? false : skillRight3.scrollableContentHeight > skillRight3.scrollableMask.height)) : Bool)) {
+                if (((skillRight3.scrollableMask == null ? false : skillRight3.scrollableContentHeight > skillRight3.scrollableMask.height))) {
                     var scrollableContent26: h2d.Layers = skillRight3.scrollableContent;
                     var y11: Float = scrollableContent26.y + Std.int(skillRight3.pixelScale * 5.0);
                     scrollableContent26.y = y11;
@@ -3142,7 +3142,7 @@ class DefaultPause extends Pause {
                     }
                 }
                 var amulet3: NewItemDesc = this.amulet;
-                if ((((amulet3.scrollableMask == null ? false : amulet3.scrollableContentHeight > amulet3.scrollableMask.height)) : Bool)) {
+                if (((amulet3.scrollableMask == null ? false : amulet3.scrollableContentHeight > amulet3.scrollableMask.height))) {
                     var scrollableContent29: h2d.Layers = amulet3.scrollableContent;
                     var y12: Float = scrollableContent29.y + Std.int(amulet3.pixelScale * 5.0);
                     scrollableContent29.y = y12;
@@ -3158,7 +3158,7 @@ class DefaultPause extends Pause {
                 }
             }
             var controller21: tool.Controller.ControllerAccess = this.controller;
-            if (((controller21.isDown(GameAction.UI_SWAP_BP)) : Bool)) {
+            if ((controller21.isDown(GameAction.UI_SWAP_BP))) {
                 this.startSwapBackpack();
             }
             var controller5: tool.Controller.ControllerAccess = this.controller;

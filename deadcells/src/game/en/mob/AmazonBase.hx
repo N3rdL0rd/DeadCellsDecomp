@@ -133,10 +133,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             var glow = {
                 inner: glowInnerColor2,
                 outer: this.infos.glowOuterColor,
-                key: (en.mob.AmazonBase.FLASK_GLOW_KEY : Null<Int>)
+                key: (FLASK_GLOW_KEY : Null<Int>)
             };
             var glowInnerColor3: Int = cast(this.infos.glowInnerColor, Int);
-            var colorsData: Array<GlowKeyParams> = [glow, { inner: glowInnerColor3, outer: this.infos.glowOuterColor, key: en.mob.AmazonBase.FFOOFF_GLOW_KEY }];
+            var colorsData: Array<GlowKeyParams> = [glow, { inner: glowInnerColor3, outer: this.infos.glowOuterColor, key: FFOOFF_GLOW_KEY }];
             super.setGlowDatas(colorsData, null);
         }
     }
@@ -1236,6 +1236,6 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.AmazonBase.__eclids;
+        return __eclids;
     }
 }

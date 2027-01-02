@@ -427,6 +427,6 @@ class Knight extends en.inter.Npc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.Knight.__eclids;
+        return __eclids;
     }
 }

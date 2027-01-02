@@ -324,6 +324,6 @@ class FlyingShooter extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.FlyingShooter.__eclids;
+        return __eclids;
     }
 }

@@ -101,6 +101,6 @@ class TimeKeeperShuriken extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.TimeKeeperShuriken.__eclids;
+        return __eclids;
     }
 }

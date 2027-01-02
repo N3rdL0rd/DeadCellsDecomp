@@ -377,6 +377,6 @@ class RockDoor extends en.inter.Exit {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.exit.RockDoor.__eclids;
+        return __eclids;
     }
 }

@@ -18,6 +18,6 @@ class Deco extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Deco.__eclids;
+        return __eclids;
     }
 }

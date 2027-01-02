@@ -1259,7 +1259,7 @@ class BubbleShieldPower extends Power {
                 } else {
                     carrier2 = a.source;
                 }
-                pow.BubbleShieldPower.createCounterBullet(owner3, item5, a, (cast carrier2 : en.Bullet));
+                createCounterBullet(owner3, item5, a, (cast carrier2 : en.Bullet));
             }
         }
         var aSourceAlive: Bool;

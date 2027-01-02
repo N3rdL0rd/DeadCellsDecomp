@@ -99,7 +99,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         this.state = 1;
         this._level.fx.challengeDoorBraseroChange(this.getFootX(), this.getFootY() - 84.0, 979350);
         FlashLight.create(this._level, this.getFootX(), this.getFootY() - 84.0, 979350, 120.0, 1.5, null, null);
-        this.pText.textColor = en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR;
+        this.pText.textColor = DEF_TEXT_COLOR;
         this.frozenLabelValue = this.pText.text;
     }
 
@@ -151,7 +151,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
                     var spriteTextTarget = this.pText;
                     var spriteTextValue = Std.string(Std.string(n));
                     spriteTextTarget.text = spriteTextValue;
-                    this.pText.textColor = en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR;
+                    this.pText.textColor = DEF_TEXT_COLOR;
                 }
             case Timed(_):
                 this.updateTimer();
@@ -318,7 +318,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         switch (type) {
             case Timed(mins):
                 this.pText.text = Lang.ftime(mins * 60.0, null, null);
-                this.pText.textColor = en.inter.zdoor.ChallengeZDoor.DEF_TEXT_COLOR;
+                this.pText.textColor = DEF_TEXT_COLOR;
             default:
         }
     }
@@ -378,6 +378,6 @@ class ChallengeZDoor extends en.inter.ZDoor {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.zdoor.ChallengeZDoor.__eclids;
+        return __eclids;
     }
 }

@@ -16,7 +16,7 @@ class Achievements {
     public static var achievementManager: IAchievementManager;
 
     public static function init(): Void {
-        Achievements.initManager();
+        initManager();
     }
 
     public static function getAchievementIDfromLevelID(id: String): EAchievement {
@@ -108,18 +108,18 @@ class Achievements {
         if (pr.Game.ME != null && pr.Game.ME.isTraining()) {
             return;
         }
-        if (Achievements.achievementManager == null) {
+        if (achievementManager == null) {
             return;
         }
-        if (showLog && Achievements.achievementManager.shouldDisplayInGameNotification() && !Achievements.achievementManager.isUnlocked(id)) {
-            Achievements.displayInGameAchievementNotification(id);
+        if (showLog && achievementManager.shouldDisplayInGameNotification() && !achievementManager.isUnlocked(id)) {
+            displayInGameAchievementNotification(id);
         }
-        Achievements.achievementManager.unlock(id);
+        achievementManager.unlock(id);
     }
 
     public static function hasAchievement(id: EAchievement): Bool {
-        if (Achievements.achievementManager != null) {
-            return Achievements.achievementManager.isUnlocked(id);
+        if (achievementManager != null) {
+            return achievementManager.isUnlocked(id);
         }
         return false;
     }
@@ -127,11 +127,11 @@ class Achievements {
     public static function initManager(): Void {
         var achievementsMapping: haxe.ds.EnumValueMap<Dynamic,Dynamic> = new haxe.ds.EnumValueMap<Dynamic,Dynamic>();
         var achievementsData: AchievementsData = null;
-        Achievements.achievementManager = Achievements.createAchievementManager();
-        if (Achievements.achievementManager == null) {
+        achievementManager = createAchievementManager();
+        if (achievementManager == null) {
             return;
         }
-        var configFilePath: String = Achievements.achievementManager.getConfigResourceName();
+        var configFilePath: String = achievementManager.getConfigResourceName();
         if (configFilePath != null) {
             achievementsData = tool.utils.ResourceUtils.parseJsonFile(configFilePath);
         }
@@ -144,7 +144,7 @@ class Achievements {
                 achievementsMapping.set(enumObject, Type.enumConstructor(enumObject));
             }
         }
-        Achievements.achievementManager.init(achievementsMapping);
+        achievementManager.init(achievementsMapping);
     }
 
     public static function createAchievementManager(): IAchievementManager {

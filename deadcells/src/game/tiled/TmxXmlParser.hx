@@ -8,7 +8,7 @@ class TmxXmlParser {
     public static var tileLayerFormatHelp: String = ("Please make sure that your .tmx file's Tile Layer Format is set to \"Base64 (zlib compressed)\".\n" + "To check this, open \"Map -> Map Properties...\" in Tiled.");
 
     public static function parseRes(tmxRes: hxd.res.Resource, objectTypes: haxe.ds.StringMap<haxe.ds.StringMap<String>>): tiled.Tmx {
-        return tiled.TmxXmlParser.parseTmx(tmxRes.entry.getBytes(), "res" + "/" + tmxRes.entry.path, objectTypes);
+        return parseTmx(tmxRes.entry.getBytes(), "res" + "/" + tmxRes.entry.path, objectTypes);
     }
 
     public static function parseTmx(tmxBytes: haxe.io.Bytes, tmxPath: String, objectTypes: haxe.ds.StringMap<haxe.ds.StringMap<String>>): tiled.Tmx {
@@ -21,18 +21,18 @@ class TmxXmlParser {
             r.readByte();
             r.readByte();
             r.readByte();
-            tmx.formatVersion = tiled.TmxXmlParser.readString(r);
-            tmx.tiledVersion = tiled.TmxXmlParser.readString(r);
+            tmx.formatVersion = readString(r);
+            tmx.tiledVersion = readString(r);
             tmx.tileWidth = r.readUInt16();
             tmx.tileHeight = r.readUInt16();
             tmx.width = r.readUInt16();
             tmx.height = r.readUInt16();
             tmx.backgroundColor = r.readInt32();
-            tmx.properties = tiled.TmxXmlParser.readProperties(r);
-            tmx.rootLayer = tiled.TmxXmlParser.readRootLayer(r);
-            tiled.TmxXmlParser.readTilesetImages(r, tmx);
-            tiled.TmxXmlParser.readTilesetGIDs(r, tmx);
-            tiled.TmxXmlParser.readObjectTypes(r, tmx);
+            tmx.properties = readProperties(r);
+            tmx.rootLayer = readRootLayer(r);
+            readTilesetImages(r, tmx);
+            readTilesetGIDs(r, tmx);
+            readObjectTypes(r, tmx);
         } else {
             var parse: Xml = Xml.parse(tmxBytes.toString());
             if (parse.nodeType != Xml.Document && parse.nodeType != Xml.Element) {
@@ -50,9 +50,9 @@ class TmxXmlParser {
                 tmx.tiledVersion = (cast ((cast xml : haxe.xml.Access).att.resolve("tiledversion")) : String);
             }
             if ((cast xml : haxe.xml.Access).has.resolve("backgroundcolor")) {
-                tmx.backgroundColor = tiled.TmxXmlParser.parseColor((cast ((cast xml : haxe.xml.Access).att.resolve("backgroundcolor")) : String));
+                tmx.backgroundColor = parseColor((cast ((cast xml : haxe.xml.Access).att.resolve("backgroundcolor")) : String));
             }
-            if (tiled.TmxXmlParser.supportedTiledVersion.indexOf(tmx.formatVersion.substring(0, 3), null) == -1) {
+            if (supportedTiledVersion.indexOf(tmx.formatVersion.substring(0, 3), null) == -1) {
             }
             if ((cast xml : haxe.xml.Access).has.resolve("infinite") && (cast ((cast xml : haxe.xml.Access).att.resolve("infinite")) : String) != "0") {
                 throw "TMX: Infinite maps are not supported. In Tiled, please turn off 'Infinite' in Map Properties.";
@@ -61,15 +61,15 @@ class TmxXmlParser {
                 var nodeName: String = node.nodeType == Xml.Document ? "Document" : node.nodeName;
                 switch (nodeName) {
                     case "group":
-                        tmx.rootLayer.addChild(tiled.TmxXmlParser.parseGroupLayer(tmx, node));
+                        tmx.rootLayer.addChild(parseGroupLayer(tmx, node));
                     case "layer":
-                        tmx.rootLayer.addChild(tiled.TmxXmlParser.parseTileLayer(tmx, node));
+                        tmx.rootLayer.addChild(parseTileLayer(tmx, node));
                     case "objectgroup":
-                        tmx.rootLayer.addChild(tiled.TmxXmlParser.parseObjectLayer(tmx, node));
+                        tmx.rootLayer.addChild(parseObjectLayer(tmx, node));
                     case "properties":
-                        tiled.TmxXmlParser.parseProperties(node, tmx.properties);
+                        parseProperties(node, tmx.properties);
                     case "tileset":
-                        tiled.TmxXmlParser.parseTileset(tmx, node, tmxPath);
+                        parseTileset(tmx, node, tmxPath);
                     default:
                         continue;
                 }
@@ -93,8 +93,8 @@ class TmxXmlParser {
         var nItems: Int = r.readUInt16();
         var ret: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         for (i in 0...nItems) {
-            var key: String = tiled.TmxXmlParser.readString(r);
-            var value: String = tiled.TmxXmlParser.readString(r);
+            var key: String = readString(r);
+            var value: String = readString(r);
             ret.set(key, value);
         }
         return ret;
@@ -102,19 +102,19 @@ class TmxXmlParser {
 
     public static function readBaseObject(r: haxe.io.BytesInput, object: tiled.TmxBaseObject): Void {
         object.id = r.readInt32();
-        object.name = tiled.TmxXmlParser.readString(r);
-        object.properties = tiled.TmxXmlParser.readProperties(r);
+        object.name = readString(r);
+        object.properties = readProperties(r);
     }
 
     public static function readRootLayer(r: haxe.io.BytesInput): tiled.TmxGroupLayer {
         if (r.readByte() != 1) {
             throw "Expect root layer to be a group layer";
         }
-        return tiled.TmxXmlParser.readGroupLayer(r);
+        return readGroupLayer(r);
     }
 
     public static function readBaseLayer(r: haxe.io.BytesInput, layer: tiled.TmxBaseLayer): Void {
-        tiled.TmxXmlParser.readBaseObject(r, layer);
+        readBaseObject(r, layer);
         var compactified: Int = r.readByte();
         layer.visible = compactified >>> 1 != 0;
         compactified -= compactified >>> 1 << 1;
@@ -127,20 +127,20 @@ class TmxXmlParser {
 
     public static function readGroupLayer(r: haxe.io.BytesInput): tiled.TmxGroupLayer {
         var layer: tiled.TmxGroupLayer = new tiled.TmxGroupLayer();
-        tiled.TmxXmlParser.readBaseLayer(r, layer);
+        readBaseLayer(r, layer);
         var length: Int = r.readUInt16();
         var i: Int = 0;
         while (i < length) {
             i++;
-            layer.addChild(tiled.TmxXmlParser.readAnyLayer(r));
+            layer.addChild(readAnyLayer(r));
         }
         return layer;
     }
 
     public static function readObject(r: haxe.io.BytesInput): tiled.TmxObject {
         var object: tiled.TmxObject = new tiled.TmxObject();
-        tiled.TmxXmlParser.readBaseObject(r, object);
-        object.type = tiled.TmxXmlParser.readString(r);
+        readBaseObject(r, object);
+        object.type = readString(r);
         object.gid = r.readInt32();
         object.x = r.readFloat();
         object.y = r.readFloat();
@@ -181,20 +181,20 @@ class TmxXmlParser {
 
     public static function readObjectLayer(r: haxe.io.BytesInput): tiled.TmxObjectLayer {
         var layer: tiled.TmxObjectLayer = new tiled.TmxObjectLayer();
-        tiled.TmxXmlParser.readBaseLayer(r, layer);
+        readBaseLayer(r, layer);
         layer.color = r.readInt32();
         var length: Int = r.readUInt16();
         var i: Int = 0;
         while (i < length) {
             i++;
-            layer.objects.push(tiled.TmxXmlParser.readObject(r));
+            layer.objects.push(readObject(r));
         }
         return layer;
     }
 
     public static function readTileLayer(r: haxe.io.BytesInput): tiled.TmxTileLayer {
         var layer: tiled.TmxTileLayer = new tiled.TmxTileLayer();
-        tiled.TmxXmlParser.readBaseLayer(r, layer);
+        readBaseLayer(r, layer);
         layer.width = r.readUInt16();
         layer.height = r.readUInt16();
         var length: Int = r.readInt32();
@@ -214,11 +214,11 @@ class TmxXmlParser {
         var kind: Int = r.readByte();
         switch (kind) {
             case 1:
-                return tiled.TmxXmlParser.readGroupLayer(r);
+                return readGroupLayer(r);
             case 2:
-                return tiled.TmxXmlParser.readObjectLayer(r);
+                return readObjectLayer(r);
             case 3:
-                return tiled.TmxXmlParser.readTileLayer(r);
+                return readTileLayer(r);
             default:
                 throw "Unexpected layer kind " + kind;
         }
@@ -227,10 +227,10 @@ class TmxXmlParser {
     public static function readTilesetImage(r: haxe.io.BytesInput): tiled.TmxTilesetImage {
         var tilesetImage: tiled.TmxTilesetImage = new tiled.TmxTilesetImage();
         tilesetImage.id = r.readInt32();
-        tilesetImage.type = tiled.TmxXmlParser.readString(r);
+        tilesetImage.type = readString(r);
         tilesetImage.probability = r.readFloat();
-        tilesetImage.properties = tiled.TmxXmlParser.readProperties(r);
-        tilesetImage.imageSource = tiled.TmxXmlParser.readString(r);
+        tilesetImage.properties = readProperties(r);
+        tilesetImage.imageSource = readString(r);
         tilesetImage.width = r.readUInt16();
         tilesetImage.height = r.readUInt16();
         return tilesetImage;
@@ -243,7 +243,7 @@ class TmxXmlParser {
             i++;
             var tmxTilesetImages: haxe.Constraints.IMap<Dynamic, Dynamic> = tmx.tilesetImages;
             var readUInt: Int = r.readUInt16();
-            var readTilesetImage: tiled.TmxTilesetImage = tiled.TmxXmlParser.readTilesetImage(r);
+            var readTilesetImage: tiled.TmxTilesetImage = readTilesetImage(r);
             (cast tmxTilesetImages : haxe.ds.IntMap<Dynamic>).set(readUInt, readTilesetImage);
         }
     }
@@ -253,9 +253,9 @@ class TmxXmlParser {
         var i: Int = 0;
         while (i < length) {
             i++;
-            var source: String = tiled.TmxXmlParser.readString(r);
+            var source: String = readString(r);
             var gid: Int = r.readUInt16();
-            var sourcePath: String = tiled.TmxXmlParser.readString(r);
+            var sourcePath: String = readString(r);
             tmx.tilesetGIDs.set(source, gid);
             tmx.tilesetGIDPaths.set(gid, sourcePath);
         }
@@ -268,8 +268,8 @@ class TmxXmlParser {
         }
         var typeDefs: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         for (i in 0...length) {
-            var key: String = tiled.TmxXmlParser.readString(r);
-            var value: String = tiled.TmxXmlParser.readString(r);
+            var key: String = readString(r);
+            var value: String = readString(r);
             typeDefs.set(key, value);
         }
         return typeDefs;
@@ -287,8 +287,8 @@ class TmxXmlParser {
         while (i < length) {
             i++;
             var tmxObjectTypes: haxe.Constraints.IMap<Dynamic, Dynamic> = tmx.objectTypes;
-            var readString: String = tiled.TmxXmlParser.readString(r);
-            var readTypeDef: haxe.ds.StringMap<Dynamic> = tiled.TmxXmlParser.readTypeDef(r);
+            var readString: String = readString(r);
+            var readTypeDef: haxe.ds.StringMap<Dynamic> = readTypeDef(r);
             (cast tmxObjectTypes : haxe.ds.StringMap<Dynamic>).set(readString, readTypeDef);
         }
     }
@@ -322,7 +322,7 @@ class TmxXmlParser {
             o.locked = (cast ((cast xml : haxe.xml.Access).att.resolve("locked")) : String) == "1";
         }
         if ((cast xml : haxe.xml.Access).has.resolve("tintcolor")) {
-            o.tintColor = tiled.TmxXmlParser.parseColor((cast ((cast xml : haxe.xml.Access).att.resolve("tintcolor")) : String));
+            o.tintColor = parseColor((cast ((cast xml : haxe.xml.Access).att.resolve("tintcolor")) : String));
         }
         if ((cast xml : haxe.xml.Access).has.resolve("offsetx")) {
             o.offsetX = Std.parseFloat((cast ((cast xml : haxe.xml.Access).att.resolve("offsetx")) : String));
@@ -334,7 +334,7 @@ class TmxXmlParser {
             o.opacity = Std.parseFloat((cast ((cast xml : haxe.xml.Access).att.resolve("opacity")) : String));
         }
         if ((cast xml : haxe.xml.Access).hasNode.resolve("properties")) {
-            tiled.TmxXmlParser.parseProperties((cast ((cast xml : haxe.xml.Access).node.resolve("properties")) : Xml), o.properties);
+            parseProperties((cast ((cast xml : haxe.xml.Access).node.resolve("properties")) : Xml), o.properties);
         }
     }
 
@@ -407,7 +407,7 @@ class TmxXmlParser {
                 tsi.probability = Std.parseFloat((cast ((cast tag : haxe.xml.Access).att.resolve("probability")) : String));
             }
             if ((cast tag : haxe.xml.Access).hasNode.resolve("properties")) {
-                tiled.TmxXmlParser.parseProperties((cast ((cast tag : haxe.xml.Access).node.resolve("properties")) : Xml), tsi.properties);
+                parseProperties((cast ((cast tag : haxe.xml.Access).node.resolve("properties")) : Xml), tsi.properties);
             }
             tmx.tilesetImages.set(id, tsi);
         }
@@ -425,7 +425,7 @@ class TmxXmlParser {
                 tsi.probability = Std.parseFloat((cast ((cast tag : haxe.xml.Access).att.resolve("probability")) : String));
             }
             if ((cast tag : haxe.xml.Access).hasNode.resolve("properties")) {
-                tiled.TmxXmlParser.parseProperties((cast ((cast tag : haxe.xml.Access).node.resolve("properties")) : Xml), tsi.properties);
+                parseProperties((cast ((cast tag : haxe.xml.Access).node.resolve("properties")) : Xml), tsi.properties);
             }
             tmx.tilesetImages.set(tsi.id, tsi);
         }
@@ -433,18 +433,18 @@ class TmxXmlParser {
 
     public static function parseTileLayer(tmx: tiled.Tmx, xml: Xml): tiled.TmxTileLayer {
         var newLayer: tiled.TmxTileLayer = new tiled.TmxTileLayer();
-        tiled.TmxXmlParser.parseCommonLayerAttributes(xml, newLayer);
+        parseCommonLayerAttributes(xml, newLayer);
         newLayer.width = cast(Std.parseInt((cast ((cast xml : haxe.xml.Access).att.resolve("width")) : String)), Int);
         newLayer.height = cast(Std.parseInt((cast ((cast xml : haxe.xml.Access).att.resolve("height")) : String)), Int);
         var layerData: Xml = (cast ((cast xml : haxe.xml.Access).node.resolve("data")) : Xml);
         var rawData: String = StringTools.trim((cast ((cast layerData : haxe.xml.Access.Access).innerHTML) : String));
         if (!(cast layerData : haxe.xml.Access).has.resolve("encoding")) {
-            throw "tmx: couldn't find \"encoding\" attribute in Tile Layer.\n" + tiled.TmxXmlParser.tileLayerFormatHelp;
+            throw "tmx: couldn't find \"encoding\" attribute in Tile Layer.\n" + tileLayerFormatHelp;
         }
         if ((cast ((cast layerData : haxe.xml.Access).att.resolve("encoding")) : String) == "csv") {
             var data: Array<Int> = ([] : Array<Int>);
             for (part in rawData.split(",")) {
-                data.push(tiled.TmxXmlParser.parseUInt32(part));
+                data.push(parseUInt32(part));
             }
             newLayer.data = data;
         } else {
@@ -475,13 +475,13 @@ class TmxXmlParser {
 
     public static function parseObjectLayer(tmx: tiled.Tmx, xml: Xml): tiled.TmxObjectLayer {
         var newLayer: tiled.TmxObjectLayer = new tiled.TmxObjectLayer();
-        tiled.TmxXmlParser.parseCommonLayerAttributes(xml, newLayer);
+        parseCommonLayerAttributes(xml, newLayer);
         if ((cast xml : haxe.xml.Access).has.resolve("color")) {
-            newLayer.color = tiled.TmxXmlParser.parseColor((cast ((cast xml : haxe.xml.Access).att.resolve("color")) : String));
+            newLayer.color = parseColor((cast ((cast xml : haxe.xml.Access).att.resolve("color")) : String));
         }
         for (objectNode in (cast (cast ((cast xml : haxe.xml.Access).nodes.resolve("object")) : Array<Dynamic>) : Array<Xml>)) {
             var tmxObject: tiled.TmxObject;
-            tmxObject = tiled.TmxXmlParser.parseObject(tmx, objectNode);
+            tmxObject = parseObject(tmx, objectNode);
             newLayer.objects.push(tmxObject);
         }
         return newLayer;
@@ -502,10 +502,10 @@ class TmxXmlParser {
             }
         }
         if ((cast xml : haxe.xml.Access).hasNode.resolve("properties")) {
-            tiled.TmxXmlParser.parseProperties((cast ((cast xml : haxe.xml.Access).node.resolve("properties")) : Xml), tmxObj.properties);
+            parseProperties((cast ((cast xml : haxe.xml.Access).node.resolve("properties")) : Xml), tmxObj.properties);
         }
         if ((cast xml : haxe.xml.Access).has.resolve("gid")) {
-            var rawGid: Int = tiled.TmxXmlParser.parseUInt32((cast ((cast xml : haxe.xml.Access).att.resolve("gid")) : String));
+            var rawGid: Int = parseUInt32((cast ((cast xml : haxe.xml.Access).att.resolve("gid")) : String));
             tmxObj.flipX = 0 != (rawGid & tiled.Tmx.FLIPPED_HORIZONTALLY_FLAG);
             tmxObj.flipY = 0 != (rawGid & tiled.Tmx.FLIPPED_VERTICALLY_FLAG);
             tmxObj.gid = rawGid & tiled.Tmx.CLEAR_UPPER_BITS;
@@ -559,12 +559,12 @@ class TmxXmlParser {
         if ((cast xml : haxe.xml.Access).hasNode.resolve("polyline")) {
             assertObjectHasDefaultShape();
             tmxObj.shape = tiled.TmxShape.Polyline;
-            tiled.TmxXmlParser.parsePointList((cast ((cast (cast ((cast xml : haxe.xml.Access).node.resolve("polyline")) : Xml) : haxe.xml.Access).att.resolve("points")) : String), tmxObj);
+            parsePointList((cast ((cast (cast ((cast xml : haxe.xml.Access).node.resolve("polyline")) : Xml) : haxe.xml.Access).att.resolve("points")) : String), tmxObj);
         }
         if ((cast xml : haxe.xml.Access).hasNode.resolve("polygon")) {
             assertObjectHasDefaultShape();
             tmxObj.shape = tiled.TmxShape.Polygon;
-            tiled.TmxXmlParser.parsePointList((cast ((cast (cast ((cast xml : haxe.xml.Access).node.resolve("polygon")) : Xml) : haxe.xml.Access).att.resolve("points")) : String), tmxObj);
+            parsePointList((cast ((cast (cast ((cast xml : haxe.xml.Access).node.resolve("polygon")) : Xml) : haxe.xml.Access).att.resolve("points")) : String), tmxObj);
         }
         return tmxObj;
     }
@@ -611,16 +611,16 @@ class TmxXmlParser {
 
     public static function parseGroupLayer(tmx: tiled.Tmx, xml: Xml): tiled.TmxGroupLayer {
         var group: tiled.TmxGroupLayer = new tiled.TmxGroupLayer();
-        tiled.TmxXmlParser.parseCommonLayerAttributes(xml, group);
+        parseCommonLayerAttributes(xml, group);
         for (node in xml.elements()) {
             var nodeName: String = node.nodeType == Xml.Document ? "Document" : node.nodeName;
             switch (nodeName) {
                 case "group":
-                    group.addChild(tiled.TmxXmlParser.parseGroupLayer(tmx, node));
+                    group.addChild(parseGroupLayer(tmx, node));
                 case "layer":
-                    group.addChild(tiled.TmxXmlParser.parseTileLayer(tmx, node));
+                    group.addChild(parseTileLayer(tmx, node));
                 case "objectgroup":
-                    group.addChild(tiled.TmxXmlParser.parseObjectLayer(tmx, node));
+                    group.addChild(parseObjectLayer(tmx, node));
                 case "properties":
                     continue;
                 default:

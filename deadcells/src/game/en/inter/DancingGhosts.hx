@@ -102,6 +102,6 @@ class DancingGhosts extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.DancingGhosts.__eclids;
+        return __eclids;
     }
 }

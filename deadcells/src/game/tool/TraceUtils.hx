@@ -8,11 +8,11 @@ typedef ExceptionInfos = {
 
 class TraceUtils {
     public static function traceWithException(ex: Dynamic, msg: String, ?pos: haxe.PosInfos): Void {
-        var exceptionInfos = tool.TraceUtils.extractExceptionInfos(ex);
+        var exceptionInfos = extractExceptionInfos(ex);
     }
 
     public static function logWithException(ex: Dynamic, msg: String, ?pos: haxe.PosInfos): Void {
-        var exceptionInfos = tool.TraceUtils.extractExceptionInfos(ex);
+        var exceptionInfos = extractExceptionInfos(ex);
         tool.log.LogUtils.logFatal(msg, pos);
         tool.log.LogUtils.logFatal('${exceptionInfos.message} \n ${exceptionInfos.stack}', pos);
     }

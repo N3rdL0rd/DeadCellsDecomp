@@ -241,7 +241,7 @@ class InventItem implements hxbit.Serializable {
         var dataKind: String;
         var kindId2: String;
         if (newItemKind != null) {
-            ni = tool.InventItem.fromItem(newItemKind, null);
+            ni = fromItem(newItemKind, null);
             k = ni.kind;
             switch (ni.kind) {
                 case Weapon(dataKind2):
@@ -521,7 +521,7 @@ class InventItem implements hxbit.Serializable {
 
     public function createPairedItem(): tool.InventItem {
         if (this.hasTag("DualWeaponBase")) {
-            var otherItem: tool.InventItem = tool.InventItem.fromItem(this.getItemData().commonProps.itemId.toString(), null);
+            var otherItem: tool.InventItem = fromItem(this.getItemData().commonProps.itemId.toString(), null);
             this.setPairedItem(otherItem);
             otherItem.setPairedItem(this);
             return otherItem;
@@ -680,7 +680,7 @@ class InventItem implements hxbit.Serializable {
 
     public function hasLevels(): Bool {
         if (!this.hasDamageBonus() && !this.hasDamageReduction()) {
-            return tool.InventItem.canBeUpgraded(this.getItemData());
+            return canBeUpgraded(this.getItemData());
         }
         return true;
     }
@@ -2446,7 +2446,7 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
         var hero: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
         var out2: String;
         var inf: Data.Item = this.getItemData();
-        var t: Int = (((hero == null ? tool.InventItem.DEFAULT_TIER_IF_NULL : hero.getRelevantTierFor(this))) : Int) + cast(extraTier, Int);
+        var t: Int = (((hero == null ? DEFAULT_TIER_IF_NULL : hero.getRelevantTierFor(this))) : Int) + cast(extraTier, Int);
         for (e in parts) {
             if (((i % 2) : Int) == 0) {
                 out2 = out + e;
@@ -5505,8 +5505,8 @@ Data.item.byId.get("Recycling1").props.prct : cast 0);
                         props6 = item5.props;
                         t += value5 + cast(props6.tick, Float) * hits + 0.65;
                     case "CombinedTickScythe":
-                        var rightS = tool.InventItem.fromItem("TickScytheRight", this.getRawItemLevel());
-                        var leftS = tool.InventItem.fromItem("TickScytheLeft", this.getRawItemLevel());
+                        var rightS = fromItem("TickScytheRight", this.getRawItemLevel());
+                        var leftS = fromItem("TickScytheLeft", this.getRawItemLevel());
                         var mult = 1.0 + this.getDamageBonus() * dmgBonus;
                         var baseWeaponDPS: Int = rightS.getBaseWeaponDPS(withCrit);
                         var baseWeaponDPS2: Int = leftS.getBaseWeaponDPS(withCrit);

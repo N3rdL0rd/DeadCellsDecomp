@@ -19,6 +19,6 @@ class GrenadeSkill extends en.Grenade {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.gr.GrenadeSkill.__eclids;
+        return __eclids;
     }
 }

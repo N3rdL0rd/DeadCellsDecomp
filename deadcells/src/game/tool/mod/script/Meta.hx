@@ -19,9 +19,9 @@ class Meta {
 
     public static function getAllUnlockedItemNames(): Array<String> {
         var res: Array<String> = new Array();
-        res.concat(tool.mod.script.Meta.getAllUnlockedWeaponNames());
-        res.concat(tool.mod.script.Meta.getAllUnlockedSkillNames());
-        res.concat(tool.mod.script.Meta.getAllUnlockedMetaNames());
+        res.concat(getAllUnlockedWeaponNames());
+        res.concat(getAllUnlockedSkillNames());
+        res.concat(getAllUnlockedMetaNames());
         return res;
     }
 

@@ -266,6 +266,6 @@ class CollectorSpikeBall extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.collector.CollectorSpikeBall.__eclids;
+        return __eclids;
     }
 }

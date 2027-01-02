@@ -10,7 +10,7 @@ class ObjectHelper {
             if (Std.is(item, t)) {
                 return item;
             }
-            var result: h2d.Object = tool.ObjectHelper.getChildOfType(t, new hxd.impl.ArrayIterator<h2d.Object>(cast item.children));
+            var result: h2d.Object = getChildOfType(t, new hxd.impl.ArrayIterator<h2d.Object>(cast item.children));
             if (result != null) {
                 return result;
             }
@@ -21,7 +21,7 @@ class ObjectHelper {
     public static function getChildren(objects: Array<h2d.Object>, results: Array<h2d.Object>): Array<h2d.Object> {
         for (object in objects) {
             results.push(object);
-            tool.ObjectHelper.getChildren(object.children, results);
+            getChildren(object.children, results);
         }
         return results;
     }

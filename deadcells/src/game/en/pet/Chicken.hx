@@ -2050,6 +2050,6 @@ class Chicken extends en.Pet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.pet.Chicken.__eclids;
+        return __eclids;
     }
 }

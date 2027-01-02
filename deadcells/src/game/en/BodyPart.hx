@@ -208,7 +208,7 @@ class BodyPart extends Entity {
         var pickFlag: Bool = false;
         var pickLimit: Null<Int> = null;
         super.onCooldownEnd(k, idx);
-        if (k == en.BodyPart.cadaverExp) {
+        if (k == cadaverExp) {
             var inf = Data.affix.byId.get("DeathExplosion");
             this._level.fx.cadaverExplosion(this.getFootX(), this.getCenterY(), cast(inf.props.radius, Float) * 24.0, 5846119);
             this._level.lAudio.playEventAt(hxd.Res.sfx.env.death_impact1, this.getFootX(), this.getCenterY(), 0.25, null, null);
@@ -716,6 +716,6 @@ class BodyPart extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.BodyPart.__eclids;
+        return __eclids;
     }
 }

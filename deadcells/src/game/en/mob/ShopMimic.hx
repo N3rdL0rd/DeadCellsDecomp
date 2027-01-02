@@ -2457,6 +2457,6 @@ class ShopMimic extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.ShopMimic.__eclids;
+        return __eclids;
     }
 }

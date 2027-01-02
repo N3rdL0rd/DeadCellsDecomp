@@ -37,7 +37,7 @@ class Taunt extends Power {
             var item4: tool.InventItem = this.item;
             itemData2 = (item4.getItemData());
         }
-        pow.Taunt.VOLTEDIVIDER = cast(itemData2.props.speed2, Float);
+        VOLTEDIVIDER = cast(itemData2.props.speed2, Float);
         var itemData3: Data.Item;
         if (this.item == null) {
             itemData3 = null;
@@ -45,7 +45,7 @@ class Taunt extends Power {
             var item5: tool.InventItem = this.item;
             itemData3 = (item5.getItemData());
         }
-        pow.Taunt.SPEEDMULTIPLIER = cast(itemData3.props.speed, Float);
+        SPEEDMULTIPLIER = cast(itemData3.props.speed, Float);
         var itemData4: Data.Item;
         if (this.item == null) {
             itemData4 = null;
@@ -53,7 +53,7 @@ class Taunt extends Power {
             var item6: tool.InventItem = this.item;
             itemData4 = (item6.getItemData());
         }
-        pow.Taunt.TPCHARGE = cast(itemData4.props.duration3, Float);
+        TPCHARGE = cast(itemData4.props.duration3, Float);
         var itemData5: Data.Item;
         if (this.item == null) {
             itemData5 = null;
@@ -61,7 +61,7 @@ class Taunt extends Power {
             var item7: tool.InventItem = this.item;
             itemData5 = (item7.getItemData());
         }
-        pow.Taunt.CASTSPEEDMULT = cast(itemData5.props.castTime, Float);
+        CASTSPEEDMULT = cast(itemData5.props.castTime, Float);
         var itemData6: Data.Item;
         if (this.item == null) {
             itemData6 = null;
@@ -69,7 +69,7 @@ class Taunt extends Power {
             var item8: tool.InventItem = this.item;
             itemData6 = (item8.getItemData());
         }
-        pow.Taunt.COOLDOWNSPEEDMULT = cast(itemData6.props.cooldown, Float);
+        COOLDOWNSPEEDMULT = cast(itemData6.props.cooldown, Float);
         var itemData7: Data.Item;
         if (this.item == null) {
             itemData7 = null;
@@ -77,7 +77,7 @@ class Taunt extends Power {
             var item9: tool.InventItem = this.item;
             itemData7 = (item9.getItemData());
         }
-        pow.Taunt.DMGMULT = cast(itemData7.props.prct, Float);
+        DMGMULT = cast(itemData7.props.prct, Float);
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(10);
         var langT: GetText = Lang.t;
         nativeArray[0] = langT._("POW_TAUNT_1 || Taunt pow 1");

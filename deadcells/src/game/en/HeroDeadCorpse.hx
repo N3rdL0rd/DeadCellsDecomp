@@ -201,6 +201,6 @@ class HeroDeadCorpse extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.HeroDeadCorpse.__eclids;
+        return __eclids;
     }
 }

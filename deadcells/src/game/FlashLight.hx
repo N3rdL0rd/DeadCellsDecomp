@@ -49,7 +49,7 @@ class FlashLight {
 
     public static function create(lvl: pr.Level, x: Float, y: Float, col: Int, radiusPx: Float, int: Null<Float> = 1.0, durationS: Null<Float> = 0.45, depth: Null<Float>): FlashLight {
         var conf = Data.lightConf.byId.get("GenericFlashLight");
-        var e: FlashLight = FlashLight.getOne(lvl);
+        var e: FlashLight = getOne(lvl);
         e.createTime = Sys.time();
         e.active = true;
         e.life = e.maxLife = 60.0 * cast(durationS, Float);

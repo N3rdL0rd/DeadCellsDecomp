@@ -150,6 +150,6 @@ class Gardener extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.Gardener.__eclids;
+        return __eclids;
     }
 }

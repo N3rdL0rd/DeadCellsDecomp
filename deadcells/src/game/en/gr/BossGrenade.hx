@@ -56,6 +56,6 @@ class BossGrenade extends en.Grenade {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.gr.BossGrenade.__eclids;
+        return __eclids;
     }
 }

@@ -123,6 +123,6 @@ class BonePillar extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.BonePillar.__eclids;
+        return __eclids;
     }
 }

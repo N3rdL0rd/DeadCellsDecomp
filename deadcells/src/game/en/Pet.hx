@@ -23,7 +23,7 @@ class Pet extends Entity {
     }
 
     public static function tryToBuff(e: Entity, i: tool.InventItem): Null<Bool> {
-        var pe: en.Pet = en.Pet.find(e, i);
+        var pe: en.Pet = find(e, i);
         if (pe == null) {
             return null;
         }
@@ -465,6 +465,6 @@ class Pet extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Pet.__eclids;
+        return __eclids;
     }
 }

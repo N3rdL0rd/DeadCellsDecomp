@@ -51,6 +51,6 @@ class BreakableGroundConditional extends en.inter.BreakableGround {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.BreakableGroundConditional.__eclids;
+        return __eclids;
     }
 }

@@ -541,6 +541,6 @@ class Stomper extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Stomper.__eclids;
+        return __eclids;
     }
 }

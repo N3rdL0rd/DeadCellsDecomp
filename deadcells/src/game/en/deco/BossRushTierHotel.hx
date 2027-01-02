@@ -242,6 +242,6 @@ class BossRushTierHotel extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.BossRushTierHotel.__eclids;
+        return __eclids;
     }
 }

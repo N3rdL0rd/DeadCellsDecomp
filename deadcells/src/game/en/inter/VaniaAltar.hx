@@ -76,6 +76,6 @@ class VaniaAltar extends en.inter.ItemAltar {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.VaniaAltar.__eclids;
+        return __eclids;
     }
 }

@@ -198,6 +198,6 @@ class BootlegSwordsman extends en.mob.BootlegRandom.BootlegBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.BootlegSwordsman.__eclids;
+        return __eclids;
     }
 }

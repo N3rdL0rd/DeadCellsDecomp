@@ -642,7 +642,7 @@ class ReplaceItem extends Process {
             }
             if (flag4) {
                 var niDesc2: NewItemDesc = this.niDesc;
-                if ((((niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height)) : Bool)) {
+                if (((niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height))) {
                     var scrollableContent2: h2d.Layers = niDesc2.scrollableContent;
                     var y: Float = scrollableContent2.y - Std.int(niDesc2.pixelScale * 5.0);
                     scrollableContent2.y = y;
@@ -657,7 +657,7 @@ class ReplaceItem extends Process {
                     }
                 }
                 var liDesc2: NewItemDesc = this.liDesc;
-                if ((((liDesc2.scrollableMask == null ? false : liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height)) : Bool)) {
+                if (((liDesc2.scrollableMask == null ? false : liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height))) {
                     var scrollableContent5: h2d.Layers = liDesc2.scrollableContent;
                     var y2: Float = scrollableContent5.y - Std.int(liDesc2.pixelScale * 5.0);
                     scrollableContent5.y = y2;
@@ -672,7 +672,7 @@ class ReplaceItem extends Process {
                     }
                 }
                 var riDesc2: NewItemDesc = this.riDesc;
-                if ((((riDesc2.scrollableMask == null ? false : riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height)) : Bool)) {
+                if (((riDesc2.scrollableMask == null ? false : riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height))) {
                     var scrollableContent8: h2d.Layers = riDesc2.scrollableContent;
                     var y3: Float = scrollableContent8.y - Std.int(riDesc2.pixelScale * 5.0);
                     scrollableContent8.y = y3;
@@ -703,7 +703,7 @@ class ReplaceItem extends Process {
             }
             if (flag5) {
                 var niDesc3: NewItemDesc = this.niDesc;
-                if ((((niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height)) : Bool)) {
+                if (((niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height))) {
                     var scrollableContent11: h2d.Layers = niDesc3.scrollableContent;
                     var y4: Float = scrollableContent11.y + Std.int(niDesc3.pixelScale * 5.0);
                     scrollableContent11.y = y4;
@@ -718,7 +718,7 @@ class ReplaceItem extends Process {
                     }
                 }
                 var liDesc3: NewItemDesc = this.liDesc;
-                if ((((liDesc3.scrollableMask == null ? false : liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height)) : Bool)) {
+                if (((liDesc3.scrollableMask == null ? false : liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height))) {
                     var scrollableContent14: h2d.Layers = liDesc3.scrollableContent;
                     var y5: Float = scrollableContent14.y + Std.int(liDesc3.pixelScale * 5.0);
                     scrollableContent14.y = y5;
@@ -733,7 +733,7 @@ class ReplaceItem extends Process {
                     }
                 }
                 var riDesc3: NewItemDesc = this.riDesc;
-                if ((((riDesc3.scrollableMask == null ? false : riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height)) : Bool)) {
+                if (((riDesc3.scrollableMask == null ? false : riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height))) {
                     var scrollableContent17: h2d.Layers = riDesc3.scrollableContent;
                     var y6: Float = scrollableContent17.y + Std.int(riDesc3.pixelScale * 5.0);
                     scrollableContent17.y = y6;
@@ -822,7 +822,7 @@ class ReplaceItem extends Process {
                             }
                         } else {
                             var controller16: tool.Controller.ControllerAccess = this.controller;
-                            if (((controller16.isPressed(GameAction.CANCEL)) : Bool)) {
+                            if ((controller16.isPressed(GameAction.CANCEL))) {
                                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;

@@ -144,6 +144,6 @@ class ChickenGrenade extends en.Grenade {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.gr.ChickenGrenade.__eclids;
+        return __eclids;
     }
 }

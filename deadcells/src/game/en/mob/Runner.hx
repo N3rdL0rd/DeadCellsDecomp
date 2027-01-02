@@ -532,6 +532,6 @@ class Runner extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Runner.__eclids;
+        return __eclids;
     }
 }

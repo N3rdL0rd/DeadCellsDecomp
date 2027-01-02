@@ -342,6 +342,6 @@ class DookuMagmaBall extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.dooku.DookuMagmaBall.__eclids;
+        return __eclids;
     }
 }

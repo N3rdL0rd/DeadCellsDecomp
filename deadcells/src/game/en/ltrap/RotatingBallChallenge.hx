@@ -224,6 +224,6 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.RotatingBallChallenge.__eclids;
+        return __eclids;
     }
 }

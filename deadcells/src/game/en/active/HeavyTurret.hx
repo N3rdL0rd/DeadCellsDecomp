@@ -246,6 +246,6 @@ class HeavyTurret extends en.active.Turret {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.HeavyTurret.__eclids;
+        return __eclids;
     }
 }

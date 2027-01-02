@@ -1758,7 +1758,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.AmazonSurvival.__eclids;
+        return __eclids;
     }
 }
 

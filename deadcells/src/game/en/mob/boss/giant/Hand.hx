@@ -35,22 +35,22 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function init(): Void {
-        if (en.mob.boss.giant.Hand.actionDeck1 == null) {
-            en.mob.boss.giant.Hand.actionDeck1 = new RandDeck(null);
-            en.mob.boss.giant.Hand.actionDeck1.push(en.mob.boss.giant.GHAction.GH_Stomp);
-            en.mob.boss.giant.Hand.actionDeck1.push(en.mob.boss.giant.GHAction.GH_Swipe);
-            en.mob.boss.giant.Hand.actionDeck1.push(en.mob.boss.giant.GHAction.GH_ShootGrid);
-            en.mob.boss.giant.Hand.actionDeck1.push(en.mob.boss.giant.GHAction.GH_ChargeSuper);
-            en.mob.boss.giant.Hand.actionDeck1.shuffle();
+        if (actionDeck1 == null) {
+            actionDeck1 = new RandDeck(null);
+            actionDeck1.push(en.mob.boss.giant.GHAction.GH_Stomp);
+            actionDeck1.push(en.mob.boss.giant.GHAction.GH_Swipe);
+            actionDeck1.push(en.mob.boss.giant.GHAction.GH_ShootGrid);
+            actionDeck1.push(en.mob.boss.giant.GHAction.GH_ChargeSuper);
+            actionDeck1.shuffle();
         }
-        if (en.mob.boss.giant.Hand.actionDeck2 == null) {
-            en.mob.boss.giant.Hand.actionDeck2 = new RandDeck(null);
-            en.mob.boss.giant.Hand.actionDeck2.push(en.mob.boss.giant.GHAction.GH_Stomp);
-            en.mob.boss.giant.Hand.actionDeck2.push(en.mob.boss.giant.GHAction.GH_Swipe);
-            en.mob.boss.giant.Hand.actionDeck2.push(en.mob.boss.giant.GHAction.GH_ShootGrid);
-            en.mob.boss.giant.Hand.actionDeck2.push(en.mob.boss.giant.GHAction.GH_DoubleStomp);
-            en.mob.boss.giant.Hand.actionDeck2.push(en.mob.boss.giant.GHAction.GH_ChargeSuper);
-            en.mob.boss.giant.Hand.actionDeck2.shuffle();
+        if (actionDeck2 == null) {
+            actionDeck2 = new RandDeck(null);
+            actionDeck2.push(en.mob.boss.giant.GHAction.GH_Stomp);
+            actionDeck2.push(en.mob.boss.giant.GHAction.GH_Swipe);
+            actionDeck2.push(en.mob.boss.giant.GHAction.GH_ShootGrid);
+            actionDeck2.push(en.mob.boss.giant.GHAction.GH_DoubleStomp);
+            actionDeck2.push(en.mob.boss.giant.GHAction.GH_ChargeSuper);
+            actionDeck2.shuffle();
         }
         super.init();
     }
@@ -82,8 +82,8 @@ class Hand extends en.mob.boss.giant.HandBase {
 
     public override function canChooseAction(newAction: en.mob.boss.giant.GHAction): Bool {
         var flag: Bool;
-        if (super.canChooseAction(newAction) && newAction != en.mob.boss.giant.Hand.lastAction) {
-            flag = en.mob.boss.giant.Hand.lastAction == en.mob.boss.giant.GHAction.GH_DoubleStomp && newAction == en.mob.boss.giant.GHAction.GH_ShootGrid;
+        if (super.canChooseAction(newAction) && newAction != lastAction) {
+            flag = lastAction == en.mob.boss.giant.GHAction.GH_DoubleStomp && newAction == en.mob.boss.giant.GHAction.GH_ShootGrid;
         } else {
             return false;
         }
@@ -110,9 +110,9 @@ class Hand extends en.mob.boss.giant.HandBase {
                 var gH_StompHell: en.mob.boss.giant.GHAction = (this.right ? en.mob.boss.giant.GHAction.GH_StompHell : en.mob.boss.giant.GHAction.GH_BulletHell);
                 newAction = gH_StompHell;
             } else {
-                var actionDeck: RandDeck<en.mob.boss.giant.GHAction> = (this.giant.handSecondActionDeck() ? en.mob.boss.giant.Hand.actionDeck2 : en.mob.boss.giant.Hand.actionDeck1);
+                var actionDeck: RandDeck<en.mob.boss.giant.GHAction> = (this.giant.handSecondActionDeck() ? actionDeck2 : actionDeck1);
                 newAction = actionDeck.pop();
-                if (en.mob.boss.giant.Hand.lastAction != null) {
+                if (lastAction != null) {
                     var maxTries: Int = actionDeck.size;
                     var tries: Int = 0;
                     while (!this.canChooseAction(newAction)) {
@@ -134,7 +134,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             var leftHand: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
             leftHand.setAction(en.mob.boss.giant.GHAction.GH_DoubleStomp);
         }
-        en.mob.boss.giant.Hand.lastAction = newAction;
+        lastAction = newAction;
         return newAction;
     }
 
@@ -275,7 +275,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 }
             } else {
                 if (this.consecutiveStompCount > 0) {
-                    var dlen: Float = (this.giant.combatZoneCXMax - this.giant.combatZoneCXMin - 4) * 24 / (en.mob.boss.giant.Hand.N_CONSECUTIVE_STOMPS - 1);
+                    var dlen: Float = (this.giant.combatZoneCXMax - this.giant.combatZoneCXMin - 4) * 24 / (N_CONSECUTIVE_STOMPS - 1);
                     var targetX: Float = (this.giant.combatZoneCXMin + 2) * 24 + dlen * (this.consecutiveStompCount - 1);
                     super.moveTo(targetX, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
                     var xPx: Float = this.getFootX();
@@ -443,7 +443,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         super.stopMove();
         this.superCharges = 0;
         this.giant.updateSuperCharges(this.right, this.superCharges);
-        this.consecutiveStompCount = en.mob.boss.giant.Hand.N_CONSECUTIVE_STOMPS;
+        this.consecutiveStompCount = N_CONSECUTIVE_STOMPS;
         this.cd.setF("hellStomping", 99999.0 * this.cd.baseFps, false);
     }
 
@@ -491,6 +491,6 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.giant.Hand.__eclids;
+        return __eclids;
     }
 }

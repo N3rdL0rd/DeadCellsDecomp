@@ -47,7 +47,7 @@ class GamePad {
         this.triggerDeadzone = 0.18;
         this.axisAsButtonDeadZone = 0.7;
         this.deadZone = 0.18;
-        libs.heaps.GamePad.ALL.push(this);
+        ALL.push(this);
         this.toggles = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
         if (deadZone != null) {
             this.deadZone = cast(deadZone, Float);
@@ -55,32 +55,32 @@ class GamePad {
         if (onEnable != null) {
             this.onEnable = onEnable;
         }
-        if (libs.heaps.GamePad.AVAILABLE_DEVICES == null) {
-            libs.heaps.GamePad.AVAILABLE_DEVICES = ([] : Array<hxd.Pad>);
-            hxd.Pad.wait(libs.heaps.GamePad.onDevice);
+        if (AVAILABLE_DEVICES == null) {
+            AVAILABLE_DEVICES = ([] : Array<hxd.Pad>);
+            hxd.Pad.wait(onDevice);
         } else {
-            if (libs.heaps.GamePad.AVAILABLE_DEVICES.length > 0) {
-                this.enableDevice(libs.heaps.GamePad.AVAILABLE_DEVICES[0]);
+            if (AVAILABLE_DEVICES.length > 0) {
+                this.enableDevice(AVAILABLE_DEVICES[0]);
             }
         }
         this.lastActivity = Sys.time();
     }
 
     public static function onDevice(p: hxd.Pad): Void {
-        for (i in libs.heaps.GamePad.ALL) {
+        for (i in ALL) {
             if (i.device == null) {
                 i.enableDevice(p);
                 return;
             }
         }
-        libs.heaps.GamePad.AVAILABLE_DEVICES.push(p);
+        AVAILABLE_DEVICES.push(p);
         p.onDisconnect = function() {
-            libs.heaps.GamePad.AVAILABLE_DEVICES.remove(p);
+            AVAILABLE_DEVICES.remove(p);
         };
     }
 
     public static function update(): Void {
-        for (e in libs.heaps.GamePad.ALL) {
+        for (e in ALL) {
             var hasToggle: Bool = false;
             if (e.device != null) {
                 for (i in 0...28) {
@@ -90,7 +90,7 @@ class GamePad {
                             var ctlDead: Float = -1.0;
                             var ctlAxis: Float;
                         if (e.device != null) {
-                            var ctlIndex: Int = libs.heaps.GamePad.MAPPING[i];
+                            var ctlIndex: Int = MAPPING[i];
                             var ctlVal = ctlIndex > -1 && ctlIndex < e.device.values.length ? e.device.values[ctlIndex] : 0.0;
                             var ctlDz:Float = ctlDead < 0.0 ? e.deadZone : ctlDead;
                             ctlAxis = ctlVal < -ctlDz ? -1.0 : (ctlDz < ctlVal ? 1.0 : 0.0);
@@ -102,7 +102,7 @@ class GamePad {
                             var ctlDead: Float = e.triggerDeadzone;
                             var ctlAxis: Float;
                         if (e.device != null) {
-                            var ctlIndex: Int = libs.heaps.GamePad.MAPPING[i];
+                            var ctlIndex: Int = MAPPING[i];
                             var ctlVal = ctlIndex > -1 && ctlIndex < e.device.values.length ? e.device.values[ctlIndex] : 0.0;
                             var ctlDz:Float = ctlDead < 0.0 ? e.deadZone : ctlDead;
                             ctlAxis = ctlVal < -ctlDz ? -1.0 : (ctlDz < ctlVal ? 1.0 : 0.0);
@@ -114,7 +114,7 @@ class GamePad {
                             var ctlDead: Float = e.axisAsButtonDeadZone;
                             var ctlAxis: Float;
                         if (e.device != null) {
-                            var ctlIndex: Int = libs.heaps.GamePad.MAPPING[i];
+                            var ctlIndex: Int = MAPPING[i];
                             var ctlVal = ctlIndex > -1 && ctlIndex < e.device.values.length ? e.device.values[ctlIndex] : 0.0;
                             var ctlDz:Float = ctlDead < 0.0 ? e.deadZone : ctlDead;
                             ctlAxis = ctlVal < -ctlDz ? -1.0 : (ctlDz < ctlVal ? 1.0 : 0.0);
@@ -126,7 +126,7 @@ class GamePad {
                             var ctlDead: Float = e.axisAsButtonDeadZone;
                             var ctlAxis: Float;
                         if (e.device != null) {
-                            var ctlIndex: Int = libs.heaps.GamePad.MAPPING[i];
+                            var ctlIndex: Int = MAPPING[i];
                             var ctlVal = ctlIndex > -1 && ctlIndex < e.device.values.length ? e.device.values[ctlIndex] : 0.0;
                             var ctlDz:Float = ctlDead < 0.0 ? e.deadZone : ctlDead;
                             ctlAxis = ctlVal < -ctlDz ? -1.0 : (ctlDz < ctlVal ? 1.0 : 0.0);
@@ -157,8 +157,8 @@ class GamePad {
         var result: Float = 0.0;
         if (e.device != null) {
             var idx: Int = 0;
-            if (i < libs.heaps.GamePad.MAPPING.length) {
-                idx = libs.heaps.GamePad.MAPPING[i];
+            if (i < MAPPING.length) {
+                idx = MAPPING[i];
             }
             var val: Float = 0.0;
             if (idx > -1 && idx < e.device.values.length) {
@@ -172,7 +172,7 @@ class GamePad {
 
     public function enableDevice(p: hxd.Pad): Void {
         if (this.device == null) {
-            libs.heaps.GamePad.AVAILABLE_DEVICES.remove(p);
+            AVAILABLE_DEVICES.remove(p);
             p.onDisconnect = () -> this.disable();
             this.device = p;
             this.onEnable(this);

@@ -617,6 +617,6 @@ class KunaiMaster extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.KunaiMaster.__eclids;
+        return __eclids;
     }
 }

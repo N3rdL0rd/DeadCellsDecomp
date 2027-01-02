@@ -251,6 +251,6 @@ class Merchant extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.Merchant.__eclids;
+        return __eclids;
     }
 }

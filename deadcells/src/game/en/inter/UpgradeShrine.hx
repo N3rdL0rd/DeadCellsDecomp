@@ -571,6 +571,6 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.UpgradeShrine.__eclids;
+        return __eclids;
     }
 }

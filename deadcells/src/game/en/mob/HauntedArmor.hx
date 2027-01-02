@@ -435,7 +435,7 @@ class HauntedArmor extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.HauntedArmor.__eclids;
+        return __eclids;
     }
 }
 

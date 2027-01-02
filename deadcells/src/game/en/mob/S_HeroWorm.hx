@@ -386,6 +386,6 @@ absDiff;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.S_HeroWorm.__eclids;
+        return __eclids;
     }
 }

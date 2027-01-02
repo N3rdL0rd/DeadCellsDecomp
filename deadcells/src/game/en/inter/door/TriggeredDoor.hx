@@ -180,6 +180,6 @@ class TriggeredDoor extends en.inter.Door {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.door.TriggeredDoor.__eclids;
+        return __eclids;
     }
 }

@@ -91,6 +91,6 @@ class ArmoryButton extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.ArmoryButton.__eclids;
+        return __eclids;
     }
 }

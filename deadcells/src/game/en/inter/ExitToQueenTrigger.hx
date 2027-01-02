@@ -67,6 +67,6 @@ class ExitToQueenTrigger extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.ExitToQueenTrigger.__eclids;
+        return __eclids;
     }
 }

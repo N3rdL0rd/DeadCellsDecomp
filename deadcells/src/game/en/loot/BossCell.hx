@@ -196,6 +196,6 @@ class BossCell extends en.Loot {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.BossCell.__eclids;
+        return __eclids;
     }
 }

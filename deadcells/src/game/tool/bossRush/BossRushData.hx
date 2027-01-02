@@ -95,7 +95,7 @@ class BossRushData implements hxbit.Serializable {
             return;
         }
         if (!this.unlockedGameMode[idx].unlock) {
-            if (idx == tool.bossRush.BossRushData.CUSTOM_BR_IDX) {
+            if (idx == CUSTOM_BR_IDX) {
                 this.unlockCustomMode = true;
             } else {
                 this.newGameMode = idx;

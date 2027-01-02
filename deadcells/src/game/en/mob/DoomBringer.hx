@@ -343,6 +343,6 @@ class DoomBringer extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.DoomBringer.__eclids;
+        return __eclids;
     }
 }

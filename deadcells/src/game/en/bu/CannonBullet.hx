@@ -188,6 +188,6 @@ class CannonBullet extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.CannonBullet.__eclids;
+        return __eclids;
     }
 }

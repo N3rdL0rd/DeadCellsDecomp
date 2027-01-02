@@ -280,6 +280,6 @@ class FlyZombie extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.FlyZombie.__eclids;
+        return __eclids;
     }
 }

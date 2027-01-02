@@ -208,7 +208,7 @@ class TwitchIrc {
     }
 
     public function send(cmd: String, params: Array<String>): Void {
-        if (!tool.TwitchIrc.REG_CMD.match(cmd)) {
+        if (!REG_CMD.match(cmd)) {
             throw "Invalid command";
         }
         var msg: String = cmd;
@@ -344,7 +344,7 @@ class TwitchIrc {
             case "PING":
                 this.send("PONG", params);
             case "PRIVMSG", "WHISPER":
-                var p: Int = prefix.indexOf(tool.TwitchIrc.CMD_PREFIX, null);
+                var p: Int = prefix.indexOf(CMD_PREFIX, null);
                 if (p < 0) {
                     from = null;
                 } else {

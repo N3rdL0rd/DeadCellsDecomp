@@ -1500,7 +1500,7 @@ class WeakHomunculusHead extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.WeakHomunculusHead.__eclids;
+        return __eclids;
     }
 
     public dynamic function onReattach(): Void {

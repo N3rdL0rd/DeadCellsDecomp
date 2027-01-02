@@ -129,7 +129,7 @@ class ShieldPylon extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.ShieldPylon.__eclids;
+        return __eclids;
     }
 
     public dynamic function onPyloneDestroyed(): Void {

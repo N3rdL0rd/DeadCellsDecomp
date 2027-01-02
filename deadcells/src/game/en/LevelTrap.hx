@@ -54,6 +54,6 @@ class LevelTrap extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.LevelTrap.__eclids;
+        return __eclids;
     }
 }

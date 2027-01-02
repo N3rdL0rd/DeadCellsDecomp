@@ -539,6 +539,6 @@ class Shocker extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Shocker.__eclids;
+        return __eclids;
     }
 }

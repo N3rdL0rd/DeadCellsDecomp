@@ -296,6 +296,6 @@ class FirePillar extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.FirePillar.__eclids;
+        return __eclids;
     }
 }

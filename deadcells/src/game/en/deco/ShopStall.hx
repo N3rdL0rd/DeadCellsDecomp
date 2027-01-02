@@ -160,6 +160,6 @@ class ShopStall extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.ShopStall.__eclids;
+        return __eclids;
     }
 }

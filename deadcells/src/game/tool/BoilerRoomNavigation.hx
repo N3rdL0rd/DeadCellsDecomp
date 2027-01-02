@@ -25,7 +25,7 @@ class BoilerRoomNavigation extends Process {
         this.levelWidth = this.level.map.wid;
         this.nodeCache = new haxe.ds.IntMap<Dynamic>();
         this.pathRequestQueue = new Array();
-        tool.BoilerRoomNavigation.instance = this;
+        instance = this;
     }
 
     public function setLevel(_level: pr.Level): Void {

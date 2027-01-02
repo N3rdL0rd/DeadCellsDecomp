@@ -88,6 +88,6 @@ class Button extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.button.Button.__eclids;
+        return __eclids;
     }
 }

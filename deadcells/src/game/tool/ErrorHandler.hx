@@ -169,7 +169,7 @@ class ErrorHandler {
                     case Method(cname, meth):
                         return { cname: cname, method: meth, file: file, line: line };
                     default:
-                        return { s: tool.ErrorHandler.stackItemToObj(s), file: file, line: line };
+                        return { s: stackItemToObj(s), file: file, line: line };
                 }
             case Method(cname2, meth2):
                 meth = meth2;
@@ -289,7 +289,7 @@ class ErrorHandler {
         try {
             if (Main.ME != null && Main.ME.user != null && Main.ME.user.game != null) {
                 g = Main.ME.user.game;
-                obj.game = { seed: g.data.gameSeed, gameTimeS: g.data.gameTimeS, money: g.data.money, curLevel: (cast tool.ErrorHandler.tryGetLevelData(g)), isTwitch: g.data._twitchMode, custom: g.data.cgData };
+                obj.game = { seed: g.data.gameSeed, gameTimeS: g.data.gameTimeS, money: g.data.money, curLevel: (cast tryGetLevelData(g)), isTwitch: g.data._twitchMode, custom: g.data.cgData };
             }
         } catch (var43:Dynamic) {
         }
@@ -334,7 +334,7 @@ class ErrorHandler {
         } catch (var2:Dynamic) {
         }
         try {
-            obj.system = { name: Sys.systemName(), locale: hxd.System.lang, date: { timestamp: Date.now().getTime(), locale: DateTools.format(Date.now(), "%Y-%m-%dT%H:%M:%S") }, programStart: { timestamp: tool.ErrorHandler.start.getTime(), locale: DateTools.format(tool.ErrorHandler.start, "%Y-%m-%dT%H:%M:%S") } };
+            obj.system = { name: Sys.systemName(), locale: hxd.System.lang, date: { timestamp: Date.now().getTime(), locale: DateTools.format(Date.now(), "%Y-%m-%dT%H:%M:%S") }, programStart: { timestamp: start.getTime(), locale: DateTools.format(start, "%Y-%m-%dT%H:%M:%S") } };
             var parameter: Dynamic = sdl.GL.getParameter(7938);
             var vendor: Dynamic = sdl.GL.getParameter(7936);
             var renderer: Dynamic = sdl.GL.getParameter(7937);
@@ -357,7 +357,7 @@ class ErrorHandler {
                 var u: User = Main.ME.user;
                 var u1UserId: Int = u.userId;
                 var progress: Array<ItemProgressReport> = (u.itemMeta.itemProgress == null ? null : [for (p in (cast u.itemMeta.itemProgress : Array<tool.ItemMetaManager.ItemProgress>)) (p == null ? null : { item: (Data.item.byId.get(p.itemId) == null ? null : (cast Data.item.byId : haxe.Constraints.IMap<String, Data.ItemDef>).get(p.itemId).id), isUnlocked: p.unlocked, investedCells: p.investedCells })]);
-                obj.user = cast { userId: u1UserId, itemProgress: progress, permanentItems: u.itemMeta.permanentItems, bossRuneActivated: u.bossRuneActivated, flags: u.flags, deathMoney: u.deathMoney, maxHealings: u.itemMeta.getHealingsCount(), story: (u.story == null ? null : tool.ErrorHandler.prepareStoryObject(u.story)), heroSkin: u.heroSkin, heroHeadSkin: u.heroHeadSkin };
+                obj.user = cast { userId: u1UserId, itemProgress: progress, permanentItems: u.itemMeta.permanentItems, bossRuneActivated: u.bossRuneActivated, flags: u.flags, deathMoney: u.deathMoney, maxHealings: u.itemMeta.getHealingsCount(), story: (u.story == null ? null : prepareStoryObject(u.story)), heroSkin: u.heroSkin, heroHeadSkin: u.heroHeadSkin };
             }
         } catch (var4:Dynamic) {
         }
@@ -378,9 +378,9 @@ class ErrorHandler {
         var stack: Array<Dynamic> = null;
         try {
             if (isException) {
-                stack = haxe.CallStack.exceptionStack().map(tool.ErrorHandler.stackItemToObj);
+                stack = haxe.CallStack.exceptionStack().map(stackItemToObj);
             } else {
-                stack = haxe.CallStack.callStack().map(tool.ErrorHandler.stackItemToObj);
+                stack = haxe.CallStack.callStack().map(stackItemToObj);
             }
         } catch (e1:Dynamic) {
         }
@@ -392,10 +392,10 @@ class ErrorHandler {
         var str: String = try Std.string(e) catch (e2:Dynamic) "?????";
         var obj: ErrorReport = { error: str, stack: stack, log: log };
         if (includeSave) {
-            tool.ErrorHandler.addSave((obj : Dynamic));
+            addSave((obj : Dynamic));
         }
-        tool.ErrorHandler.prepareCommonObj((obj : Dynamic));
-        tool.ErrorHandler.prepareGameObj((obj : Dynamic));
+        prepareCommonObj((obj : Dynamic));
+        prepareGameObj((obj : Dynamic));
         var report: Dynamic = obj;
         return report;
     }
@@ -414,7 +414,7 @@ class ErrorHandler {
 #if deadcells_no_telemetry
         return;
 #end
-        if (tool.ErrorHandler.totalSent > 15) {
+        if (totalSent > 15) {
             return;
         }
         if (obj == null) {
@@ -436,12 +436,12 @@ class ErrorHandler {
             h.request(true);
         } catch (var5:Dynamic) {
         }
-        tool.ErrorHandler.totalSent++;
+        totalSent++;
     }
 
     public static function reportError(e: Dynamic, inclSave: Bool = false, isException: Bool = true): Void {
         var obj: Dynamic = try {
-            tool.ErrorHandler.prepareErrorReportObj(e, inclSave, isException);
+            prepareErrorReportObj(e, inclSave, isException);
         } catch (_:Dynamic) {
             null;
         }
@@ -454,7 +454,7 @@ class ErrorHandler {
         if (obj != null) {
             obj.catched = true;
         }
-        tool.ErrorHandler.sendReport(obj);
+        sendReport(obj);
     }
 
     public static function init(): Void {
@@ -469,9 +469,9 @@ class ErrorHandler {
                 bufferedOutput.saveLogs();
             }
             var stack: String = haxe.CallStack.toString(haxe.CallStack.exceptionStack());
-            var inclSave: Bool = tool.ErrorHandler.shouldIncludeSave(e);
+            var inclSave: Bool = shouldIncludeSave(e);
             try {
-                obj = tool.ErrorHandler.prepareErrorReportObj(e, inclSave, true);
+                obj = prepareErrorReportObj(e, inclSave, true);
             } catch (output:Dynamic) {
                 obj = null;
             }
@@ -481,7 +481,7 @@ class ErrorHandler {
                 }
             } catch (var13:Dynamic) {
             }
-            tool.ErrorHandler.sendReport(cast obj);
+            sendReport(cast obj);
             try {
                 err2 = Std.string(e);
                 err = err2;

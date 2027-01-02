@@ -246,6 +246,6 @@ class ShopReroll extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.ShopReroll.__eclids;
+        return __eclids;
     }
 }

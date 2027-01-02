@@ -9,7 +9,7 @@ import level.ZDoorContentClue;
 class RoomNode {
     public static function p_getRoomNodeFromLevelRoomNode(_levelRoomNode: LevelRoomNode): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
-        var res: tool.mod.script.RoomNode = tool.mod.script.RoomNode.p_RoomMap.get(_levelRoomNode);
+        var res: tool.mod.script.RoomNode = p_RoomMap.get(_levelRoomNode);
         if (res == null) {
             throw "null room in roommap";
         }
@@ -20,7 +20,7 @@ class RoomNode {
 
     public function new(_roomNode: LevelRoomNode) {
         this.p_RoomNode = _roomNode;
-        tool.mod.script.RoomNode.p_RoomMap.set(_roomNode, this);
+        p_RoomMap.set(_roomNode, this);
     }
 
     public static var p_RoomMap: haxe.ds.ObjectMap<Dynamic,tool.mod.script.RoomNode> = new haxe.ds.ObjectMap();
@@ -28,19 +28,19 @@ class RoomNode {
     public var parent(get, never): tool.mod.script.RoomNode;
     public function get_parent(): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
-        return tool.mod.script.RoomNode.p_RoomMap.get(this.p_RoomNode.parent);
+        return p_RoomMap.get(this.p_RoomNode.parent);
     }
 
     public var root(get, never): tool.mod.script.RoomNode;
     public function get_root(): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
-        return tool.mod.script.RoomNode.p_RoomMap.get(this.p_RoomNode.getRoot());
+        return p_RoomMap.get(this.p_RoomNode.getRoot());
     }
 
     public var firstChild(get, never): tool.mod.script.RoomNode;
     public function get_firstChild(): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
-        return tool.mod.script.RoomNode.p_RoomMap.get(this.p_RoomNode.children[0]);
+        return p_RoomMap.get(this.p_RoomNode.children[0]);
     }
 
     public var constraint(get, never): LinkConstraint;
@@ -270,21 +270,21 @@ class RoomNode {
 
     public function countChildren(_conditionFunction: ((tool.mod.script.RoomNode) -> Bool)): Int {
         tool.mod.script.Struct.p_RebuildAllRooms();
-        return this.p_RoomNode.countChildrenRec((_room) -> _conditionFunction(tool.mod.script.RoomNode.p_RoomMap.get(_room)));
+        return this.p_RoomNode.countChildrenRec((_room) -> _conditionFunction(p_RoomMap.get(_room)));
     }
 
     public function calcDistanceToCondition(_conditionFunction: ((tool.mod.script.RoomNode) -> Bool), _checkThis: Bool): Int {
         tool.mod.script.Struct.p_RebuildAllRooms();
-        return this.p_RoomNode.calcDistanceCond((_room) -> _conditionFunction(tool.mod.script.RoomNode.p_RoomMap.get(_room)), _checkThis);
+        return this.p_RoomNode.calcDistanceCond((_room) -> _conditionFunction(p_RoomMap.get(_room)), _checkThis);
     }
 
     public function searchParent(_conditionFunction: ((tool.mod.script.RoomNode) -> Bool)): tool.mod.script.RoomNode {
         tool.mod.script.Struct.p_RebuildAllRooms();
-        var roomNode: LevelRoomNode = this.p_RoomNode.searchParent((_room) -> _conditionFunction(tool.mod.script.RoomNode.p_RoomMap.get(_room)));
+        var roomNode: LevelRoomNode = this.p_RoomNode.searchParent((_room) -> _conditionFunction(p_RoomMap.get(_room)));
         if (roomNode == null) {
             return null;
         }
-        return tool.mod.script.RoomNode.p_RoomMap.get(roomNode);
+        return p_RoomMap.get(roomNode);
     }
 
     public function getChild(_index: Int): tool.mod.script.RoomNode {
@@ -292,6 +292,6 @@ class RoomNode {
         if (_index >= this.p_RoomNode.children.length) {
             throw 'index out of bounds in RoomNode.getChild(index). childrenCount = ${this.get_childrenCount()}, index = $_index';
         }
-        return tool.mod.script.RoomNode.p_RoomMap.get(this.p_RoomNode.children[_index]);
+        return p_RoomMap.get(this.p_RoomNode.children[_index]);
     }
 }

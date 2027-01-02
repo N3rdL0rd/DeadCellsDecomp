@@ -368,6 +368,6 @@ class Spikes extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.Spikes.__eclids;
+        return __eclids;
     }
 }

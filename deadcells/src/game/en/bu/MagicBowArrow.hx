@@ -53,7 +53,7 @@ class MagicBowArrow extends en.Bullet {
                 var target: Entity;
                 target = this.target;
                 var targetAng: Float = (target == null ? 0.0 : Math.atan2(target.getCenterY() - this.getCenterY(), target.getFootX() - this.getFootX()));
-                var diffAng: Float = (en.bu.MagicBowArrow.mod(targetAng - this.currAng + Math.PI, 2.0 * Math.PI) - Math.PI) / 1.9;
+                var diffAng: Float = (mod(targetAng - this.currAng + Math.PI, 2.0 * Math.PI) - Math.PI) / 1.9;
                 if (this.homingAngleThreshold < diffAng) {
                     this.currAng += this.homingAngleThreshold;
                 } else {
@@ -231,7 +231,7 @@ class MagicBowArrow extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.MagicBowArrow.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onReachMaxDist(): Void {

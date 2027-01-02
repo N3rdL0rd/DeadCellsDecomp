@@ -415,6 +415,6 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.BouncingStoneBullet.__eclids;
+        return __eclids;
     }
 }

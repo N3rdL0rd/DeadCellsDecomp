@@ -182,6 +182,6 @@ class Spawnling extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Spawnling.__eclids;
+        return __eclids;
     }
 }

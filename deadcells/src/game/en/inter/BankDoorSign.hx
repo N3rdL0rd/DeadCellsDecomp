@@ -65,6 +65,6 @@ class BankDoorSign extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.BankDoorSign.__eclids;
+        return __eclids;
     }
 }

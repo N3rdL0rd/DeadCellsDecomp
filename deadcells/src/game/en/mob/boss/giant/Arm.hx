@@ -295,8 +295,8 @@ class Arm {
         var lower2: HSprite = this.lower;
         lower2.x = handX;
         lower2.y = handY;
-        var lowerTargetX: Float = this.hand.getArmAttachPoint().x + Math.cos(upperA) * en.mob.boss.giant.Arm.UPPER_LEN;
-        var lowerTargetY: Float = this.hand.getArmAttachPoint().y + Math.sin(upperA) * en.mob.boss.giant.Arm.UPPER_LEN;
+        var lowerTargetX: Float = this.hand.getArmAttachPoint().x + Math.cos(upperA) * UPPER_LEN;
+        var lowerTargetY: Float = this.hand.getArmAttachPoint().y + Math.sin(upperA) * UPPER_LEN;
         var lowerDX: Float = handX - lowerTargetX;
         var lowerDY: Float = handY - lowerTargetY;
         var lower3: HSprite = this.lower;

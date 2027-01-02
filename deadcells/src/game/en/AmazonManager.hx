@@ -1420,7 +1420,7 @@ class AmazonManager extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.AmazonManager.__eclids;
+        return __eclids;
     }
 
     public dynamic function onBossFightRoomLeft(): Void {

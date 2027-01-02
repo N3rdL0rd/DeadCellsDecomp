@@ -351,6 +351,6 @@ class RootTrap extends en.Active {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.RootTrap.__eclids;
+        return __eclids;
     }
 }

@@ -201,6 +201,6 @@ class DookuManager extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.DookuManager.__eclids;
+        return __eclids;
     }
 }

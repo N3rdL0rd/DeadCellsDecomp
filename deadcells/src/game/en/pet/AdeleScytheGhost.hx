@@ -1506,6 +1506,6 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.pet.AdeleScytheGhost.__eclids;
+        return __eclids;
     }
 }

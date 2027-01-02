@@ -204,6 +204,6 @@ class BootlegHomunculus extends en.mob.BootlegRandom.BootlegBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.BootlegHomunculus.__eclids;
+        return __eclids;
     }
 }

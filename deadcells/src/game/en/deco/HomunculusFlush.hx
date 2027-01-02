@@ -242,6 +242,6 @@ class HomunculusFlush extends en.Deco {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.HomunculusFlush.__eclids;
+        return __eclids;
     }
 }

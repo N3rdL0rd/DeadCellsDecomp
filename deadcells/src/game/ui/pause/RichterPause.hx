@@ -617,7 +617,7 @@ class RichterPause extends Pause {
         super.update();
         if (!this.cd.has("lock") && this.controller != null) {
             var isPressedDir: Bool;
-            isPressedDir = this.curOptionId < this.options.length - 1 ? ((this.controller.isDownDir(GameAction.RIGHT)) : Bool)
+            isPressedDir = this.curOptionId < this.options.length - 1 ? (this.controller.isDownDir(GameAction.RIGHT))
                 && !this.cd.has("moveLock") : this.controller.isPressedDir(GameAction.RIGHT);
             if (isPressedDir) {
                 {
@@ -653,7 +653,7 @@ class RichterPause extends Pause {
                 var cd3: Cooldown = this.cd;
                 cd3.setF("fast", Const.value0("MenuAutoFireDelay") * this.cd.baseFps, true, null);
             }
-            var isPressedDir2: Bool = this.curOptionId > 0 ? ((this.controller.isDownDir(GameAction.LEFT)) : Bool)
+            var isPressedDir2: Bool = this.curOptionId > 0 ? (this.controller.isDownDir(GameAction.LEFT))
                 && !this.cd.has("moveLock") : this.controller.isPressedDir(GameAction.LEFT);
             if (isPressedDir2) {
                 {
@@ -691,7 +691,7 @@ class RichterPause extends Pause {
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller11.isDownDir(GameAction.DOWN);
-            var notIsDownDir: Bool = !isDownDir && !((this.controller.isDownDir(GameAction.UP)) : Bool);
+            var notIsDownDir: Bool = !isDownDir && !(this.controller.isDownDir(GameAction.UP));
             if (notIsDownDir) {
                 this.cd.unset("fast");
             }
@@ -708,7 +708,7 @@ class RichterPause extends Pause {
             }
             if (flag2) {
                 var weapon2: NewItemDesc = this.weapon;
-                if ((((weapon2.scrollableMask == null ? false : weapon2.scrollableContentHeight > weapon2.scrollableMask.height)) : Bool)) {
+                if (((weapon2.scrollableMask == null ? false : weapon2.scrollableContentHeight > weapon2.scrollableMask.height))) {
                     var scrollableContent2: h2d.Layers = weapon2.scrollableContent;
                     var y3: Float = scrollableContent2.y - Std.int(weapon2.pixelScale * 5.0);
                     scrollableContent2.y = y3;
@@ -723,7 +723,7 @@ class RichterPause extends Pause {
                     }
                 }
                 var skill2: NewItemDesc = this.skill;
-                if ((((skill2.scrollableMask == null ? false : skill2.scrollableContentHeight > skill2.scrollableMask.height)) : Bool)) {
+                if (((skill2.scrollableMask == null ? false : skill2.scrollableContentHeight > skill2.scrollableMask.height))) {
                     var scrollableContent5: h2d.Layers = skill2.scrollableContent;
                     var y4: Float = scrollableContent5.y - Std.int(skill2.pixelScale * 5.0);
                     scrollableContent5.y = y4;
@@ -751,7 +751,7 @@ class RichterPause extends Pause {
             }
             if (flag3) {
                 var weapon3: NewItemDesc = this.weapon;
-                if ((((weapon3.scrollableMask == null ? false : weapon3.scrollableContentHeight > weapon3.scrollableMask.height)) : Bool)) {
+                if (((weapon3.scrollableMask == null ? false : weapon3.scrollableContentHeight > weapon3.scrollableMask.height))) {
                     var scrollableContent8: h2d.Layers = weapon3.scrollableContent;
                     var y5: Float = scrollableContent8.y + Std.int(weapon3.pixelScale * 5.0);
                     scrollableContent8.y = y5;
@@ -766,7 +766,7 @@ class RichterPause extends Pause {
                     }
                 }
                 var skill3: NewItemDesc = this.skill;
-                if ((((skill3.scrollableMask == null ? false : skill3.scrollableContentHeight > skill3.scrollableMask.height)) : Bool)) {
+                if (((skill3.scrollableMask == null ? false : skill3.scrollableContentHeight > skill3.scrollableMask.height))) {
                     var scrollableContent11: h2d.Layers = skill3.scrollableContent;
                     var y6: Float = scrollableContent11.y + Std.int(skill3.pixelScale * 5.0);
                     scrollableContent11.y = y6;
@@ -786,7 +786,7 @@ class RichterPause extends Pause {
             var cameraSticks3: Array<Int> = controller14.getCameraSticks(true);
             this.lastDy = controller14.axisValue(GameAction.CAM_DOWN, GameAction.CAM_UP, cameraSticks3, controller14.rightDeadZone, n7);
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            if (((controller5.isPressed(GameAction.VALIDATE)) : Bool)) {
+            if ((controller5.isPressed(GameAction.VALIDATE))) {
                 Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
                 this.options[this.curOptionId].cb();
             } else {

@@ -1493,6 +1493,6 @@ class Loot extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Loot.__eclids;
+        return __eclids;
     }
 }

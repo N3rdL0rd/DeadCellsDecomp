@@ -42,6 +42,6 @@ class LancerPurple extends en.mob.Lancer {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.LancerPurple.__eclids;
+        return __eclids;
     }
 }

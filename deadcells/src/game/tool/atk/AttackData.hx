@@ -39,18 +39,18 @@ class AttackData {
         if (n > 0) {
             pool[n - 1] = cast null;
         }
-        tool.atk.AttackData.POOL = pool;
+        POOL = pool;
         for (i in 0...n) {
-            tool.atk.AttackData.POOL[i] = new tool.atk.AttackData();
+            POOL[i] = new tool.atk.AttackData();
         }
     }
 
     public static function _create(source: Entity, baseDmg: Dynamic, tier: Null<Int>): tool.atk.AttackData {
-        var a: tool.atk.AttackData = tool.atk.AttackData.POOL[tool.atk.AttackData.CURIDX];
-        tool.atk.AttackData.CURIDX++;
-        var curidx: Int = tool.atk.AttackData.CURIDX;
-        if (curidx >= tool.atk.AttackData.POOL.length) {
-            tool.atk.AttackData.CURIDX = 0;
+        var a: tool.atk.AttackData = POOL[CURIDX];
+        CURIDX++;
+        var curidx: Int = CURIDX;
+        if (curidx >= POOL.length) {
+            CURIDX = 0;
         }
         a.init(source, baseDmg);
         if (tier != null) {

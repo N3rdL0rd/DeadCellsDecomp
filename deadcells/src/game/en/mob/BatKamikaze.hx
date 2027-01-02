@@ -250,6 +250,6 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.BatKamikaze.__eclids;
+        return __eclids;
     }
 }

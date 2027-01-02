@@ -305,6 +305,6 @@ class S_Fly extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.S_Fly.__eclids;
+        return __eclids;
     }
 }

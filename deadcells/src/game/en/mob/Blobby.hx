@@ -795,6 +795,6 @@ if (levelMap2.collisions[caseX + belowCy * levelMap2.wid] & 8 != 0) {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Blobby.__eclids;
+        return __eclids;
     }
 }

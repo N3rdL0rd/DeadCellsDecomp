@@ -109,20 +109,20 @@ class DLC {
 
     public static function showStore(id: tool.DLCId): Void {
 #if !deadcells_no_steam
-        Native.n34661_activate_overlay_store(tool.DLC.getSteamId(id), 0);
+        Native.n34661_activate_overlay_store(getSteamId(id), 0);
 #end
     }
 
     public static function dlcIsPressHidden(dlc: String): Bool {
         var installMaskCacheDirty: Bool;
         if (dlc != null) {
-            var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc);
+            var enumFromCdbId: tool.DLCId = getEnumFromCdbId(dlc);
             installMaskCacheDirty = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
                 var installMask: Int = 0;
                 var n: Int = 1;
                 for (allEnum in Type.allEnums(tool.DLCId)) {
-                    if (Api.isDlcInstalled(tool.DLC.getSteamId(allEnum))) {
+                    if (Api.isDlcInstalled(getSteamId(allEnum))) {
                         installMask = installMask | n;
                     }
                     n = n << 1;
@@ -156,7 +156,7 @@ class DLC {
         if (inf != null && (inf : Dynamic).dlc != null) {
             var infDlc: Dynamic = (inf : Dynamic).dlc;
             var infDlc2: String = (infDlc == null ? null : Std.string(infDlc));
-            if (tool.DLC.dlcIsPressHidden(infDlc2)) {
+            if (dlcIsPressHidden(infDlc2)) {
                 return true;
             }
         }
@@ -165,16 +165,16 @@ class DLC {
 
     public static function itemIsPressHidden(k: String): Bool {
         var inf = Data.item.byId.get(k);
-        return tool.DLC.cdbIsPressHidden(cast inf);
+        return cdbIsPressHidden(cast inf);
     }
 
     public static function levelIsPressHidden(k: String): Bool {
         var inf = Data.level.byId.get(k);
-        return tool.DLC.cdbIsPressHidden(cast inf);
+        return cdbIsPressHidden(cast inf);
     }
 
     public static function mobIsPressHidden(k: String): Bool {
         var inf = Data.mob.byId.get(k);
-        return tool.DLC.cdbIsPressHidden(cast inf);
+        return cdbIsPressHidden(cast inf);
     }
 }

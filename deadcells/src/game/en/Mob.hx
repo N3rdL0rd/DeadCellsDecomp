@@ -551,7 +551,7 @@ class Mob extends Entity {
     }
 
     @:generated public static function createSideKick(h: en.Hero, k: String, cx: Int, cy: Int, tier: Int): en.Mob {
-        var e: en.Mob = en.Mob.create(k, h._level, cx, cy, tier);
+        var e: en.Mob = create(k, h._level, cx, cy, tier);
         h.addSideKick(e);
         e.team = h._team;
         e.parent = h;
@@ -1347,7 +1347,7 @@ class Mob extends Entity {
         } else {
             outType = this.getAltEliteForm();
         }
-        var e: en.Mob = en.Mob.create(outType, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
+        var e: en.Mob = create(outType, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
         this.initPokebombElite(e);
         this.destroy();
         return e;
@@ -2244,7 +2244,7 @@ class Mob extends Entity {
                     if (!this.cd.hasSetF("eliteCloneInit", (99999.0) * this.cd.baseFps, false)) {
                         var value17: Bool;
                         var value17: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-                        var e: en.Mob = en.Mob.create(this.type, this._level, this.cx, this.cy, Std.int(value17));
+                        var e: en.Mob = create(this.type, this._level, this.cx, this.cy, Std.int(value17));
                         e.setElite(true);
                         var current: Float = this.life * cast(inf.props.life, Float);
                         var max: Int = Math.round(this.maxLife * cast(inf.props.life, Float));
@@ -3896,7 +3896,7 @@ class Mob extends Entity {
             this._level.fx.dirtExplosion(this.getFootX(), this.getCenterY(), 24.0, cast(mInf.flesh1, Int), cast(mInf.flesh2, Int));
             var propsPower: Dynamic = aInf.props.power; var propsPower3:Float; { var rng:libs.Rand = null; var fixed:Bool = false; if(propsPower==null) propsPower3=0.0; else switch(Type.typeof(propsPower)){ case TInt,TFloat:propsPower3=cast(propsPower,Float); case TBool:propsPower3=cast(propsPower,Bool)==true ? 1.0 : 0.0; case TClass(cl): switch(cl){ case Array: var a:Array<Float> = propsPower; if(a.length==1){ if(fixed || Cdb.NO_RANDOM)propsPower3=a[0];else { var base=a[0]; var mult:Float; if(rng==null) mult=0.9+Math.random()*0.20000000000000007; else { var u=(rng.seed * 16807.0) % 2147483647.0; rng.seed=u; mult=0.9 + ((Std.int(u) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007; } var value = base*mult; var result:Float = Type.typeof(a[0])==Type.ValueType.TInt ? (Std.int(value>0 ? value+0.5 : value<0 ? value-0.5 : 0.0):Float) : value; propsPower3=result; } }else if(fixed)propsPower3=(a[0]+a[1])*0.5;else if(rng==null){ var lo=a[0];var hi=a[1]; propsPower3=lo + Math.random()*(hi-lo); }else{ var lo=a[0]; var seed=(rng.seed*16807.0)%2147483647.0; rng.seed=seed; propsPower3=lo+((Std.int(seed)&1073741823):Int)%10007/10007.0*(a[1]-lo); } case String: propsPower3=cast(Std.parseInt("0x"+(propsPower==null?null:Std.string(propsPower)).substr(1,999)),Int); default:propsPower3=0.0; } default:propsPower3=0.0; } }
             var n: Int = Std.int((propsPower3 > 0.0 ? propsPower3 + 0.5 : (propsPower3 < 0.0 ? propsPower3 - 0.5 : 0.0)));
-            for(i in 0...n){var tier:Float=(this.brutalityTier+this.survivalTier+this.tacticTier)/3.0;var createSideKick=en.Mob.createSideKick(this._level.game.hero,mInf.id.toString(),this.cx,this.cy,Std.int(tier));
+            for(i in 0...n){var tier:Float=(this.brutalityTier+this.survivalTier+this.tacticTier)/3.0;var createSideKick=createSideKick(this._level.game.hero,mInf.id.toString(),this.cx,this.cy,Std.int(tier));
                 var e: en.mob.S_HeroWorm = (cast createSideKick : en.mob.S_HeroWorm);
                 e.bump(this.lastAtkData==null?0.0:this.lastAtkData.dirSourceToTarget()*0.1,-0.3,null);
                 e.setDurationS(cast(aInf.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
@@ -7020,7 +7020,7 @@ class Mob extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Mob.__eclids;
+        return __eclids;
     }
 }
 

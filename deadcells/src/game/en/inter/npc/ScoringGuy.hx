@@ -105,6 +105,6 @@ class ScoringGuy extends en.inter.Npc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.ScoringGuy.__eclids;
+        return __eclids;
     }
 }

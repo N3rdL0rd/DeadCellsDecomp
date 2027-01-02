@@ -63,6 +63,6 @@ class BankNpcDoor extends en.inter.Door {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.door.BankNpcDoor.__eclids;
+        return __eclids;
     }
 }

@@ -546,6 +546,6 @@ class Spinner extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Spinner.__eclids;
+        return __eclids;
     }
 }

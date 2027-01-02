@@ -573,6 +573,6 @@ class TreasureChest extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.TreasureChest.__eclids;
+        return __eclids;
     }
 }

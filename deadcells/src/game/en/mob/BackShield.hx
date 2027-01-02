@@ -382,6 +382,6 @@ class BackShield extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.BackShield.__eclids;
+        return __eclids;
     }
 }

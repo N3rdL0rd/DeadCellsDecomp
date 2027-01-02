@@ -32,7 +32,7 @@ class Lava extends en.LevelTrap {
                 var refCy: Int = ref.cy;
                 l.rect.cy = n < refCy ? n : refCy;
                 l.rect.hei = l.rect.hei - (l.rect.cy - old);
-                en.ltrap.Lava.moveNeighbourLavaDownTo(map, lavas, l.rect);
+                moveNeighbourLavaDownTo(map, lavas, l.rect);
             }
         }
     }
@@ -74,7 +74,7 @@ class Lava extends en.LevelTrap {
                     flag2 = false;
                 }
                 if (flag2) {
-                    en.ltrap.Lava.moveNeighbourLavaDownTo(map, lavas, a.rect);
+                    moveNeighbourLavaDownTo(map, lavas, a.rect);
                 }
             }
         }
@@ -488,6 +488,6 @@ class Lava extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.Lava.__eclids;
+        return __eclids;
     }
 }

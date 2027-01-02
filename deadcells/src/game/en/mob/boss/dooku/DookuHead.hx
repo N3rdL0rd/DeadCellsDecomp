@@ -256,6 +256,6 @@ class DookuHead extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.dooku.DookuHead.__eclids;
+        return __eclids;
     }
 }

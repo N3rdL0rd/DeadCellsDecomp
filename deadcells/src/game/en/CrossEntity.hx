@@ -158,7 +158,7 @@ class CrossEntity extends Entity {
                 super.setAffectS(123, 99999.0, this.parent.getHighestAffectValue(123), null);
             }
         }
-        var nbOnion: Int = en.CrossEntity.NB_ONION;
+        var nbOnion: Int = NB_ONION;
         var fakeCrosses: Array<en.CrossEntity.CrossFake> = ([] : Array<en.CrossEntity.CrossFake>);
         if (nbOnion > 0) {
             fakeCrosses[nbOnion - 1] = cast null;
@@ -166,7 +166,7 @@ class CrossEntity extends Entity {
         this.fakeCrosses = fakeCrosses;
         this.registering = false;
         this.registeredPos = cast hl.types.ArrayBase.allocF64(new hl.Bytes(0), 0);
-        this.counter = -en.CrossEntity.DELAY_COUNTER * 2;
+        this.counter = -DELAY_COUNTER * 2;
         this.registerBeginCounter = -1;
         this.stayBeginCounter = -1;
         this.returnBeginCounter = -1;
@@ -186,7 +186,7 @@ class CrossEntity extends Entity {
         var color: Int;
         var propsColor: Null<Int> = this.infos.props.color;
         var propsColor2: Null<Int> = this.infos.props.color2;
-        var value: Float = i / en.CrossEntity.NB_ONION;
+        var value: Float = i / NB_ONION;
         var enumIndex: Int = Type.enumIndex(Type.typeof(propsColor));
         switch (enumIndex) {
             case 1:
@@ -307,9 +307,9 @@ class CrossEntity extends Entity {
                     }
                 }
             }
-            if (this.counter < en.CrossEntity.DELAY_COUNTER * en.CrossEntity.NB_ONION) {
+            if (this.counter < DELAY_COUNTER * NB_ONION) {
                 for (i in 0...en.CrossEntity.NB_ONION) {
-                    if (this.counter == en.CrossEntity.DELAY_COUNTER * i) {
+                    if (this.counter == DELAY_COUNTER * i) {
                         this.fakeCrosses[i].activate(this.spr.rotation + Math.PI * 0.25 * (i + 1));
                     }
                 }
@@ -476,6 +476,6 @@ class CrossEntity extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.CrossEntity.__eclids;
+        return __eclids;
     }
 }

@@ -634,6 +634,6 @@ class BootlegShovelman extends en.mob.BootlegRandom.BootlegBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.BootlegShovelman.__eclids;
+        return __eclids;
     }
 }

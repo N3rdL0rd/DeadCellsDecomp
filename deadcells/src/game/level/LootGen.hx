@@ -139,7 +139,7 @@ class LootGen {
         this.lInfos = (maps[0].infos);
         this.mobTier = maps[0].mobDmgTier;
         this.lootLevel = maps[0].lootLevel;
-        level.LootGen.LAST_LOG = ([] : Array<LootLogLine>);
+        LAST_LOG = ([] : Array<LootLogLine>);
         this.rooms = ([] : Array<Room>);
         this.platforms = ([] : Array<Platform>);
         for (map in maps) {
@@ -173,7 +173,7 @@ class LootGen {
         if (Main.ME == null) {
             return "LargeVeggie";
         }
-        var kind: FoodKind = Main.ME.options.foodKindEnum == FoodKind.Random ? level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)] : Main.ME.options.foodKindEnum;
+        var kind: FoodKind = Main.ME.options.foodKindEnum == FoodKind.Random ? trueFoodKinds[Std.random(trueFoodKinds.length)] : Main.ME.options.foodKindEnum;
         switch (kind) {
             case Random:
                 throw "Random is not a true kind of food.";
@@ -213,7 +213,7 @@ class LootGen {
         if (Main.ME == null) {
             return "SmallVeggie";
         }
-        var kind: FoodKind = Main.ME.options.foodKindEnum == FoodKind.Random ? level.LootGen.trueFoodKinds[Std.random(level.LootGen.trueFoodKinds.length)] : Main.ME.options.foodKindEnum;
+        var kind: FoodKind = Main.ME.options.foodKindEnum == FoodKind.Random ? trueFoodKinds[Std.random(trueFoodKinds.length)] : Main.ME.options.foodKindEnum;
         switch (kind) {
             case Random:
                 throw "Random is not a true kind of food.";
@@ -859,14 +859,14 @@ class LootGen {
         var loots: Array<tool.InventItem> = [this.pickAny(1, 0, 0), this.pickAny(0, 1, 0)];
         for (item in loots) {
             if (item == null) {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available on boss rewards", c: 16711680 });
+                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available on boss rewards", c: 16711680 });
                 var varSep: String = null;
                 if (varSep == null) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                    LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + varSep + " ============================================================", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: "====== " + varSep + " ============================================================", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
                 continue;
             }
@@ -962,13 +962,13 @@ class LootGen {
                     total--;
                 }
                 if (total > 0.0) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string("Couldn't place " + total + " cells"), c: 16711680 });
+                    LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string("Couldn't place " + total + " cells"), c: 16711680 });
                     var separator:String = null; if(separator == null){
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                     } else {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + separator + " ============================================================", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: "====== " + separator + " ============================================================", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                     }
                 }
             }
@@ -1073,13 +1073,13 @@ class LootGen {
                     var mobM: Mob = mob.m;
                     mobM.loots.push(LootType.InvItem(item));
                 } else {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for healing", c: 16711680 });
+                    LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for healing", c: 16711680 });
                     var separator:String = null; if(separator == null){
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                     } else {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + separator + " ============================================================", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: "====== " + separator + " ============================================================", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                     }
                 }
             }
@@ -1100,13 +1100,13 @@ class LootGen {
                 var arrayPick: Dynamic = rseed5.arrayPick(cast list3);
                 var mob:MobInRoom = arrayPick;
                 if (mob == null) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for random item", c: 16711680 });
+                    LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for random item", c: 16711680 });
                     var separator:String = null; if(separator == null){
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                     } else {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + separator + " ============================================================", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: "====== " + separator + " ============================================================", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                     }
                     break;
                 }
@@ -1116,13 +1116,13 @@ class LootGen {
                     var mobM2: Mob = mob.m;
                     mobM2.loots.push(LootType.InvItem(item));
                 } else {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available on random mob", c: 16711680 });
+                    LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available on random mob", c: 16711680 });
                     var separator:String = null; if(separator == null){
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                     } else {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + separator + " ============================================================", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: "====== " + separator + " ============================================================", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                     }
                 }
             }
@@ -1150,14 +1150,14 @@ class LootGen {
                 this.finalizeItem(item, null, mob.r, ["mob"]);
                 mob.m.loots.push(LootType.InvItem(item));
             } else {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for random item", c: 16711680 });
+                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for random item", c: 16711680 });
                 var varSep: String = null;
                 if (varSep == null) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                    LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + varSep + " ============================================================", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: "====== " + varSep + " ============================================================", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
             }
         }
@@ -1787,8 +1787,8 @@ class LootGen {
                                             if (iLeft != null && iRight != null) {
                                                 this.finalizeItem(iLeft,null,room,["multiTreas"]);this.addFreeItemAt(room,Std.int(rect.cx+rect.wid*0.5)-3,rect.cy+rect.hei-1,iLeft,null);this.finalizeItem(iRight,null,room,["multiTreas"]);this.addFreeItemAt(room,Std.int(rect.cx+rect.wid*0.5)+3,rect.cy+rect.hei-1,iRight,null);
                                             } else {
-                                                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No Weapon or tool.skill.OldSkill available for this MultiTreasure chest", c: 16711680 });
-                                                var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                                                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No Weapon or tool.skill.OldSkill available for this MultiTreasure chest", c: 16711680 });
+                                                var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                                             }
                                         }
                                     } else {
@@ -1819,7 +1819,7 @@ class LootGen {
                 }
                 if (data.roomLoot != null) {
                     var getInfectedFood=function(big: Bool): tool.InventItem {
-                        var food: tool.InventItem = (big ? tool.InventItem.fromItem(level.LootGen.getLargeHealingKind(), 1) : tool.InventItem.fromItem(level.LootGen.getSmallHealingKind(), 1));
+                        var food: tool.InventItem = (big ? tool.InventItem.fromItem(getLargeHealingKind(), 1) : tool.InventItem.fromItem(getSmallHealingKind(), 1));
                         food.addAffix("InfectedFood", true);
                         return food;
                     };
@@ -1854,8 +1854,8 @@ class LootGen {
                         room.loots.push(RoomLoot.LoreEventGlobalDrop(item));
                     } else {
                         var obj:Dynamic="Cannot draw "+data.roomLoot+" as loreEvent item in "+Std.string(room);
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
-                        var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                        LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
+                        var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                     }
                 }
             }
@@ -1892,7 +1892,7 @@ class LootGen {
                 if (n8 == null) {
                     n8 = 16777215;
                 }
-                lastLog = cast level.LootGen.LAST_LOG;
+                lastLog = cast LAST_LOG;
                 if (item != null) {
                     var iKind: tool.InventItemKind = item.kind;
                     switch (iKind) {
@@ -1964,9 +1964,9 @@ class LootGen {
                 }
             }
             this.rseed = new Rand(this.baseSeed + 4);
-            level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-            level.LootGen.LAST_LOG.push({icon:null,str:"====== "+"SHOPS"+" ============================================================",c:16777215});
-            level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+            LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+            LAST_LOG.push({icon:null,str:"====== "+"SHOPS"+" ============================================================",c:16777215});
+            LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
             var shopMimicPickedShop: Room = null;
             if (this.user != null && this.user.userStats.hasSeenMob("ShopMimic") && this.user.game.spawnMimicInNextLevel && !this.user.game.isInSubMode && !Main.ME.options.assistMode.lockMimicSpawn && !this.isBank) {
                 var shopCount: Array<Room> = ([] : Array<Room>);
@@ -1991,8 +1991,8 @@ class LootGen {
                     var genDataForcedMerchantType: MerchantType = room.genData.forcedMerchantType;
                     if (genDataForcedMerchantType == null) {
                         var obj3:Dynamic="Invalid forced shop: "+Std.string(room.genData.forcedMerchantType);
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj3), c: 16711680 });
-                        var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                        LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj3), c: 16711680 });
+                        var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                         var weapons: MerchantType = MerchantType.Weapons;
                         type = weapons;
                         this.makeGearShop(this.weaponPool, hasCats, rerolls, shopItems, this.weaponGroups);
@@ -2013,8 +2013,8 @@ class LootGen {
                                 this.makeGearShop(this.weaponPool, hasCats, rerolls, shopItems, this.weaponGroups);
                             default:
                                 var obj4:Dynamic="Invalid forced shop: "+Std.string(room.genData.forcedMerchantType);
-                                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj4), c: 16711680 });
-                                var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj4), c: 16711680 });
+                                var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                                 var weapons3: MerchantType = MerchantType.Weapons;
                                 type = weapons3;
                                 this.makeGearShop(this.weaponPool, hasCats, rerolls, shopItems, this.weaponGroups);
@@ -2064,7 +2064,7 @@ class LootGen {
                     stsKeyMake = true;
                     item=merchantKey;}
                 this.finalizeShop(type, shopItems, room, shopMimicPickedShop != null && shopMimicPickedShop == room);
-                var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
             }
         }
         this.rseed = new Rand(this.baseSeed + 18);
@@ -2072,7 +2072,7 @@ class LootGen {
             var dh=new tool.DecisionHelper<Room>(lootRooms);dh.remove(function(r)return r.spawnDistance<l.minDistToSpawn||(l.maxDistToSpawn!=null&&r.spawnDistance>cast(l.maxDistToSpawn,Int))||r.flags.toInt()&2048!=0);for(k in 0...dh.elementsCount){if(!dh.all[k].out){var r=dh.all[k].item;var row=dh.all[k];var score=row.score;var n:Null<Int>=owner.occupiedRooms.exists(r)?owner.occupiedRooms.get(r):0;row.score=score+ -cast(n,Int)*2;}}dh.score(function(r)return owner.rseed.rand());var r2=dh.getBest();
             if (r2 == null) {
                 var obj5:Dynamic="No room for specific loot "+l.kind;
-                item=null;var noIcon:h2d.Tile=null;var item7:h2d.Tile;var lastLog2=level.LootGen.LAST_LOG;
+                item=null;var noIcon:h2d.Tile=null;var item7:h2d.Tile;var lastLog2=LAST_LOG;
                 if(item!=null){
                     var kind2: tool.InventItemKind = item.kind;
                     switch (kind2) {
@@ -2147,7 +2147,7 @@ class LootGen {
                 if (n13 == null) {
                     n13 = 16777215;
                 }
-                lastLog3 = cast level.LootGen.LAST_LOG;
+                lastLog3 = cast LAST_LOG;
                 if (item != null) {
                     var kind3: tool.InventItemKind = item.kind;
                     switch (kind3) {
@@ -2184,17 +2184,17 @@ class LootGen {
                 lastLog3.push({ icon: item7, str: Std.string(obj6), c: cast(n13, Int) });
                 this.addFreeItemIn(r2, item);
             } else {
-                level.LootGen.LAST_LOG.push({icon:null,str:" >>> ERROR: "+Std.string("Cannot force item "+l.kind),c:16711680});
-                var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                LAST_LOG.push({icon:null,str:" >>> ERROR: "+Std.string("Cannot force item "+l.kind),c:16711680});
+                var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
             }
         }
         if (this.lInfos.group == Data.Level_group.Scoring) {
-            var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+            var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
             {var noItem:tool.InventItem=null;var noIcon:h2d.Tile=null;var item7:h2d.Tile;var n14: Null<Int> = 35583;
                 if (n14 == null) {
                     n14 = 16777215;
                 }
-                var lastLog8=level.LootGen.LAST_LOG;
+                var lastLog8=LAST_LOG;
                 if(noItem!=null){
                     var kind4: tool.InventItemKind = noItem.kind;
                     switch (kind4) {
@@ -2234,7 +2234,7 @@ class LootGen {
                 i++;
                 var dh=new tool.DecisionHelper<Room>(lootRooms);dh.keepOnly(function(r)return r.rType=="Combat");for(k in 0...dh.elementsCount){if(!dh.all[k].out){var r=dh.all[k].item;var row=dh.all[k];var score=row.score;var n:Null<Int>=owner.occupiedRooms.exists(r)?owner.occupiedRooms.get(r):0;row.score=score+ -cast(n,Int)*2;}}dh.score(function(r)return owner.rseed.rand());var r2=dh.getBest();
                 if (r2 == null) {
-                    var noItem:tool.InventItem=null;var noIcon:h2d.Tile=null;var item7:h2d.Tile;var lastLog4=level.LootGen.LAST_LOG;
+                    var noItem:tool.InventItem=null;var noIcon:h2d.Tile=null;var item7:h2d.Tile;var lastLog4=LAST_LOG;
                     if(noItem!=null){
                         var kind5: tool.InventItemKind = noItem.kind;
                         switch (kind5) {
@@ -2276,7 +2276,7 @@ class LootGen {
                 if (n15 == null) {
                     n15 = 16777215;
                 }
-                lastLog5 = cast level.LootGen.LAST_LOG;
+                lastLog5 = cast LAST_LOG;
                 if (i != null) {
                     var i1Kind: tool.InventItemKind = i.kind;
                     switch (i1Kind) {
@@ -2315,9 +2315,9 @@ class LootGen {
             }
         }
         this.rseed = new Rand(this.baseSeed + 42);
-        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + "SCROLLS" + " ============================================================", c: 16777215 });
-        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+        LAST_LOG.push({ icon: null, str: "====== " + "SCROLLS" + " ============================================================", c: 16777215 });
+        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
         var existingScrollRooms:Array<Room>=new Array();
         var canHostScroll: ((Room) -> Bool) = function(r: Room): Bool {
             if (r.spawnDistance >= 2 && r.rGroup != 6 && r.rGroup != 7 && r.rGroup != 9 && r.rGroup != 10 && r.rGroup != 8 && r.rGroup != 11 && (this.lInfos.id == Data.LevelKind.PrisonCourtyard || !r.hasParents("LadderGate", true)) && (this.lInfos.id == Data.LevelKind.Crypt || !r.hasParents("TeleportGate", true)) && !r.hasParents("WallJumpGate", true) && (this.lInfos.id == Data.LevelKind.SewerDepths || !r.hasParents("BreakableGroundGate", true)) && !r.hasParents("TimedDoor", true) && (this.isBank && !r.hasParents("NoScrollsParent", true) && r.rGroup != 111 || !this.isBank)) {
@@ -2340,7 +2340,7 @@ class LootGen {
             while (true) {
                 if(this.lFlags & (1 << ((5:Int)))!=0&&scrollMobs.length>0){var m:MobInRoom=this.rseed.arraySplice(scrollMobs);m.m.loots.push(LootType.InvItem(i));
                     var obj8:Dynamic="Added scroll "+Std.string(i)+" on mob "+Std.string(m);
-                    var noItem:tool.InventItem=null;var noIcon:h2d.Tile=null;var item7:h2d.Tile;var lastLog6=level.LootGen.LAST_LOG;
+                    var noItem:tool.InventItem=null;var noIcon:h2d.Tile=null;var item7:h2d.Tile;var lastLog6=LAST_LOG;
                     if(noItem!=null){
                         var kind6: tool.InventItemKind = noItem.kind;
                         switch (kind6) {
@@ -2386,7 +2386,7 @@ class LootGen {
                         if (n16 == null) {
                             n16 = 16777215;
                         }
-                        var lastLog9=level.LootGen.LAST_LOG;
+                        var lastLog9=LAST_LOG;
                         if(noItem!=null){
                             var kind2: tool.InventItemKind = noItem.kind;
                             switch (kind2) {
@@ -2445,7 +2445,7 @@ class LootGen {
                         if (color2 == null) {
                             color2 = 16777215;
                         }
-                        var lastLog10=level.LootGen.LAST_LOG;
+                        var lastLog10=LAST_LOG;
                         if (i != null) {
                             var kind3: tool.InventItemKind = i.kind;
                             switch (kind3) {
@@ -2504,9 +2504,9 @@ class LootGen {
             }
             upgrades++;
         }
-        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-        level.LootGen.LAST_LOG.push({icon:null,str:"====== "+"MARKER RELATED LOOTS"+" ============================================================",c:16777215});
-        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+        LAST_LOG.push({icon:null,str:"====== "+"MARKER RELATED LOOTS"+" ============================================================",c:16777215});
+        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
         for (room in this.rooms) {
             var armoryCheck=!this.armory||room.rTemplate=="PrisonArmory"||room.rTemplate=="TrainingArmory";
             for (marker in (cast room.markers : Array<Marker>)) {
@@ -2651,8 +2651,8 @@ class LootGen {
                                 item.addAffix("StartItem");
                                 this.addFreeItemAt(room, cx, cy, item, null);
                             } else {
-                                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random shield", c: 16711680 });
-                                var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random shield", c: 16711680 });
+                                var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                             }}
                     case "RandomHeal":
                         var i3=this.pickHealing(100,15,true);
@@ -2669,10 +2669,10 @@ class LootGen {
                                     iLevelBonus=0;
                                 }
                                 if (room.rType == "BuyableTreasure") {
-                                    if(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).chargedObjectDisabled){this.finalizeItem(item2,iLevelBonus,room,["moneyDoor"]);this.addFreeItemAt(room,cx,cy,item2,null);}else{level.LootGen.LAST_LOG.push({icon:null,str:" >>> ERROR: "+Std.string("Cannot add buyable loot at "+cx+" - "+cy),c:16711680});var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}}}else{if(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).freeObjectDisabled){if(room.rGroup==6)this.finalizeItem(item2,iLevelBonus,room,["needLadder"]);else if(room.rGroup==7)this.finalizeItem(item2,iLevelBonus,room,["needTeleport"]);else this.finalizeItem(item2,iLevelBonus,room,null);this.addFreeItemAt(room,cx,cy,item2,null);}
+                                    if(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).chargedObjectDisabled){this.finalizeItem(item2,iLevelBonus,room,["moneyDoor"]);this.addFreeItemAt(room,cx,cy,item2,null);}else{LAST_LOG.push({icon:null,str:" >>> ERROR: "+Std.string("Cannot add buyable loot at "+cx+" - "+cy),c:16711680});var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}}}else{if(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).freeObjectDisabled){if(room.rGroup==6)this.finalizeItem(item2,iLevelBonus,room,["needLadder"]);else if(room.rGroup==7)this.finalizeItem(item2,iLevelBonus,room,["needTeleport"]);else this.finalizeItem(item2,iLevelBonus,room,null);this.addFreeItemAt(room,cx,cy,item2,null);}
                                 }
                             } else {
-                                level.LootGen.LAST_LOG.push({icon:null,str:" >>> ERROR: "+Std.string("Cannot add random loot at "+cx+" - "+cy),c:16711680});var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                                LAST_LOG.push({icon:null,str:" >>> ERROR: "+Std.string("Cannot add random loot at "+cx+" - "+cy),c:16711680});var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                             }}
                     case "RandomMinorGem":
                         if(!this.hasItemAt(room,cx,cy)){
@@ -2685,7 +2685,7 @@ class LootGen {
                                     this.finalizeItem(item, null, room, null);
                                     this.addFreeItemAt(room, cx, cy, item, null);
                                 } else {
-                                    level.LootGen.LAST_LOG.push({icon:null,str:" >>> ERROR: "+Std.string("Cannot add random minor loot at "+cx+" - "+cy),c:16711680});var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                                    LAST_LOG.push({icon:null,str:" >>> ERROR: "+Std.string("Cannot add random minor loot at "+cx+" - "+cy),c:16711680});var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                                 }
                             } else {
                                 var gem: tool.InventItem = tool.InventItem.fromItem((this.rseed.rand() < 0.1 ? "BigGem" : "MediumGem"), null);this.finalizeItem(gem,null,room,["LdMinor"]);
@@ -2702,55 +2702,55 @@ class LootGen {
                                 item.addAffix("StartItem");
                                 this.addFreeItemAt(room, cx, cy, item, this.armory);
                             } else {
-                                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random amulet", c: 16711680 });
-                                var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random amulet", c: 16711680 });
+                                var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                             }}
                     case "StartBow":
                         if((!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).getPreset()!=CGPreset.GlassNinja)){
                             var item: tool.InventItem = null;
                             if(this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("RandomBow"))&&this.user.itemMeta.hasUnlockedItem("RandomBow")&&armoryCheck){
-                                var all:Array<Data.Item>=[];for(item13 in Data.item.all.castArray()){if(item13.droppable&&item13.group==Data.Item_group.Ranged&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(item13.id.toString()))&&(owner.armory||!level.LootGen.isDualWeapon(item13)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(item13.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){{all.push(item13);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
+                                var all:Array<Data.Item>=[];for(item13 in Data.item.all.castArray()){if(item13.droppable&&item13.group==Data.Item_group.Ranged&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(item13.id.toString()))&&(owner.armory||!isDualWeapon(item13)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(item13.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){{all.push(item13);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
                             }else if(armoryCheck)item=tool.InventItem.fromItem("StartBow",null);
                             if (item != null) {
                                 this.finalizeItem(item, null, (null:Room), null);
                                 item.addAffix("StartItem");
                                 this.addFreeItemAt(room, cx, cy, item, null);
                             } else {
-                                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random bow", c: 16711680 });
-                                var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random bow", c: 16711680 });
+                                var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                             }}
                     case "StartCC":
                         if(this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("RandomCC"))&&(this.user.itemMeta.hasUnlockedItem("RandomCC")||this.lInfos.group==Data.Level_group.Scoring)&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).getPreset()!=CGPreset.GlassNinja)&&armoryCheck){
-                            var all:Array<Data.Item>=[];for(e in Data.item.all.castArray()){if(e.droppable&&e.group==Data.Item_group.Melee&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(e.id.toString()))&&(owner.armory||!level.LootGen.isDualWeapon(e)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(e.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){var canDrop=function():Bool{ var kindId: String; var lInfosGroup: Int = owner.lInfos.group.toInt(); if (lInfosGroup != 4) { return true; } for (regLoot in owner.regLoots) { if (regLoot.i.getKindId() == e.id.toString()) { return false; } } return true;};if(canDrop()){all.push(e);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
+                            var all:Array<Data.Item>=[];for(e in Data.item.all.castArray()){if(e.droppable&&e.group==Data.Item_group.Melee&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(e.id.toString()))&&(owner.armory||!isDualWeapon(e)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(e.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){var canDrop=function():Bool{ var kindId: String; var lInfosGroup: Int = owner.lInfos.group.toInt(); if (lInfosGroup != 4) { return true; } for (regLoot in owner.regLoots) { if (regLoot.i.getKindId() == e.id.toString()) { return false; } } return true;};if(canDrop()){all.push(e);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
                             if (item != null) {
                                 this.finalizeItem(item, null, (null:Room), null);
                                 item.addAffix("StartItem");
                                 this.addFreeItemAt(room, cx, cy, item, null);
                             } else {
-                                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random sword", c: 16711680 });
-                                var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random sword", c: 16711680 });
+                                var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                             }
                         }
                     case "StartShield":
                         if((!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).getPreset()!=CGPreset.GlassNinja)){
                             var item: tool.InventItem = null;
                             if(this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("RandomShield"))&&this.user.itemMeta.hasUnlockedItem("RandomShield")&&(this.lInfos.group!=Data.Level_group.Scoring||((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).getPreset()!=CGPreset.GlassNinja)&&armoryCheck){
-                                var all:Array<Data.Item>=[];for(item18 in Data.item.all.castArray()){if(item18.droppable&&item18.group==Data.Item_group.Shield&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(item18.id.toString()))&&(owner.armory||!level.LootGen.isDualWeapon(item18)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(item18.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){{all.push(item18);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
+                                var all:Array<Data.Item>=[];for(item18 in Data.item.all.castArray()){if(item18.droppable&&item18.group==Data.Item_group.Shield&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(item18.id.toString()))&&(owner.armory||!isDualWeapon(item18)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(item18.id.toString())||owner.lInfos.group==Data.Level_group.Scoring)){{all.push(item18);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id.toString(),null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
                             }else if(armoryCheck)item=tool.InventItem.fromItem("StartShield",null);
                             if (item != null) {
                                 this.finalizeItem(item, null, (null:Room), null);
                                 item.addAffix("StartItem");
                                 this.addFreeItemAt(room, cx, cy, item, null);
                             } else {
-                                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random shield", c: 16711680 });
-                                var title:String=null;if(title==null){level.LootGen.LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});level.LootGen.LAST_LOG.push({icon:null,str:" ",c:16777215});}
+                                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Cannot add the start random shield", c: 16711680 });
+                                var title:String=null;if(title==null){LAST_LOG.push({icon:null,str:"------------------------------------------------------",c:4935796});}else{LAST_LOG.push({icon:null,str:" ",c:16777215});LAST_LOG.push({icon:null,str:"====== "+title+" ============================================================",c:16777215});LAST_LOG.push({icon:null,str:" ",c:16777215});}
                             }}
                 }
             }
         }
-        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + "FORGE UPGRADES & LEGENDARIES" + " ============================================================", c: 16777215 });
-        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+        LAST_LOG.push({ icon: null, str: "====== " + "FORGE UPGRADES & LEGENDARIES" + " ============================================================", c: 16777215 });
+        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
         if (this.user != null) {
             var obj9: Array<Float>;
             var n: Int;
@@ -2796,7 +2796,7 @@ class LootGen {
                         if (n25 == null) {
                             n25 = 16777215;
                         }
-                        var lastLog7=level.LootGen.LAST_LOG;
+                        var lastLog7=LAST_LOG;
                         if(noItem!=null){
                             kind = noItem.kind;
                             switch (kind) {
@@ -2870,13 +2870,13 @@ class LootGen {
             }
             content.push(item);
         } else {
-            level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available for this cursed chest", c: 16711680 });
+            LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available for this cursed chest", c: 16711680 });
             if (null == null) {
-                level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
             } else {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
             }
         }
         var str2: String = (pr.Game.ME != null && pr.Game.ME.data._twitchMode && pr.Game.ME != null && pr.Game.ME.data.twitchCommunityScroll ? "TwitchAnyUp" : (this.lInfos.group == Data.Level_group.Scoring ? "AllUp" : "AnyUp"));
@@ -2978,13 +2978,13 @@ class LootGen {
                 var item: tool.InventItem = this.pickAny(1, 1, 0);
                 var c: Data.Truelle;
                 if (item == null && bonusItems == null) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available for this chest", c: 16711680 });
+                    LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No item available for this chest", c: 16711680 });
                     if (null == null) {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                     } else {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                     }
                     return;
                 }
@@ -3173,8 +3173,8 @@ class LootGen {
 
     public function pickHealing(chanceSmall: Int, chanceLarge: Int, canBeInfected: Bool): tool.InventItem {
         var rlist: RandList<tool.InventItem> = new RandList(this.rseed.random, cast null);
-        rlist.add(tool.InventItem.fromItem(level.LootGen.getSmallHealingKind(), 1), chanceSmall);
-        rlist.add(tool.InventItem.fromItem(level.LootGen.getLargeHealingKind(), 1), chanceLarge);
+        rlist.add(tool.InventItem.fromItem(getSmallHealingKind(), 1), chanceSmall);
+        rlist.add(tool.InventItem.fromItem(getLargeHealingKind(), 1), chanceLarge);
         var i: tool.InventItem = rlist.draw(null);
         if (this.user.br_hasInfection()) {
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null).prctOfInfectedFood >= 0.0) {
@@ -3362,13 +3362,13 @@ class LootGen {
             var pt: tool.CPoint = this.pickLootPointIn(r);
             if (pt == null) {
                 var obj: Dynamic = "Failed to add gold nugget in " + Std.string(r);
-                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
+                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
                 if (null == null) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                    LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
                 return false;
             }
@@ -3380,13 +3380,13 @@ class LootGen {
             }
             return true;
         }
-        level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Tried to add gold nugget in null room", c: 16711680 });
+        LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "Tried to add gold nugget in null room", c: 16711680 });
         if (null == null) {
-            level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+            LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
         } else {
-            level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-            level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
-            level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+            LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+            LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+            LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
         }
         return false;
     }
@@ -3423,7 +3423,7 @@ class LootGen {
             var r: Room = lMap.getRoomAt(s.pt.cx, s.pt.cy);
             if (r == null) {
                 var obj: Dynamic = 'invalid hiddenBlock spot ${s.pt.cx},${s.pt.cy} for ${Std.string(i)}';
-                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj), c: 12658701 });
+                LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj), c: 12658701 });
             } else {
                 var pfLMap: LevelMap = s.pf.lMap;
                 var leftPtCx: Int = s.pt.cx - 1;
@@ -3537,14 +3537,14 @@ class LootGen {
                 return r;
             }
         }
-        level.LootGen.LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string("no more hiddenBlockSpot available" + (hasForcedSubset ? " (using forced spot subset)" : "")), c: 12658701 });
-        level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "ERROR: no room for it anywhere :(", c: 16711680 });
+        LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string("no more hiddenBlockSpot available" + (hasForcedSubset ? " (using forced spot subset)" : "")), c: 12658701 });
+        LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "ERROR: no room for it anywhere :(", c: 16711680 });
         if (null == null) {
-            level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+            LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
         } else {
-            level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-            level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================" , c: 16777215 });
-            level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+            LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+            LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================" , c: 16777215 });
+            LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
         }
         return null;
     }
@@ -3582,14 +3582,14 @@ class LootGen {
                 alt = pickAny;
             }
             if (alt == null) {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string("No alt item for blueprint " + k), c: 16711680 });
+                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string("No alt item for blueprint " + k), c: 16711680 });
                 var section: String = null;
                 if (section == null) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                    LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + section + " ============================================================", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: "====== " + section + " ============================================================", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
                 return;
             }
@@ -3602,7 +3602,7 @@ class LootGen {
         if (n == null) {
             n = 16777215;
         }
-        var lastLog: Array<LootLogLine> = cast level.LootGen.LAST_LOG;
+        var lastLog: Array<LootLogLine> = cast LAST_LOG;
         var item: h2d.Tile;
         if (alt != null) {
             var altKind: tool.InventItemKind = alt.kind;
@@ -3693,28 +3693,28 @@ class LootGen {
         var tierColor2: Null<Int>;
         if (r == null) {
             var obj: Dynamic = 'Null room at $cx,$cy for ${Std.string(i)}';
-            level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
+            LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
             var section: String = null;
             if (section == null) {
-                level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
             } else {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + section + " ============================================================", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: "====== " + section + " ============================================================", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
             }
             return;
         }
         r.map.addPlatformOccupation(cx, cy, 2);
         if (this.hasItemAt(r, cx, cy)) {
             var obj2: Dynamic = 'Already have an item in ${Std.string(r)} (tried adding ${Std.string(i)})';
-            level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj2), c: 16711680 });
+            LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj2), c: 16711680 });
             var section: String = null;
             if (section == null) {
-                level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
             } else {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + section + " ============================================================", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: "====== " + section + " ============================================================", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
             }
         }
         r.map.addPlatformOccupation(cx, cy, 1);
@@ -3749,7 +3749,7 @@ class LootGen {
         if (tierColor2 == null) {
             tierColor2 = 16777215;
         }
-        var lastLog: Array<LootLogLine> = cast level.LootGen.LAST_LOG;
+        var lastLog: Array<LootLogLine> = cast LAST_LOG;
         var item: h2d.Tile;
         if (i != null) {
             switch (i.kind) {
@@ -3794,13 +3794,13 @@ class LootGen {
         var pt: tool.CPoint = this.pickLootPointIn(r);
         if (pt == null) {
             var obj: Dynamic = 'Failed to add ${Std.string(i)} in ${Std.string(r)}';
-            level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
+            LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
             if (null == null) {
-                level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
             } else {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
             }
             return false;
         }
@@ -4021,14 +4021,14 @@ class LootGen {
         while (true) {
             if (!this.itemGen.generateStats(i, this.user, true, (null : Array<String>))) {
                 var obj: Dynamic = "Failed to generate affixes for legendary " + Std.string(i) + "!";
-                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
+                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
                 var varSep: String = null;
                 if (varSep == null) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                    LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + varSep + " ============================================================", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: "====== " + varSep + " ============================================================", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
             }
             var tries2: Int = tries;
@@ -4041,7 +4041,7 @@ class LootGen {
         this.itemGen.finalizeLegendary(i);
         if (!this.isUnique(i)) {
             var obj2: Dynamic = "failed to make legendary " + Std.string(i) + " unique!";
-            level.LootGen.LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj2), c: 12658701 });
+            LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj2), c: 12658701 });
         }
         var tMap: haxe.ds.StringMap<Bool> = new haxe.ds.StringMap<Bool>();
         if (tags != null) {
@@ -4119,21 +4119,21 @@ class LootGen {
                 var generateStats = this.itemGen.generateStats(i, this.user, 0, pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.legendary && i.canReceiveAffix("Legendary"), colorless, forceAdvanced, (null : Array<String>));
                 if (!generateStats) {
                     var obj: Dynamic = "Failed to generate affixes for " + Std.string(i) + "!";
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
+                    LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
                     var label: String = null;
                     if (label == null) {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                     } else {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + label + " ============================================================", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: "====== " + label + " ============================================================", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                     }
                 }
                 if (!(tries-- > 0 && !this.isUnique(i))) { break; }
             }
             if (!this.isUnique(i)) {
                 var obj2: Dynamic = "failed to make " + Std.string(i) + " unique!";
-                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj2), c: 12658701 });
+                LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj2), c: 12658701 });
             }
         }
         var tMap: haxe.ds.StringMap<Bool> = new haxe.ds.StringMap<Bool>();
@@ -4485,7 +4485,7 @@ class LootGen {
 	if (n2 == null) {
 		n2 = 16777215;
 	}
-	var lastLog: Array<LootLogLine> = cast level.LootGen.LAST_LOG;
+	var lastLog: Array<LootLogLine> = cast LAST_LOG;
 	var icon: h2d.Tile;
 	if (item != null) {
 		icon = switch (item.kind) {
@@ -4689,13 +4689,13 @@ class LootGen {
                 }
                 totalValue += prettifyPrice;
             } else {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for random gem", c: 16711680 });
+                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for random gem", c: 16711680 });
                 if (null == null) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                    LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
             }
         }
@@ -4719,13 +4719,13 @@ class LootGen {
             if (e != null) {
                 this.addGemToMob(e, "CursedGem");
             } else {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for cursed gem", c: 16711680 });
+                LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "No mob for cursed gem", c: 16711680 });
                 if (null == null) {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                    LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                    LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
             }
         }
@@ -4908,7 +4908,7 @@ class LootGen {
             this.finalizeItem(gem, null, room, ["hidden"]);
         } else {
             var obj: Dynamic = "not enough hidden block spot for " + Std.string(gem);
-            level.LootGen.LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj), c: 12658701 });
+            LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj), c: 12658701 });
         }
     }
 
@@ -5827,26 +5827,26 @@ class LootGen {
                     item.p = item.i.getDefaultPriceWithAffixes();
                 } else {
                     var obj: Dynamic = "Null item in shop " + Std.string(room);
-                    level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
+                    LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj), c: 16711680 });
                     if (null == null) {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                        LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                     } else {
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
-                        level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                        LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                     }
                     mItems.splice(i, 1);
                 }
             }
         } else {
             var obj2: Dynamic = "Empty shop " + Std.string(type);
-            level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj2), c: 16711680 });
+            LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(obj2), c: 16711680 });
             if (null == null) {
-                level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
+                LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
             } else {
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
-                level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+                LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
             }
         }
         var m: MerchantData = new MerchantData(type, mItems, room.rType == "ShopMimic" || isMimic);

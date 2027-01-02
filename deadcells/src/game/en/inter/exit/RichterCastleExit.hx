@@ -33,6 +33,6 @@ class RichterCastleExit extends en.inter.exit.BgDoor {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.exit.RichterCastleExit.__eclids;
+        return __eclids;
     }
 }

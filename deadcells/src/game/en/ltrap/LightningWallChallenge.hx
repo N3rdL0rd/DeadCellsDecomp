@@ -268,6 +268,6 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.LightningWallChallenge.__eclids;
+        return __eclids;
     }
 }

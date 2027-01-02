@@ -458,6 +458,6 @@ class Duelist extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Duelist.__eclids;
+        return __eclids;
     }
 }

@@ -82,7 +82,7 @@ class LockedDoor extends en.inter.Door {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.door.LockedDoor.__eclids;
+        return __eclids;
     }
 }
 

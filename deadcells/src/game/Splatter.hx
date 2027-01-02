@@ -13,12 +13,12 @@ class Splatter {
 
     public static function create(lvl: pr.Level, k: String = "bloodSplatter", x: Float, y: Float, col: Null<Int> = 11730948): Splatter {
         var gridId: Int = Std.int(x / 4.0) + Std.int(y / 4.0) * lvl.map.wid;
-        if (Splatter.GRID.get(gridId) != null) {
+        if (GRID.get(gridId) != null) {
             return null;
         }
         var splat: Splatter = new Splatter(lvl, k, x, y, col);
         splat.gridId = gridId;
-        Splatter.GRID.set(gridId, splat);
+        GRID.set(gridId, splat);
         return splat;
     }
 
@@ -28,7 +28,7 @@ class Splatter {
         }
         var t: Float = 0.23;
         var freq: Int = 6;
-        Splatter.create(lvl, "bloodDots", x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
+        create(lvl, "bloodDots", x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
         var value: Float = dist / freq;
         var n: Int;
         if (value > 0.0) {
@@ -45,7 +45,7 @@ class Splatter {
         for (i in 0...n) {
             var a: Float = ang + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
             var d: Float = dist * i / n + Math.random() * 10.0;
-            var e: Splatter = Splatter.create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
+            var e: Splatter = create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
             if (e != null) {
                 e.spr.scaleX *= (0.9 + Math.random() * 0.09999999999999998) * (0.9 + 0.1 * (1.0 - i / n));
                 e.spr.scaleY *= (0.6 + Math.random() * 0.30000000000000004) * (0.8 + 0.2 * (1.0 - i / n));
@@ -71,7 +71,7 @@ class Splatter {
         }
         var t: Float = 0.23;
         var freq: Int = 8;
-        Splatter.create(lvl, "bloodDots", x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
+        create(lvl, "bloodDots", x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
         var value: Float = dist / freq;
         var n: Int;
         if (value > 0.0) {
@@ -88,7 +88,7 @@ class Splatter {
         for (i in 0...n) {
             var a: Float = ang + (0.1 + Math.random() * 0.1) * (Std.random(2) * 2 - 1);
             var d: Float = dist * i / n + Math.random() * 10.0;
-            var e: Splatter = Splatter.create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
+            var e: Splatter = create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
             if (e != null) {
                 e.spr.scaleX *= (0.6 + Math.random() * 0.20000000000000007) * (0.5 + 0.5 * (1.0 - i / n));
                 e.spr.scaleY *= (0.3 + Math.random() * 0.2) * (0.5 + 0.5 * (1.0 - i / n));
@@ -125,7 +125,7 @@ class Splatter {
             var eCenterY: Float = e.getCenterY();
             var sinVal: Float = Math.sin(a);
             var value5: Float = e.hei * 0.5;
-            var e: Splatter = Splatter.create(level2, "bloodSplatter", offsetX, eCenterY + sinVal * (d + Math.random() * value5), null);
+            var e: Splatter = create(level2, "bloodSplatter", offsetX, eCenterY + sinVal * (d + Math.random() * value5), null);
             if (e != null) {
                 e.spr.rotation = (Math.random() * 6.28 : Float);
                 var e1Spr: HSpriteBE = e.spr;
@@ -143,7 +143,7 @@ class Splatter {
         for (i in 0...n) {
             a = 6.28 * i / n;
             d = 20.0 + Math.random() * 30.0;
-            var e2: Splatter = Splatter.create(e._level, "bloodDots", e.getFootX() + Math.cos(a) * d, e.getCenterY() + Math.sin(a) * d, null);
+            var e2: Splatter = create(e._level, "bloodDots", e.getFootX() + Math.cos(a) * d, e.getCenterY() + Math.sin(a) * d, null);
             if (e2 != null) {
                 e2.spr.rotation = a + (Math.random() * 0.3 * (Std.random(2) * 2 - 1) : Float);
                 var e2Spr: HSpriteBE = e2.spr;
@@ -168,14 +168,14 @@ class Splatter {
         if (e.lastAtkData != null) {
             x -= e.lastAtkData.dirSourceToTarget() * 25;
         }
-        var s: Splatter = Splatter.create(e._level, "bloodSplatter", x, y, null);
+        var s: Splatter = create(e._level, "bloodSplatter", x, y, null);
         if (s != null) {
             var rotation: Float = Math.random() * 6.28;
             s.spr.rotation = rotation;
             var sSpr: HSpriteBE = s.spr;
             sSpr.scaleX = sSpr.scaleY = 0.5 + Math.random() * 0.19999999999999996;
         }
-        s = Splatter.create(e._level, "bloodDots", x, y, null);
+        s = create(e._level, "bloodDots", x, y, null);
         if (s != null) {
             var rotation2: Float = Math.random() * 6.28;
             s.spr.rotation = rotation2;
@@ -202,13 +202,13 @@ class Splatter {
         if (e.lastAtkData != null) {
             x -= e.lastAtkData.dirSourceToTarget() * 25;
         }
-        var s: Splatter = Splatter.create(e._level, "bloodSplatter", x, y, null);
+        var s: Splatter = create(e._level, "bloodSplatter", x, y, null);
         if (s != null) {
             s.spr.rotation = Math.random() * 6.28;
             var sSpr: HSpriteBE = s.spr;
             sSpr.scaleX = sSpr.scaleY = 0.8 + Math.random() * 0.19999999999999996;
         }
-        s = Splatter.create(e._level, "bloodDots", x, y, null);
+        s = create(e._level, "bloodDots", x, y, null);
         if (s != null) {
             s.spr.rotation = Math.random() * 6.28;
             var sSpr2: HSpriteBE = s.spr;
@@ -290,8 +290,8 @@ class Splatter {
     }
 
     public function dispose(): Void {
-        if (Splatter.GRID.get(this.gridId) == this) {
-            Splatter.GRID.remove(this.gridId);
+        if (GRID.get(this.gridId) == this) {
+            GRID.remove(this.gridId);
         }
         this.level.splatters.remove(this);
         this.spr.remove();

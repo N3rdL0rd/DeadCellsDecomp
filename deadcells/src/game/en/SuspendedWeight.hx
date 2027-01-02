@@ -188,6 +188,6 @@ class SuspendedWeight extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.SuspendedWeight.__eclids;
+        return __eclids;
     }
 }

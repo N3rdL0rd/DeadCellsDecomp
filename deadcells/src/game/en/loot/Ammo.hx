@@ -552,7 +552,7 @@ class Ammo extends en.Loot {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.Ammo.__eclids;
+        return __eclids;
     }
 
     public dynamic function onManualPickUp(): Void {

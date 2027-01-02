@@ -279,6 +279,6 @@ class UnstablePF extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.UnstablePF.__eclids;
+        return __eclids;
     }
 }

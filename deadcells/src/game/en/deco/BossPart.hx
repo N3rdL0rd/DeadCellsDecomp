@@ -87,11 +87,11 @@ class BossPart extends en.deco.Pendulum {
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         super.initTingle(dir, fromHero);
-        if (en.deco.BossPart.tingleSounds == null) {
-            en.deco.BossPart.tingleSounds = [hxd.Res.sfx.env.chain_bottle1, hxd.Res.sfx.env.chain_bottle2, hxd.Res.sfx.env.chain_bottle3, hxd.Res.sfx.env.chain_bottle4];
+        if (tingleSounds == null) {
+            tingleSounds = [hxd.Res.sfx.env.chain_bottle1, hxd.Res.sfx.env.chain_bottle2, hxd.Res.sfx.env.chain_bottle3, hxd.Res.sfx.env.chain_bottle4];
         }
         if (fromHero) {
-            this._level.lAudio.playEventAt(en.deco.BossPart.tingleSounds[Std.random(en.deco.BossPart.tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
+            this._level.lAudio.playEventAt(tingleSounds[Std.random(tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
         }
     }
 
@@ -108,6 +108,6 @@ class BossPart extends en.deco.Pendulum {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.BossPart.__eclids;
+        return __eclids;
     }
 }

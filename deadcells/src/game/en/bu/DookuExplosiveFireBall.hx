@@ -105,7 +105,7 @@ class DookuExplosiveFireBall extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.DookuExplosiveFireBall.__eclids;
+        return __eclids;
     }
 
     public override dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {

@@ -239,6 +239,6 @@ class Blueprint extends en.Loot {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.Blueprint.__eclids;
+        return __eclids;
     }
 }

@@ -97,6 +97,6 @@ class DookuRock extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.DookuRock.__eclids;
+        return __eclids;
     }
 }

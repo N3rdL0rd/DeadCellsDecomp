@@ -247,6 +247,6 @@ class FireTurret extends en.active.Turret {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.FireTurret.__eclids;
+        return __eclids;
     }
 }

@@ -434,6 +434,6 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.tpet.CaptainChicken.__eclids;
+        return __eclids;
     }
 }

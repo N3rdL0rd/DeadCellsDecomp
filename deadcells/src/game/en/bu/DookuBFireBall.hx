@@ -46,7 +46,7 @@ class DookuBFireBall extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.DookuBFireBall.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

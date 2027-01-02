@@ -1624,7 +1624,7 @@ if (t <= 0.0) {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Bullet.__eclids;
+        return __eclids;
     }
 
     public dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {

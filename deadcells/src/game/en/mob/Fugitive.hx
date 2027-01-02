@@ -847,6 +847,6 @@ class Fugitive extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Fugitive.__eclids;
+        return __eclids;
     }
 }

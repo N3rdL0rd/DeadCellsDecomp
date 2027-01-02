@@ -52,7 +52,7 @@ class TwitchMessage {
             return true;
         }
         if (this.rawMsg.indexOf(w, null) == 0) {
-            for (c in tool.TwitchMessage.separators) {
+            for (c in separators) {
                 if (this.rawMsg.charCodeAt(w.length) == c) {
                     return true;
                 }
@@ -65,7 +65,7 @@ class TwitchMessage {
         var ret: String = "";
         var i: Int = 0;
         while (i < this.rawMsg.length) {
-            for (c in tool.TwitchMessage.separators) {
+            for (c in separators) {
                 if (this.rawMsg.charCodeAt(i) == c) {
                     break;
                 }
@@ -81,7 +81,7 @@ class TwitchMessage {
     public function rawWithoutFirstWord(): String {
         var i: Int = 0;
         while (i < this.rawMsg.length) {
-            for (c in tool.TwitchMessage.separators) {
+            for (c in separators) {
                 if (this.rawMsg.charCodeAt(i) == c) {
                     return this.rawMsg.substr(i + 1, null);
                 }

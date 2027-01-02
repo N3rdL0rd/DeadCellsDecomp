@@ -64,6 +64,6 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.RetractableSpikesChallenge.__eclids;
+        return __eclids;
     }
 }

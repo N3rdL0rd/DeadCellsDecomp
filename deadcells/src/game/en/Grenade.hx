@@ -802,7 +802,7 @@ if (t <= 0.0) {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Grenade.__eclids;
+        return __eclids;
     }
 
     public dynamic function onDispose(): Void {

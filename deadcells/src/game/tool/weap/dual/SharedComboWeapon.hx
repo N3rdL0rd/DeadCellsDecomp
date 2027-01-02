@@ -14,7 +14,7 @@ class SharedComboWeapon extends tool.Weapon {
     public override function get_cycle(): Int {
         if (this.share) {
             if (this.skills != null) {
-                var sharedComboWeaponSharedCycle: Int = tool.weap.dual.SharedComboWeapon.sharedCycle;
+                var sharedComboWeaponSharedCycle: Int = sharedCycle;
                 var prevSkillCount: Int = this.skills.length - 1;
                 return (sharedComboWeaponSharedCycle < prevSkillCount ? sharedComboWeaponSharedCycle : prevSkillCount);
             }
@@ -25,7 +25,7 @@ class SharedComboWeapon extends tool.Weapon {
 
     public override function set_cycle(v: Int): Int {
         if (this.share) {
-            tool.weap.dual.SharedComboWeapon.sharedCycle = v;
+            sharedCycle = v;
             return v;
         }
         return super.set_cycle(v);
@@ -38,7 +38,7 @@ class SharedComboWeapon extends tool.Weapon {
             }
         }
         super.cancelChain();
-        tool.weap.dual.SharedComboWeapon.sharedCombo = ([] : Array<tool.Weapon>);
+        sharedCombo = ([] : Array<tool.Weapon>);
     }
 
     public override function incrementCycle(): Void {
@@ -46,10 +46,10 @@ class SharedComboWeapon extends tool.Weapon {
         if (this.share) {
             if (super.isLastCycle()) {
                 this.cycle = 0;
-                tool.weap.dual.SharedComboWeapon.sharedCombo = ([] : Array<tool.Weapon>);
+                sharedCombo = ([] : Array<tool.Weapon>);
             } else {
                 self.cycle = self.cycle + 1;
-                tool.weap.dual.SharedComboWeapon.sharedCombo.push(this);
+                sharedCombo.push(this);
             }
         } else {
             super.incrementCycle();

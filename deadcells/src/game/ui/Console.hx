@@ -37,7 +37,7 @@ class Console extends h2d.Console {
         super(Assets.font12, null);
         this.flags = new haxe.ds.StringMap<Dynamic>();
         Main.ME.root.addChildAt(this, Const.ROOT_DP_DEBUG);
-        ui.Console.ME = this;
+        ME = this;
         this.logBuffer = new tool.RingBuffer(100);
         super.addCommand("cls", "Clear log", ([] : Array<ConsoleArgDesc>), function(): Void { this.logTxt.text = ""; });
         super.addCommand("gpu", "Show GPU infos", ([] : Array<ConsoleArgDesc>), function() {
@@ -60,19 +60,19 @@ class Console extends h2d.Console {
             this.log("Controller used: " + name2, null);
         }
     });
-        this.flags.set(ui.Console.HIDE_DEBUG, true);
+        this.flags.set(HIDE_DEBUG, true);
         super.addCommand("memorydump", "Create memory dump file", ([] : Array<ConsoleArgDesc>), () -> hl.Gc.dumpMemory(null));
         super.addCommand("toggleUI", "Toggle all UI", ([] : Array<ConsoleArgDesc>), function() {
         var color: Null<Int>;
-        var hideUi: String = ui.Console.HIDE_UI;
+        var hideUi: String = HIDE_UI;
         if (this.flags.exists(hideUi)) {
             this.flags.remove(hideUi);
         } else {
             this.flags.set(hideUi, true);
         }
         this.updateUIVisibility();
-        var str: String = (this.flags.exists(ui.Console.HIDE_UI) ? "OFF" : "ON");
-        if (this.flags.exists(ui.Console.HIDE_UI)) {
+        var str: String = (this.flags.exists(HIDE_UI) ? "OFF" : "ON");
+        if (this.flags.exists(HIDE_UI)) {
             color = 16711680;
         } else {
             color = 65280;
@@ -123,14 +123,14 @@ class Console extends h2d.Console {
     });
         super.addCommand("gif", "to set the game for the Gifs", ([] : Array<ConsoleArgDesc>), function() {
         var color: Null<Int>;
-        var v: Bool = !this.flags.exists(ui.Console.HIDE_UI);
-        this.flags.set(ui.Console.VP, v);
+        var v: Bool = !this.flags.exists(HIDE_UI);
+        this.flags.set(VP, v);
         this.flags.set("nofx", v);
-        this.flags.set(ui.Console.HIDE_DEBUG, v);
-        this.flags.set(ui.Console.HIDE_UI, v);
+        this.flags.set(HIDE_DEBUG, v);
+        this.flags.set(HIDE_UI, v);
         this.updateUIVisibility();
-        var str3: String = (this.flags.exists(ui.Console.HIDE_UI) ? "OFF" : "ON");
-        if (this.flags.exists(ui.Console.HIDE_UI)) {
+        var str3: String = (this.flags.exists(HIDE_UI) ? "OFF" : "ON");
+        if (this.flags.exists(HIDE_UI)) {
             color = 16711680;
         } else {
             color = 65280;
@@ -219,12 +219,12 @@ class Console extends h2d.Console {
 
     public function updateUIVisibility(): Void {
         for (w in Window.ALL) {
-            w.root.visible = !this.flags.exists(ui.Console.HIDE_UI);
+            w.root.visible = !this.flags.exists(HIDE_UI);
         }
         if (pr.Game.ME != null && pr.Game.ME.log != null) {
-            pr.Game.ME.log.root.visible = !this.flags.exists(ui.Console.HIDE_UI);
+            pr.Game.ME.log.root.visible = !this.flags.exists(HIDE_UI);
         }
-        super.set_visible(!this.flags.exists(ui.Console.HIDE_UI) && !this.flags.exists(ui.Console.HIDE_CONSOLE));
+        super.set_visible(!this.flags.exists(HIDE_UI) && !this.flags.exists(HIDE_CONSOLE));
     }
 
     public function activateDebug(): Void {
@@ -489,8 +489,8 @@ class Console extends h2d.Console {
 
     public override function onRemove(): Void {
         super.onRemove();
-        if (ui.Console.ME == this) {
-            ui.Console.ME = null;
+        if (ME == this) {
+            ME = null;
         }
     }
 }

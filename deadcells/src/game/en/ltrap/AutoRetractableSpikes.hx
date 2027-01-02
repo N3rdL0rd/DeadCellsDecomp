@@ -63,6 +63,6 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.AutoRetractableSpikes.__eclids;
+        return __eclids;
     }
 }

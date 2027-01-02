@@ -107,7 +107,7 @@ class HealFlask extends tool.mainSkills.Heal {
 
     public override function setFlaskGlow(): Void {
         var colorsData = this.hero.getGlowColorsData();
-        colorsData.push({ key: tool.mainSkills.HealFlask.FLASK_GLOW_KEY, inner: cast(this.skillInfos.props.color, Int) });
+        colorsData.push({ key: FLASK_GLOW_KEY, inner: cast(this.skillInfos.props.color, Int) });
         this.hero.setGlowDatas(colorsData, null);
     }
 

@@ -257,6 +257,6 @@ class Hurler extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.Hurler.__eclids;
+        return __eclids;
     }
 }

@@ -84,6 +84,6 @@ class EtheralDoorSocle extends en.Active {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.active.EtheralDoorSocle.__eclids;
+        return __eclids;
     }
 }

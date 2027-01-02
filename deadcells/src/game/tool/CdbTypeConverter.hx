@@ -41,7 +41,7 @@ class CdbTypeConverter {
 				var glowData: CdbGlowData = (info.glowData : Array<Dynamic>)[i];
 				var animationTextureMask: h3d.mat.Texture = null;
 				if (glowData.isAnimated) {
-					var noiseTexture = tool.CdbTypeConverter.convertNoiseTextureEnum(glowData.animationMask);
+					var noiseTexture = convertNoiseTextureEnum(glowData.animationMask);
 					animationTextureMask = Assets.getNoiseTexture(noiseTexture);
 				}
 				colorsData.push({ key: glowData.glowKey, inner: glowData.glowInner, outer: glowData.glowOuter, power: glowData.power, animationTextureMask: animationTextureMask, animationSpeed: glowData.animationSpeed, animationIntensity: glowData.animationIntensity });

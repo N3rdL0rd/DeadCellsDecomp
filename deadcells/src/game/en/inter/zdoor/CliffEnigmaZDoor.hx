@@ -162,6 +162,6 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.zdoor.CliffEnigmaZDoor.__eclids;
+        return __eclids;
     }
 }

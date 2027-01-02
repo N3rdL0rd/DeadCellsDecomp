@@ -271,6 +271,6 @@ class PullBomb extends en.LevelTrap {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.PullBomb.__eclids;
+        return __eclids;
     }
 }

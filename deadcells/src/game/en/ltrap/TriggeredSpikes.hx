@@ -144,6 +144,6 @@ class TriggeredSpikes extends en.ltrap.Spikes {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.TriggeredSpikes.__eclids;
+        return __eclids;
     }
 }

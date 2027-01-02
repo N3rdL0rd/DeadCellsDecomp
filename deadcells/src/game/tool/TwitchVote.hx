@@ -64,7 +64,7 @@ class TwitchVote implements hxbit.Serializable {
     public var oldTime: Float;
 
     public function new() {
-        this.uniqID = tool.TwitchVote.uniqIDGlobal++;
+        this.uniqID = uniqIDGlobal++;
         this.visible = true;
         pr.Game.ME.twitchVotes.push(this);
         this.cd = new tool.Cooldown(60.0, null);

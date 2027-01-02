@@ -75,6 +75,6 @@ class EnemyGrenadeHardy extends en.Grenade {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.gr.EnemyGrenadeHardy.__eclids;
+        return __eclids;
     }
 }

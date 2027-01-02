@@ -70,7 +70,7 @@ class PetMob extends en.Mob {
     }
 
     public static function tryToBuff(e: Entity, i: tool.InventItem): Null<Bool> {
-        var petMobs: Array<en.pet.PetMob> = en.pet.PetMob.findAll(e, i);
+        var petMobs: Array<en.pet.PetMob> = findAll(e, i);
         if (petMobs == null) {
             return null;
         }
@@ -555,6 +555,6 @@ class PetMob extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.pet.PetMob.__eclids;
+        return __eclids;
     }
 }

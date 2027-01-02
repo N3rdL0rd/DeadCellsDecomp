@@ -51,6 +51,6 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.LauncherExplosiveBarrel.__eclids;
+        return __eclids;
     }
 }

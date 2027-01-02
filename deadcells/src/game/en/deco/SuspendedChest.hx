@@ -58,11 +58,11 @@ class SuspendedChest extends en.deco.Pendulum {
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
         super.initTingle(dir, fromHero);
-        if (en.deco.SuspendedChest.tingleSounds == null) {
-            en.deco.SuspendedChest.tingleSounds = [hxd.Res.sfx.env.chain_cage1, hxd.Res.sfx.env.chain_cage2, hxd.Res.sfx.env.chain_cage3, hxd.Res.sfx.env.chain_cage4];
+        if (tingleSounds == null) {
+            tingleSounds = [hxd.Res.sfx.env.chain_cage1, hxd.Res.sfx.env.chain_cage2, hxd.Res.sfx.env.chain_cage3, hxd.Res.sfx.env.chain_cage4];
         }
         if (fromHero && !this.cd.has("tingleSound")) {
-            this._level.lAudio.playEventAt(en.deco.SuspendedChest.tingleSounds[Std.random(en.deco.SuspendedChest.tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
+            this._level.lAudio.playEventAt(tingleSounds[Std.random(tingleSounds.length)], (this.spr != null ? this.spr.x : this.getFootX()), (this.spr != null ? this.spr.y : this.getFootY()), null, null, null);
             this.cd.setF("tingleSound", 0.2 * this.cd.baseFps, false);
         }
     }
@@ -72,6 +72,6 @@ class SuspendedChest extends en.deco.Pendulum {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.SuspendedChest.__eclids;
+        return __eclids;
     }
 }

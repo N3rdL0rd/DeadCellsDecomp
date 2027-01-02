@@ -352,6 +352,6 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.GardenerSickleBullet.__eclids;
+        return __eclids;
     }
 }

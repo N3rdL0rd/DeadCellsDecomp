@@ -56,6 +56,6 @@ class ATSwitch extends en.inter.button.Button {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.button.ATSwitch.__eclids;
+        return __eclids;
     }
 }

@@ -278,6 +278,6 @@ var n3: Bool;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.FireBall.__eclids;
+        return __eclids;
     }
 }

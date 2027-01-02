@@ -623,6 +623,6 @@ class CrossbowMan extends en.Mob {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.CrossbowMan.__eclids;
+        return __eclids;
     }
 }

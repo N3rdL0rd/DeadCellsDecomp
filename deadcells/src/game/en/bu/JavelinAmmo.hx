@@ -205,6 +205,6 @@ class JavelinAmmo extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.JavelinAmmo.__eclids;
+        return __eclids;
     }
 }

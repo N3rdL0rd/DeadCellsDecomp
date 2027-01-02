@@ -348,7 +348,7 @@ this.ang += ({
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Boomerang.__eclids;
+        return __eclids;
     }
 
     public dynamic function onDispose(): Void {

@@ -43,7 +43,7 @@ class TwitchChest extends en.Interactive {
         super.set_targetable(true);
         super.set_team(this._level.teamMob);
         this.dontStopBullets = true;
-        super.initLife(en.inter.TwitchChest.DMG_PER_VOTE, null);
+        super.initLife(DMG_PER_VOTE, null);
         super.setAffectS(26, 99999.0);
         super.setAffectS(25, 99999.0);
         super.setAffectS(21, 99999.0);
@@ -338,18 +338,18 @@ class TwitchChest extends en.Interactive {
         if (!this.cd.hasSetF("triggered", 99999.0 * this.cd.baseFps, false)) {
             var u: Int = this._level.game.twitch.countRecentActiveUsers();
             if (u <= 5) {
-                super.initLife(en.inter.TwitchChest.DMG_PER_VOTE * 10, null);
+                super.initLife(DMG_PER_VOTE * 10, null);
             } else {
                 if (u <= 10) {
-                    super.initLife(en.inter.TwitchChest.DMG_PER_VOTE * 20, null);
+                    super.initLife(DMG_PER_VOTE * 20, null);
                 } else {
                     if (u <= 50) {
-                        super.initLife(en.inter.TwitchChest.DMG_PER_VOTE * 40, null);
+                        super.initLife(DMG_PER_VOTE * 40, null);
                     } else {
                         if (u <= 200) {
-                            super.initLife(en.inter.TwitchChest.DMG_PER_VOTE * 60, null);
+                            super.initLife(DMG_PER_VOTE * 60, null);
                         } else {
-                            super.initLife(en.inter.TwitchChest.DMG_PER_VOTE * 100, null);
+                            super.initLife(DMG_PER_VOTE * 100, null);
                         }
                     }
                 }
@@ -435,6 +435,6 @@ class TwitchChest extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.TwitchChest.__eclids;
+        return __eclids;
     }
 }

@@ -149,6 +149,6 @@ class ExitToRichterCastle extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.ExitToRichterCastle.__eclids;
+        return __eclids;
     }
 }

@@ -932,16 +932,16 @@ class HeroWeaponsManager extends tool.HeroManager {
                 if (meleeWeapon != null) {
                     meleeWeapon.autoAimSpecialModeAuto(true);
                 } else {
-                    if (tool.hero.HeroWeaponsManager.defSword == null) {
+                    if (defSword == null) {
                         var startSword: tool.InventItem = tool.InventItem.fromItem("StartSword", null);
-                        tool.hero.HeroWeaponsManager.defSword = new tool.weap.StartSword(this.hero, startSword);
+                        defSword = new tool.weap.StartSword(this.hero, startSword);
                     } else {
-                        var defSwordOwner: en.Hero = tool.hero.HeroWeaponsManager.defSword.owner;
+                        var defSwordOwner: en.Hero = defSword.owner;
                         if (defSwordOwner != this.hero) {
-                            tool.hero.HeroWeaponsManager.defSword.owner = this.hero;
+                            defSword.owner = this.hero;
                         }
                     }
-                    tool.hero.HeroWeaponsManager.defSword.autoAimSpecialModeAuto(true);
+                    defSword.autoAimSpecialModeAuto(true);
                 }
                 return;
             }

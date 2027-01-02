@@ -592,19 +592,19 @@ class Viewport extends Process implements hxbit.Serializable {
                         var r: Float = targetDampRate * ((value < 0.0 ? -value : value) >= 0.35 ? 3.0 : 0.6);
                         var horizontal: Float;
                         horizontal = this.horizontal;
-                        this.horizontal = Viewport.damp(horizontal, this.tracked.dir * 100, r, this.tmod);
+                        this.horizontal = damp(horizontal, this.tracked.dir * 100, r, this.tmod);
                     }
                 }
             }
             this.tx += this.horizontal * Main.ME.options.cameraPlayerMovementInfluence;
             if (this.tracked.affects[11].length > 0) {
-                this.vertical = Viewport.damp(this.vertical, 150.0, targetDampRate * 2.0, this.tmod);
+                this.vertical = damp(this.vertical, 150.0, targetDampRate * 2.0, this.tmod);
                 speedMul *= 3.0;
             } else {
                 if (this.tracked.affects[45].length > 0) {
                     var vertical: Float;
                     vertical = this.vertical;
-                    this.vertical = Viewport.damp(vertical, -300.0 * this.tracked.getHighestAffectDurationS(45), targetDampRate * 2.0, this.tmod);
+                    this.vertical = damp(vertical, -300.0 * this.tracked.getHighestAffectDurationS(45), targetDampRate * 2.0, this.tmod);
                     speedMul *= 3.0;
                 } else {
                     if (this.cd != null && this.cd.has("recentTiltY") || game != null && game.hasCinematic()) {
@@ -621,10 +621,10 @@ class Viewport extends Process implements hxbit.Serializable {
                             }
                             var offset: Int = (flag2 ? 120 : 80);
                             var trackedY100=this.tracked;                        if ((trackedY100.dy+trackedY100.bdy) < 0.0) {
-                                this.vertical = Viewport.damp(this.vertical, -offset, targetDampRate, this.tmod);
+                                this.vertical = damp(this.vertical, -offset, targetDampRate, this.tmod);
                             }
                             var trackedY103=this.tracked;                        if ((trackedY103.dy+trackedY103.bdy) > 0.0) {
-                                this.vertical = Viewport.damp(this.vertical, offset, targetDampRate, this.tmod);
+                                this.vertical = damp(this.vertical, offset, targetDampRate, this.tmod);
                             }
                         } else {
                             var flag3: Bool;
@@ -635,11 +635,11 @@ class Viewport extends Process implements hxbit.Serializable {
                                 flag3 = false;
                             }
                             if (flag3) {
-                                this.vertical = Viewport.damp(this.vertical, 100.0, targetDampRate, this.tmod);
+                                this.vertical = damp(this.vertical, 100.0, targetDampRate, this.tmod);
                                 speedMul *= 1.5;
                             } else {
                                 if (!this.tracked.cd.has("onGroundRecent") && this.tracked.dy >= 0.25 ){var ta=this.tracked; if(ta.dy+ta.bdy>0.0){
-                                        this.vertical = Viewport.damp(this.vertical, 55.0, targetDampRate * 2.0, this.tmod);
+                                        this.vertical = damp(this.vertical, 55.0, targetDampRate * 2.0, this.tmod);
                                     }}
                                 var tracked11: Entity = this.tracked;
                                 var flag4: Bool;
@@ -703,7 +703,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                             }
                                         }
                                     }
-                                    this.vertical = Viewport.damp(this.vertical, verticalTarget, targetDampRate, this.tmod);
+                                    this.vertical = damp(this.vertical, verticalTarget, targetDampRate, this.tmod);
                                 }
                             }
                         }
@@ -1218,9 +1218,9 @@ class Viewport extends Process implements hxbit.Serializable {
                     poiDampRate = targetDampRate;
                 }
                 var poi2: tool.FPoint = this.poi;
-                poi2.x = Viewport.damp(this.poi.x, newPoi.x, poiDampRate, this.tmod);
+                poi2.x = damp(this.poi.x, newPoi.x, poiDampRate, this.tmod);
                 var poi4: tool.FPoint = this.poi;
-                poi4.y = Viewport.damp(this.poi.y, newPoi.y, poiDampRate, this.tmod);
+                poi4.y = damp(this.poi.y, newPoi.y, poiDampRate, this.tmod);
             }
             this.tx = this.tx * (1.0 - 0.5 * poiStrength) + this.poi.x * 0.5;
             this.ty = this.ty * (1.0 - 0.5 * poiStrength) + this.poi.y * 0.5;
@@ -1251,16 +1251,16 @@ class Viewport extends Process implements hxbit.Serializable {
                     var a: Float = Math.atan2(this.combat.y - this.ty, this.combat.x - this.tx);
                     var combatX2: Float = this.combat.x;
                     var value82: Float = this.tx + Math.cos(a) * maxDist;
-                    this.combat.x = Viewport.damp(combatX2, value82, poiDampRate, this.tmod);
+                    this.combat.x = damp(combatX2, value82, poiDampRate, this.tmod);
                     var combatY: Float = this.combat.y;
                     var value83: Float = this.ty + Math.sin(a) * maxDist;
-                    this.combat.y = Viewport.damp(combatY, value83, poiDampRate, this.tmod);
+                    this.combat.y = damp(combatY, value83, poiDampRate, this.tmod);
                 }
             } else {
                 var combat4: tool.FPoint = this.combat;
-                combat4.x = Viewport.damp(this.combat.x, this.tx, poiDampRate, this.tmod);
+                combat4.x = damp(this.combat.x, this.tx, poiDampRate, this.tmod);
                 var combat5: tool.FPoint = this.combat;
-                combat5.y = Viewport.damp(this.combat.y, this.ty, poiDampRate, this.tmod);
+                combat5.y = damp(this.combat.y, this.ty, poiDampRate, this.tmod);
             }
             var combatInfluence: Float = 0.4 * Main.ME.options.cameraCombatInfluence;
             var txInfluence: Float = 1.0 - combatInfluence;
@@ -1384,8 +1384,8 @@ class Viewport extends Process implements hxbit.Serializable {
                 }
             }
         }
-        var nx: Float = Viewport.damp(this.x, this.tx, 4.0 * speedMul, this.tmod);
-        var ny: Float = Viewport.damp(this.y, this.ty, 4.0 * speedMul, this.tmod);
+        var nx: Float = damp(this.x, this.tx, 4.0 * speedMul, this.tmod);
+        var ny: Float = damp(this.y, this.ty, 4.0 * speedMul, this.tmod);
         var tx7: Float = this.tx;
         var ty5: Float = this.ty;
         var d: Float = Math.sqrt((nx - tx7) * (nx - tx7) + (ny - ty5) * (ny - ty5));

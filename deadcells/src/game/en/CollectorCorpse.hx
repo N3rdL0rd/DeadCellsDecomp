@@ -24,6 +24,6 @@ class CollectorCorpse extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.CollectorCorpse.__eclids;
+        return __eclids;
     }
 }

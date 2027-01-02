@@ -77,6 +77,6 @@ class ComboMultDrop extends en.Loot {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.loot.ComboMultDrop.__eclids;
+        return __eclids;
     }
 }

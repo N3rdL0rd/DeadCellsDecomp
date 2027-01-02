@@ -247,6 +247,6 @@ class SlayTheSpireNeow extends en.inter.Npc {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.SlayTheSpireNeow.__eclids;
+        return __eclids;
     }
 }

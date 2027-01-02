@@ -2457,7 +2457,7 @@ class Homunculus extends Entity {
                                     var sightCheckCase2: Bool = true;
                                     if (steep) {
                                         for (i4 in n49...(n51 + 1)) {
-                                            if (!((isPositionEmpty(n64, i4)) : Bool)) {
+                                            if (!(isPositionEmpty(n64, i4))) {
                                                 sightCheckCase2 = false;
                                                 break;
                                             }
@@ -2470,7 +2470,7 @@ class Homunculus extends Entity {
                                         }
                                     } else {
                                         for (i5 in n49...(n51 + 1)) {
-                                            if (!((isPositionEmpty(i5, n64)) : Bool)) {
+                                            if (!(isPositionEmpty(i5, n64))) {
                                                 sightCheckCase2 = false;
                                                 break;
                                             }
@@ -2767,7 +2767,7 @@ class Homunculus extends Entity {
                                 var sightCheckCase2: Bool = true;
                                 if (steep) {
                                     for (i4 in n49...(n51 + 1)) {
-                                        if (!((isPositionEmpty(n64, i4)) : Bool)) {
+                                        if (!(isPositionEmpty(n64, i4))) {
                                             sightCheckCase2 = false;
                                             break;
                                         }
@@ -2780,7 +2780,7 @@ class Homunculus extends Entity {
                                     }
                                 } else {
                                     for (i5 in n49...(n51 + 1)) {
-                                        if (!((isPositionEmpty(i5, n64)) : Bool)) {
+                                        if (!(isPositionEmpty(i5, n64))) {
                                             sightCheckCase2 = false;
                                             break;
                                         }
@@ -2907,6 +2907,6 @@ class Homunculus extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.Homunculus.__eclids;
+        return __eclids;
     }
 }

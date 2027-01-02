@@ -23,13 +23,13 @@ class Cooldown #if !macro implements hxbit.Serializable #end {
     }
 
     public function init(onComplete: ((String, Int) -> Void)): Void {
-        if (tool.Cooldown.INDEXES == null) {
+        if (INDEXES == null) {
             var indexes: Array<String> = ([] : Array<String>);
             var meta: Dynamic = haxe.rtti.Meta.getType(tool.Cooldown);
             for (str in (cast meta.indexes : Array<Dynamic>)) {
                 indexes.push(Std.string(str));
             }
-            tool.Cooldown.INDEXES = indexes;
+            INDEXES = indexes;
         }
         this.onComplete = onComplete;
         this.fastCheck = new haxe.ds.IntMap<CdInst>();
@@ -50,7 +50,7 @@ class Cooldown #if !macro implements hxbit.Serializable #end {
                     this.fastCheck.remove(cd.k);
                 }
                 if (this.onComplete != null) {
-                    this.onComplete(tool.Cooldown.INDEXES[cd.k >>> cd.subIndexBits], cd.k & 2097151);
+                    this.onComplete(INDEXES[cd.k >>> cd.subIndexBits], cd.k & 2097151);
                 }
             } else {
                 i++;

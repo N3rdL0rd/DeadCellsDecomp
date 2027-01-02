@@ -174,6 +174,6 @@ class ShopMimicManager extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ShopMimicManager.__eclids;
+        return __eclids;
     }
 }

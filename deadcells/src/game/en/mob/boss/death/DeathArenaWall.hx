@@ -206,6 +206,6 @@ class DeathArenaWall extends en.inter.ForceField {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.death.DeathArenaWall.__eclids;
+        return __eclids;
     }
 }

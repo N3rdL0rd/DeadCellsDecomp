@@ -67,6 +67,6 @@ class TwitchPet extends Entity {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.TwitchPet.__eclids;
+        return __eclids;
     }
 }

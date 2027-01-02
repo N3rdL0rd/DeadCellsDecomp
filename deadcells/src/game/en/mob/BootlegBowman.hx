@@ -726,6 +726,6 @@ class BootlegBowman extends en.mob.BootlegRandom.BootlegBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.BootlegBowman.__eclids;
+        return __eclids;
     }
 }

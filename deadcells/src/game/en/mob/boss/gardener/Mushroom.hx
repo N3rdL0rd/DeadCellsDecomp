@@ -587,6 +587,6 @@ class Mushroom extends en.Interactive {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.mob.boss.gardener.Mushroom.__eclids;
+        return __eclids;
     }
 }

@@ -84,6 +84,6 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.inter.npc.TrainingKnightBoss.__eclids;
+        return __eclids;
     }
 }

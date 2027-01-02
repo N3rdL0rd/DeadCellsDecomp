@@ -17,6 +17,6 @@ class LoopPainting extends en.deco.paintings.AnimatedPaintingBase {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.deco.paintings.LoopPainting.__eclids;
+        return __eclids;
     }
 }

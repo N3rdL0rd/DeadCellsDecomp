@@ -289,7 +289,7 @@ class Game extends Process implements hxbit.Serializable {
     public override function init(): Void {
         super.init();
         Main.ME.initGlobalGameUI();
-        pr.Game.ME = this;
+        ME = this;
         this.gameSignals = new tool.signals.GameSignals();
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MAIN);
         this.ctrap = new h2d.Interactive(1.0, 1.0, null, null);
@@ -2091,10 +2091,10 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function onInputPressed(key: Int): Void {
-        var keyboardKonamiCode: Int = pr.Game.KEYBOARD_KONAMI_CODE[this.konamiCodeIdx];
+        var keyboardKonamiCode: Int = KEYBOARD_KONAMI_CODE[this.konamiCodeIdx];
         if (keyboardKonamiCode == key) {
             this.konamiCodeIdx++;
-            if (this.konamiCodeIdx > pr.Game.KONAMI_CODE.length - 1) {
+            if (this.konamiCodeIdx > KONAMI_CODE.length - 1) {
                 this.konamiCode();
                 this.konamiCodeIdx = 0;
             }
@@ -2105,10 +2105,10 @@ class Game extends Process implements hxbit.Serializable {
 
     public function onActPressed(act: Null<Int>, isKey: Bool): Void {
         if (!isKey) {
-            var konamiCode: Null<Int> = pr.Game.KONAMI_CODE[this.konamiCodeIdx];
+            var konamiCode: Null<Int> = KONAMI_CODE[this.konamiCodeIdx];
             if (konamiCode == act) {
                 this.konamiCodeIdx++;
-                if (this.konamiCodeIdx > pr.Game.KONAMI_CODE.length - 1) {
+                if (this.konamiCodeIdx > KONAMI_CODE.length - 1) {
                     this.konamiCode();
                     this.konamiCodeIdx = 0;
                 }
@@ -2160,7 +2160,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (flag && this.hero != null && this.curLevel != null && this.curLevel.fx != null) {
             this.data.gameFlags.set("konamiCode", 1);
-            var ww: en.inter.ItemDrop = tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "WiggleWhip", this.hero.cx, this.hero.cy - 1);
+            var ww: en.inter.ItemDrop = tool.utils.ItemUtils.dropAndUnlockItem(ME, "WiggleWhip", this.hero.cx, this.hero.cy - 1);
             ww.item.overridedMoneyValue = 1;
             this.curLevel.fx.flashMask(3972804, 0.5, 0.5);
         }
@@ -2265,8 +2265,8 @@ class Game extends Process implements hxbit.Serializable {
         this.hud = null;
         this.log.destroyed = true;
         this.log = null;
-        if (pr.Game.ME == this) {
-            pr.Game.ME = null;
+        if (ME == this) {
+            ME = null;
         }
     }
 
@@ -2845,7 +2845,7 @@ class Game extends Process implements hxbit.Serializable {
             var infosFlagsProps: Data.Level_flagsProps = curLevelMap.infos.flagsProps;
             flag = gen != null ? infosFlagsProps.genFlags.toInt() & 1 << cast(gen, Int) != 0 : loot != null ? infosFlagsProps.lootFlags.toInt() & 1 << cast(loot, Int) != 0 : n != null ? infosFlagsProps.gameplayFlags.toInt() & 1 << cast(n, Int) != 0 : meta != null ? infosFlagsProps.metaFlags.toInt() & 1 << cast(meta, Int) != 0 : visual == null
                 || infosFlagsProps.visualFlags.toInt() & 1 << cast(visual, Int) != 0;
-            flag = flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != Data.Level_group.Challenge && curLevelMap.infos.group != Data.Level_group.Transition;
+            flag = flag || ME != null && ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != Data.Level_group.Challenge && curLevelMap.infos.group != Data.Level_group.Transition;
         } else {
             flag = false;
         }

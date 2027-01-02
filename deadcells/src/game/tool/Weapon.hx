@@ -1798,7 +1798,7 @@ class Weapon {
 
     public function setWeaponGlow(): Void {
         var colorsData = this.owner.getGlowColorsData();
-        colorsData.push({ key: tool.Weapon.WEAPON_GLOW_KEY, inner: this.curSkillInf.glowColor == null ? 16777215 : cast(this.curSkillInf.glowColor, Int) });
+        colorsData.push({ key: WEAPON_GLOW_KEY, inner: this.curSkillInf.glowColor == null ? 16777215 : cast(this.curSkillInf.glowColor, Int) });
         this.owner.setGlowDatas(colorsData, null);
     }
 

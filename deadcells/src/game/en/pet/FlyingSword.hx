@@ -1921,6 +1921,6 @@ class FlyingSword extends en.Pet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.pet.FlyingSword.__eclids;
+        return __eclids;
     }
 }

@@ -230,7 +230,7 @@ class DookuBatBullet extends en.Bullet {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.bu.DookuBatBullet.__eclids;
+        return __eclids;
     }
 
     public override dynamic function onBlock(byEntity: Bool): Void {

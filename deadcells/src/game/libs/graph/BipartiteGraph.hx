@@ -58,11 +58,11 @@ class BipartiteGraph {
         this.pairV = pairV;
         for (u in 0...this.n) {
             this.adj[u] = ([] : Array<Int>);
-            this.pairU[u] = libs.graph.BipartiteGraph.NIL;
-            this._dist[u] = libs.graph.BipartiteGraph.INF;
+            this.pairU[u] = NIL;
+            this._dist[u] = INF;
         }
         for (v in 0...this.m) {
-            this.pairV[v] = libs.graph.BipartiteGraph.NIL;
+            this.pairV[v] = NIL;
         }
         for (e in this.edges) {
             this.adj[e.u].push(e.v);
@@ -170,7 +170,7 @@ class BipartiteGraph {
             this.walk(left, i, adjV, matchV, coverV, matchU, coverU);
         }
         for (u in 0...this.n) {
-            if (!coverU[u] && matchU[u] != libs.graph.BipartiteGraph.NIL) {
+            if (!coverU[u] && matchU[u] != NIL) {
                 var covered = true;
                 coverU[u] = covered;
                 coverV[matchU[u]] = covered;
@@ -209,7 +209,7 @@ class BipartiteGraph {
         var queue: Array<Int> = new Array<Int>();
         var pairULength: Int = this.pairU.length;
         for (u in 0...pairULength) {
-            if (this.pairU[u] == libs.graph.BipartiteGraph.NIL) {
+            if (this.pairU[u] == NIL) {
                 if (u < 0) {
                     this._maxDist = 0;
                 } else {
@@ -217,7 +217,7 @@ class BipartiteGraph {
                 }
                 queue.push(u);
             } else {
-                var inf: Int = libs.graph.BipartiteGraph.INF;
+                var inf: Int = INF;
                 if (u < 0) {
                     this._maxDist = inf;
                 } else {
@@ -225,8 +225,8 @@ class BipartiteGraph {
                 }
             }
         }
-        var nil: Int = libs.graph.BipartiteGraph.NIL;
-        var inf2: Int = libs.graph.BipartiteGraph.INF;
+        var nil: Int = NIL;
+        var inf2: Int = INF;
         if (nil < 0) {
             this._maxDist = inf2;
         } else {
@@ -235,7 +235,7 @@ class BipartiteGraph {
         while (queue.length > 0) {
             var u: Null<Int> = queue.shift();
             var u1_2: Int = cast(u, Int);
-            var nil2: Int = libs.graph.BipartiteGraph.NIL;
+            var nil2: Int = NIL;
             var maxDist: Int = (u1_2 < 0 ? this._maxDist : this._dist[u1_2]);
             var maxDist2: Int = (nil2 < 0 ? this._maxDist : this._dist[nil2]);
             if (maxDist >= maxDist2) {
@@ -245,7 +245,7 @@ class BipartiteGraph {
                 var pairV: Int;
                 pairV = this.pairV[v];
                 var maxDist3: Int = (pairV < 0 ? this._maxDist : this._dist[pairV]);
-                if (maxDist3 == libs.graph.BipartiteGraph.INF) {
+                if (maxDist3 == INF) {
                     var pairV2: Int = this.pairV[v];
                     var u1_3: Int = cast(u, Int);
                     var maxDist4: Int = (u1_3 < 0 ? this._maxDist : this._dist[u1_3]);
@@ -259,9 +259,9 @@ class BipartiteGraph {
                 }
             }
         }
-        var nil3: Int = libs.graph.BipartiteGraph.NIL;
+        var nil3: Int = NIL;
         var maxDist6: Int = (nil3 < 0 ? this._maxDist : this._dist[nil3]);
-        return maxDist6 != libs.graph.BipartiteGraph.INF;
+        return maxDist6 != INF;
     }
 
     public function dfs(u: Int): Bool {
@@ -281,7 +281,7 @@ class BipartiteGraph {
                 return true;
             }
         }
-        var inf: Int = libs.graph.BipartiteGraph.INF;
+        var inf: Int = INF;
         if (u < 0) {
             this._maxDist = inf;
         } else {

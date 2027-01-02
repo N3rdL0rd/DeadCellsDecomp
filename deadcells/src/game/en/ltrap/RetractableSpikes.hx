@@ -56,6 +56,6 @@ class RetractableSpikes extends en.ltrap.Spikes {
     }
 
     public override function getEntityCLIDS(): Array<Int> {
-        return en.ltrap.RetractableSpikes.__eclids;
+        return __eclids;
     }
 }
